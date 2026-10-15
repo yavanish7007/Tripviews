@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** Product planning is underway. The website and features described below are the approved direction for the first release; implementation has not started.
+> **Project status:** Product planning and repository setup are complete. The first release is a responsive, web-first travel discovery and trip-planning product; implementation has not started.
 
 ## Who it is for
 
@@ -14,6 +14,25 @@ TripViews helps people find practical information about places, save travel and 
 ## Initial destinations
 
 The first destination set is **Kasar, Munsyari, Jibhi, and Sojha**. Content will be added progressively. Each guide should make its coverage and last-checked date clear.
+
+## Visual direction
+
+The primary visual reference is [AI Travel Website by Imran Hossen on Dribbble](https://dribbble.com/shots/27109974-AI-Travel-Website). Use it for inspiration, not as a template to copy. TripViews should have its own layout, copy, icons, and properly licensed or original imagery.
+
+Design cues we want to explore:
+
+- Cinematic mountain and destination photography with a muted sage/green palette and restrained teal accents.
+- Selective blurred, translucent “liquid glass” panels over photography for navigation, place labels, and small information cards.
+- Rounded cards, clear typography, and route or place markers that lead to useful destination details.
+- Subtle, purposeful animation that supports discovery without delaying content or distracting from it.
+- Responsive layouts designed for phones first, while remaining comfortable on tablets and laptops.
+- Readable contrast over images and glass effects; honor reduced-motion preferences and keep effects lightweight on mobile.
+
+The reference presents AI route optimization, real-time weather, and terrain-risk analysis. These are **not** TripViews MVP promises. The first release should show curated recommendations and practical trip information only; add live or safety-sensitive features only when reliable data and operations are available.
+
+![AIVenture travel UI visual reference](docs/design-references/aiventure-travel-ui-reference.png)
+
+Screenshot reference saved in this repository: [`docs/design-references/aiventure-travel-ui-reference.png`](docs/design-references/aiventure-travel-ui-reference.png).
 
 ## First release
 
