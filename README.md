@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** Product planning and repository setup are complete. The first release is a responsive, web-first travel discovery and trip-planning product; implementation has not started.
+> **Project status:** The responsive Home page prototype is implemented. The remaining MVP screens and all data-backed features are still pending. Follow the approval gates below; the current Home screen is a visual prototype and is not connected to authentication, a database, or media storage.
 
 ## Who it is for
 
@@ -14,6 +14,59 @@ TripViews helps people find practical information about places, save travel and 
 ## Initial destinations
 
 The first destination set is **Kasar, Munsyari, Jibhi, and Sojha**. Content will be added progressively. Each guide should make its coverage and last-checked date clear.
+
+## Product build sequence and review gates
+
+Build TripViews in this order. The owner reviews and approves each foundation before the next one is locked:
+
+1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
+2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
+3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. The Home page is the current visual prototype; do not start another screen until it is reviewed.
+
+## MVP page map — owner-approved
+
+This is a proposed information architecture, not a screen design. Routes are illustrative and can be adjusted when the map is approved.
+
+| Order | Page / route | Sections in order | Connects to |
+|---|---|---|---|
+| Shared | Site shell on all pages | Header: TripViews, Explore, My Trips, Contribute, account/profile entry; page content; footer: About, Contact, Privacy, Terms | Main navigation and footer pages |
+| 1 | Home `/` | Destination search; featured mountain destinations; useful trip-planning highlights; creator filming inspiration; how TripViews works | Explore results, destination guides, sign-in, contribution flow |
+| 2 | Explore destinations `/destinations` | Search; lightweight filters; destination cards with image, short description, and planning snapshot | Destination guide |
+| 3 | Destination guide `/destinations/[slug]` | Overview; estimated budget and access snapshot; how to reach; best time/practical notes; places to visit; food and stays; creator filming ideas; build-a-trip action | Place details, trip builder, external directions, report flow |
+| 4 | Place detail `/places/[slug]` | Original/approved media gallery with creator credit; place description and category; approximate cost; access/timing notes; local tip or filming idea; directions; save to trip (requires sign-in); report information | Destination guide, account, trip builder, external map app, report flow |
+| 5 | My Trips `/trips` | Create a trip; saved trip cards; continue editing; open shared-trip settings | Trip builder, shared trip |
+| 6 | Trip builder `/trips/[tripId]` | Trip name/destination; day-by-day itinerary; add/reorder places; notes; rough budget summary; directions links; share controls | Place details, destination guide, shared trip |
+| 7 | Shared trip `/share/[token]` | Read-only trip overview; day-by-day plan; included place details; rough budget; directions links; creator/content credits | Destination guide, place details, create/return to own trip |
+| 8 | Sign in / create account `/account` | Sign in or create an account; optional Instagram username in profile setup; return to the action the user started | Save places/trips, submit contribution, manage submissions |
+| 9 | Submit contribution `/contribute` | Select destination; submit a place or practical tip; attach creator-owned/permitted photo or short video; attribution and rights confirmation; submission confirmation | Account, destination guide, My Contributions |
+| 10 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
+| 11 | Private review queue `/admin/review` | Pending creator submissions and reports; submission/media preview; attribution and rights details; approve, request changes, reject, or hide content | My Contributions, published destination/place, report flow |
+| 12 | About, Contact, Privacy, Terms | Purpose and contact route; privacy, terms, content rights and reporting details | Footer links and relevant report/contribution flows |
+
+### Proposed page connections
+
+```mermaid
+flowchart LR
+  HOME[Home] --> EXPLORE[Explore destinations]
+  EXPLORE --> DEST[Destination guide]
+  DEST --> PLACE[Place detail]
+  PLACE --> BUILDER[Trip builder]
+  DEST --> BUILDER
+  BUILDER --> TRIPS[My Trips]
+  BUILDER --> SHARE[Read-only shared trip]
+  SHARE --> DEST
+  SHARE --> PLACE
+  HOME --> ACCOUNT[Sign in / create account]
+  ACCOUNT --> CONTRIB[Submit contribution]
+  CONTRIB --> STATUS[My Contributions]
+  STATUS --> REVIEW[Private review queue]
+  REVIEW -->|Approved| DEST
+  DEST -. report information .-> REVIEW
+  PLACE -. report information .-> REVIEW
+```
+
+Saving a place or trip requires sign-in. If a signed-out visitor tries to save, return them to the original place/trip action after account creation or sign-in. The Instagram username is optional profile information, not a login credential; whether it appears publicly will be decided during profile-flow design. A public creator-profile directory is not included in this MVP proposal; creator credit appears on the submitted content itself.
 
 ## Visual direction
 
@@ -64,15 +117,62 @@ The first version is a responsive website that works well on phones, tablets, an
 
 These can be reconsidered after the basic discovery and planning flow has been tested with travelers.
 
+## Run TripViews locally
+
+You can run the project in your own browser whenever you want, without Codex.
+
+### Requirements
+
+- Node.js 20.9 or newer
+- pnpm
+- Git, if you are cloning the repository
+
+### First-time setup
+
+1. Clone the TripViews repository from GitHub and open a terminal in the project folder.
+2. Install the project dependencies:
+
+   ```bash
+   pnpm install
+   ```
+
+### Start the development website
+
+Run:
+
+```bash
+pnpm dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000) in your browser. Leave the terminal open while you use the site. Press `Ctrl+C` in that terminal to stop it.
+
+The Home page prototype currently needs no Supabase credentials or environment variables. Authentication, database access, and creator media features are not implemented yet; configure secrets only when those features are added, and keep them out of Git.
+
+### Optional production preview
+
+To build and run the production version locally:
+
+```bash
+pnpm build
+pnpm start
+```
+
+Then open [http://localhost:3000](http://localhost:3000). For a quick TypeScript check, run `pnpm typecheck`.
+
+See [WORK UPDATE](WORK%20UPDATE.md) for completed work, the next step, and pending items.
+
 ## Main user workflow
 
 ```mermaid
 flowchart LR
   A[Browse destination] --> B[Open place guide]
-  B --> C[Save place or filming idea]
-  C --> D[Arrange places into trip days]
-  D --> E[Open directions in map app]
-  D --> F[Share read-only trip plan]
+  B --> C{Signed in?}
+  C -->|Yes| D[Save place or filming idea]
+  C -->|No| G[Sign in or create account]
+  G --> D
+  D --> E[Arrange places into trip days]
+  E --> H[Open directions in map app]
+  E --> I[Share read-only trip plan]
 ```
 
 ### Creator review workflow
