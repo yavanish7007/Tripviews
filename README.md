@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** The responsive Home page prototype is implemented. The remaining MVP screens and all data-backed features are still pending. Follow the approval gates below; the current Home screen is a visual prototype and is not connected to authentication, a database, or media storage.
+> **Project status:** The responsive Home page prototype has been reviewed. The Explore destinations page is now a visual prototype for owner review. The pages are not connected to authentication, a database, or media storage; destination descriptions and planning estimates are illustrative.
 
 ## Who it is for
 
@@ -22,7 +22,7 @@ Build TripViews in this order. The owner reviews and approves each foundation be
 1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
 2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
 3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
-4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. The Home page is the current visual prototype; do not start another screen until it is reviewed.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home is reviewed; Explore destinations is the current screen for review. Do not start the Destination guide until Explore is approved.
 
 ## MVP page map — owner-approved
 
@@ -119,34 +119,46 @@ These can be reconsidered after the basic discovery and planning flow has been t
 
 ## Run TripViews locally
 
-You can run the project in your own browser whenever you want, without Codex.
+You can start the website yourself from Windows whenever you want to show it to someone. The setup below is done once; after that, you only need to start the server.
 
-### Requirements
+### One-time setup
 
-- Node.js 20.9 or newer
-- pnpm
-- Git, if you are cloning the repository
+1. **Install Node.js.** Download and install Node.js 22.13 or newer from [nodejs.org](https://nodejs.org/). Choose the recommended LTS download. This also gives you `npm`, which we use to install pnpm.
+2. **Install GitHub Desktop** from [desktop.github.com](https://desktop.github.com/) and open it.
+3. **Download the TripViews project.** In GitHub Desktop, choose **File → Clone repository…**. Open the **URL** tab, paste `https://github.com/yavanish7007/Tripviews.git`, choose where you want the project saved, and click **Clone**.
+4. **Install pnpm.** Open the Windows Start menu, type **Command Prompt**, and open it. Copy this line into the window and press Enter:
 
-### First-time setup
+   ```text
+   npm install --global pnpm
+   ```
 
-1. Clone the TripViews repository from GitHub and open a terminal in the project folder.
-2. Install the project dependencies:
+   Wait for it to finish, then close Command Prompt. If Windows asks you to restart, do that before continuing.
+5. **Install the project’s parts.** In GitHub Desktop, choose **Repository → Open in PowerShell**. In the PowerShell window that opens, type this and press Enter:
 
-   ```bash
+   ```text
    pnpm install
    ```
 
-### Start the development website
+   Wait until it finishes. You only need to do this setup step once, unless the project’s dependencies change.
 
-Run:
+### Start the website
 
-```bash
-pnpm dev
-```
+1. Open the TripViews project in GitHub Desktop.
+2. Choose **Repository → Open in PowerShell**.
+3. Type this and press Enter:
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser. Leave the terminal open while you use the site. Press `Ctrl+C` in that terminal to stop it.
+   ```text
+   pnpm dev
+   ```
 
-The Home page prototype currently needs no Supabase credentials or environment variables. Authentication, database access, and creator media features are not implemented yet; configure secrets only when those features are added, and keep them out of Git.
+4. Keep the PowerShell window open while the website is running.
+5. Open your web browser and go to [http://localhost:3000](http://localhost:3000). The website is now running on your computer and you can show it to someone using that computer.
+
+To stop the website, click the PowerShell window and press **Ctrl+C**. When you want to show it again later, repeat the five **Start the website** steps.
+
+**If `pnpm` is not recognized:** close PowerShell, open Command Prompt again, run `npm install --global pnpm`, then reopen PowerShell and try again.
+
+The current visual prototype does not need a Supabase account, password, or environment setup. Authentication, database access, and creator media features are not connected yet. Keep any future secret keys out of GitHub.
 
 ### Optional production preview
 

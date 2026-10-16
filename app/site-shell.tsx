@@ -1,0 +1,28 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import ScrollMotion from "./scroll-motion";
+import { SiteFooter, SiteHeader } from "./site-chrome";
+
+export default function SiteShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const activePage =
+    pathname === "/"
+      ? "home"
+      : pathname?.startsWith("/destinations")
+        ? "explore"
+        : pathname?.startsWith("/trips")
+          ? "trips"
+          : pathname?.startsWith("/contribute")
+            ? "contribute"
+            : null;
+
+  return (
+    <div className="site-frame">
+      <ScrollMotion />
+      <SiteHeader activePage={activePage} />
+      {children}
+      <SiteFooter />
+    </div>
+  );
+}
