@@ -37,8 +37,10 @@ export default async function HomePage() {
               <span className="search-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
               </span>
-              <input id="destination-search" name="q" type="search" placeholder="Where would you like to go?" autoComplete="off" maxLength={80} />
-              <button type="submit">Explore <span aria-hidden="true">→</span></button>
+              <input id="destination-search" name="q" type="search" placeholder="Where would you like to go?" autoComplete="off" maxLength={60} />
+              <button type="submit" aria-label="Search destinations" title="Search destinations">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+              </button>
             </form>
             <div className="hero-footnote">
               <span className="footnote-dot" /> Starting with Kasar, Munsyari, Jibhi &amp; Sojha

@@ -37,6 +37,17 @@ The current Home page is a visual prototype. It does not implement authenticatio
 ### Completed
 
 - Added the responsive Explore destinations visual prototype at `/destinations`, reusing the approved TripViews header, footer, visual tokens, motion, and local destination photos.
+- Built the responsive Destination guide screen at `/destinations/[slug]` using one shared template and illustrative guide content for Kasar, Munsyari, Jibhi, and Sojha.
+- Added a unique, evocative serif line to each destination hero and documented it as a required part of future guide entries.
+- Refined Explore destination cards with a more compact glass copy panel, full-card destination photography, and shorter card height; shortened guide hero height and removed the reveal trigger that briefly hid its text on page entry.
+- Set every destination guide hero to the same fixed, responsive frame and centered cover crop so each place has a consistent image shape without stretching portrait or landscape photos.
+- Added a dark blurred glass budget calculator to all four destination guides. It offers Delhi, Lucknow, or Rishikesh; keeps the opened destination read-only; accepts dates; fixes the group at one person; and compares itemized bus and own-vehicle estimates with a 3D result reveal.
+- Added an icon-only reset control that restores Delhi, one traveler, blank dates, and no estimate; added bottom breathing room to the empty calculator capsule.
+- Replaced the browser-native departure dropdown and date picker popups with custom dark liquid-glass menus and a responsive in-page calendar that keeps the existing city allowlist and date bounds.
+- Added a responsive eight-frame editorial gallery to every destination guide, with original short quote overlays, art-directed placeholders, darker blurred glass styling, staggered scroll reveals, and gentle hover depth. The frames are ready for destination photos when the owner adds them; no upload or See more flow was added.
+- Recorded distance-based travel estimates and per-person cost splitting as later calculator work; current demo pricing remains fixed and for one traveler.
+- Updated Home destination search so Enter or the circular icon-only button opens the matching Explore results and smoothly brings the first result into view. Reduced-motion preferences switch that movement to an immediate scroll.
+- Added the same icon-only search action to Explore; live filtering remains active, and Enter or the button scrolls to the first visible card or the empty-results message.
 - Kept a sliding glass selection effect on the Explore filter capsule. The highlight tracks pointer/touch movement and settles on release; click and keyboard activation remain available.
 - Kept the shared header, footer, and scroll-motion controller in the persistent root site shell. The active navigation item follows the current route, and the same header appears on Home, Explore, and future pages.
 - Deferred the navbar swipe/drag interaction because it did not work reliably. The navbar uses its regular route-selected glass treatment for now; no further navbar redesign was made.
@@ -44,13 +55,14 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - Reworked the filter controls into a blurred liquid-glass capsule matching the navigation, with All, Popular, Offbeat, Uttarakhand, and Himachal options. Each destination can carry several tags, so it can appear in multiple matching filters.
 - Added clear copy that destination descriptions, budget ranges, and Popular/Offbeat labels are illustrative and not verified travel advice.
 - Rewrote the README's local run instructions as a beginner-friendly Windows walkthrough covering one-time setup, opening the site, and stopping the server.
+- Updated the README build gate: Home and Explore are approved; the Destination guide is now current for review.
 - Updated this work log with today's completed work and remaining steps.
-- Confirmed TypeScript type-check and `git diff --check` pass; opened the route in the browser for visual review.
+- Confirmed TypeScript type-check and `git diff --check` pass.
 
 ### Review gate
 
-- Stop for owner review of Explore. Destination cards point to the next planned screen, the destination guide, which has not been built yet.
-- After Explore approval, implement the destination guide screen, then stop for review again.
+- Home and Explore are approved. Stop for owner review of the Destination guide before starting Place detail.
+- Guide routes use one shared page template for the four initial destinations.
 
 ### Explore screen security notes
 
@@ -58,6 +70,37 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - **Trust boundaries and abuse:** Search/filter state stays in the browser; no API, database, upload, or privileged operation is called. Search input is capped at 60 characters, filter values are a fixed allowlist, and navigation destinations use fixed internal paths. Multiple tags per destination are fixed demo data. React renders the fixed strings as text, so supplied content is not interpreted as HTML.
 - **Controls and limits:** No authentication or RLS is needed for this static public prototype. Public scraping remains possible by design. Rate limits, server authorization, RLS/grants, approved-content filtering, and DTO minimization are required when destinations become data-backed. Demo budget ranges may be mistaken for advice despite the on-page notice; replace them with reviewed data before launch.
 - **Focused checks:** TypeScript type-check and whitespace/diff check pass; reviewed both capsule controls in the browser. No DB/API authorization tests apply because no data-backed operation exists. Pointer dragging was implemented but has not had a dedicated automated gesture test.
+
+### Home search security notes
+
+- **Data and access matrix:** The submitted value is a public search term in the `q` URL parameter and is used only to filter the four static public destinations. Guests, signed-in owners, other users, and reviewers/admins all receive the same read-only results; this feature exposes no private or user-owned data.
+- **Trust boundary and abuse cases:** Browser input crosses into the `/destinations` page as an untrusted GET parameter. Oversized or repeated parameters and script-like input are treated as plain search text. There is no write operation, database query, external redirect, or API call.
+- **Controls:** The Home field caps input at 60 characters, the server takes only the first `q` value and caps it at 60 characters, the form posts to a fixed internal route, and React renders the query as text. Scroll behavior respects reduced-motion settings. Because this is a local demo with no authentication or data service, there is no login, RLS, or save rate-limit surface here; public page scraping remains possible by design.
+- **Focused checks:** Confirmed the input and server-side query limits, fixed route, safe text rendering, empty-result scroll fallback, and reduced-motion branch by code review. TypeScript type-check and `git diff --check` pass. No API/database authorization checks apply to this static search.
+
+### Explore search security notes
+
+- **Data and access matrix:** The search term remains client-side state and filters the same four static public destination records. Guests, the signed-in owner, another user, and reviewer/admin all get the same read-only list.
+- **Threats and controls:** Input is capped at 60 characters, compared only against fixed demo strings, and never interpolated into HTML, a URL, SQL, or a command. The submit handler prevents default navigation and only scrolls to the matching card or empty state. The control has an accessible name; reduced-motion preferences are respected. No API, database, upload, or private data is involved.
+- **Focused checks:** Reviewed the form semantics, bounded input, fixed local search corpus, and submit path; TypeScript type-check and `git diff --check` pass. There is no authentication or database authorization surface for this static search. Public scraping remains possible by design.
+
+### Destination guide security notes
+
+- **Data and access matrix:** The guide uses a fixed, local demo data list and existing destination photos. Guest, signed-in owner, another user, and reviewer/admin all have the same public read-only access; the page contains no account, trip, or submission data.
+- **Trust boundaries and abuse:** The route slug is untrusted URL input. It is looked up against the four known slugs and unknown values call Next.js `notFound()`. All guide copy is fixed demo text rendered by React; there are no user-controlled HTML fields, write actions, redirects, APIs, SQL, or shell commands.
+- **Hero line control:** Each destination's poetic line is a required field in the fixed local data shape, so new destinations must provide one. It is static trusted copy rendered as React text; no user input or new trust boundary is introduced. Guests, owners, other users, and reviewers all see the same public line.
+- **UI refinement checks:** The guide hero title and copy now render without the scroll-reveal hidden state, avoiding a flash before the observer activates. Confirmed all four destination hero frames have identical responsive heights and use a cover crop, and the Explore card images fill their cards in the browser. The cards and hero remain static public content; no API, database, write, or authorization paths changed. TypeScript and diff checks are run for this update.
+- **Controls and limits:** No Supabase, storage access, upload, or rate-limited operation is used on this screen. Demo estimates and practical notes are labeled as illustrative and direct travelers to confirm local conditions. Local JPEG/PNG assets were checked for GPS EXIF tags; none were found. The images are public static demo assets, not private uploads.
+- **Gallery security note:** The eight gallery frames are decorative local UI with fixed copy and no image or user input. Guest, owner, other user, and reviewer/admin all see the same public preview. There is no gallery API, upload, persistence, or database operation. When images are supplied, use only authorized public assets; future user uploads still require authenticated server checks, private storage, validation, quotas, moderation, safe metadata handling, and RLS/storage access rules before any media is published.
+- **Focused checks:** Reviewed the slug allowlist, unknown-slug path, React text rendering, public access behavior, and the no-write/no-service data path. TypeScript type-check and `git diff --check` pass. Public scraping and inaccurate illustrative advice remain risks until content is verified; this screen is not a security review of future data-backed guides.
+
+### Demo budget calculator security notes
+
+- **Data and access matrix:** Calculator inputs and estimates exist only in the visitor's current browser session; no entered dates or departure city are persisted, logged, or sent to a service. The destination is selected from the existing route and shown read-only. Guest, signed-in owner, another user, and reviewer/admin all receive the same public calculator and demo rates; it does not save a trip or request sign-in.
+- **Trust boundaries and abuse cases:** The departure city, dates, and route slug are treated as untrusted browser values. A modified form could attempt an unsupported city, malformed/reversed dates, an excessive date range, or a changed destination. No API, database, storage, redirect, or external URL is involved, so there is no IDOR, SQL, CSRF, SSRF, or private-data surface in this demo calculation.
+- **Controls:** Departure cities are allowlisted; the destination slug is a TypeScript-checked key in the fixed rate profile; dates must be real `YYYY-MM-DD` calendar dates with return on or after departure; trips are bounded to 30 nights; traveler count is fixed at one; output amounts are calculated from fixed numeric rates and rendered as React text. No user-supplied HTML is rendered. This local computation needs no request rate limit or paid service. If estimates later use an API, account data, or saved itineraries, repeat validation and authorization on the server, add Supabase Auth/RLS where applicable, and rate-limit that endpoint before release.
+- **Focused checks:** TypeScript and `git diff --check` pass. In the browser, confirmed the custom city menu selects only listed cities, the custom calendar opens with TripViews styling, and the reset clears dates and results, restores Delhi, and leaves the fixed destination unchanged; the empty capsule now has 20px below it. Earlier calculator checks submitted a 4-day/3-night estimate on all four destinations and confirmed the destination is prefilled and bus totals are lower than own-vehicle totals. Reversed dates and a trip longer than 30 nights returned errors and no result. Reviewed the fixed-city allowlist, date parser, destination type, one-person assumption, and no-network/no-persistence flow. Reset only clears client-side React state; no storage, API, database, or role-based access path is involved. Dates in progress before submission and the displayed result remain in browser memory only.
+- **Remaining risk:** All prices are invented demo amounts, including travel, stays, food, and activities; seasonal availability, route fares, and actual costs are not checked. The page labels them illustrative and asks travelers to confirm locally. No authentication or server-side pricing exists yet. The existing India-specific privacy/legal review for TripViews remains pending; this calculator currently transmits no personal data.
 
 ### Pending
 
@@ -72,7 +115,15 @@ The current Home page is a visual prototype. It does not implement authenticatio
 
 ### End-of-day status
 
-- **Completed today:** Explore visual prototype, destination search and multi-tag filters, responsive shared shell, beginner-friendly run guide, and today's work log.
-- **Waiting for review:** Explore destinations. The Destination guide remains gated on Explore approval.
+- **Completed today:** Added the responsive eight-frame quote gallery to all four destination guides, with abstract photo placeholders ready for owner-provided images; refined the calculator reset and themed dropdown/calendar controls; added the installed-project quick-start instructions to the README; documented today's changes and checks.
+- **Checked today:** TypeScript check and `git diff --check` pass. Browser review confirmed eight gallery frames and quote captions on each destination guide at the current tablet viewport; there are no upload controls or data-backed gallery operations.
+- **Waiting for review:** Destination guide, including the gallery and budget calculator. Add the owner's photos to `public/images/` and map them into the gallery after they are provided. Place detail remains gated on guide approval.
 - **Deferred:** Navbar swipe/drag selection; revisit in a later session.
+- **Calculator follow-up:** Distance-based travel pricing and dividing trip totals across multiple travelers for a per-person estimate are deferred; the current estimate remains fixed-rate and one-person.
 - **Still to do:** Remaining approved MVP pages, data-backed features, authentication, database/RLS, secure creator submissions and media storage, revocable trip sharing, feature-specific security checks and rate limits, deployment, and India-specific privacy/legal review.
+
+### Daily closeout checklist
+
+- When the owner says the day's work is done, update this work log with completed items, checks, the review gate, and deferred/pending work.
+- Update the README when setup or project guidance changed, then mention useful README additions for the owner to consider.
+- Check the working tree, commit the day's changes locally, and push the commit to the configured GitHub remote. If the environment requires an external-action approval for the push, request it after preparing and reviewing the commit.

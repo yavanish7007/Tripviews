@@ -1,12 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import SlidingCapsule, { type CapsuleOption } from "../sliding-capsule";
 
 const filters = ["All", "Popular", "Offbeat", "Uttarakhand", "Himachal"] as const;
 type Filter = (typeof filters)[number];
 const filterOptions: readonly CapsuleOption[] = filters.map((filter) => ({ value: filter, label: filter }));
+
+function scrollToSearchResults() {
+  const results = document.getElementById("explore-results");
+  if (!results) return;
+
+  const firstResult = results.querySelector<HTMLElement>(".explore-card");
+  const target = firstResult ?? results;
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  requestAnimationFrame(() => target.scrollIntoView({ behavior, block: firstResult ? "center" : "start" }));
+}
 
 const destinations = [
   {
@@ -70,6 +80,11 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
     });
   }, [activeFilter, query]);
 
+  useEffect(() => {
+    if (!initialQuery.trim()) return;
+    scrollToSearchResults();
+  }, [initialQuery]);
+
   return (
     <main className="explore-page">
       <section className="explore-intro" aria-labelledby="explore-title" data-scroll-reveal="depth">
@@ -88,12 +103,15 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
       </div>
 
       <section className="explore-controls" aria-label="Search and filter destinations" data-scroll-reveal="row">
-        <label className="explore-search">
-          <span className="sr-only">Search destinations</span>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value.slice(0, 60))} maxLength={60} placeholder="Search destinations or landscapes" autoComplete="off" />
+        <form className="explore-search" role="search" onSubmit={(event) => { event.preventDefault(); scrollToSearchResults(); }}>
+          <label className="sr-only" htmlFor="explore-search-query">Search destinations</label>
+          <svg className="explore-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+          <input id="explore-search-query" type="search" value={query} onChange={(event) => setQuery(event.target.value.slice(0, 60))} maxLength={60} placeholder="Search destinations or landscapes" autoComplete="off" />
           {query && <button className="search-clear" type="button" onClick={() => setQuery("")}>Clear<span className="sr-only"> search</span></button>}
-        </label>
+          <button className="search-submit" type="submit" aria-label="Search destinations" title="Search destinations">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+          </button>
+        </form>
         <SlidingCapsule
           options={filterOptions}
           value={activeFilter}
@@ -105,7 +123,7 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
         />
       </section>
 
-      <section className="explore-results" aria-labelledby="results-title">
+      <section className="explore-results" id="explore-results" aria-labelledby="results-title">
         <div className="explore-results-heading" data-scroll-reveal="row">
           <div>
             <p className="eyebrow">The first collection</p>

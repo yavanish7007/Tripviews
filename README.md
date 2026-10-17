@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** The responsive Home page prototype has been reviewed. The Explore destinations page is now a visual prototype for owner review. The pages are not connected to authentication, a database, or media storage; destination descriptions and planning estimates are illustrative.
+> **Project status:** The responsive Home and Explore pages have been reviewed. The Destination guide is now a visual prototype for owner review. The pages are not connected to authentication, a database, or media storage; destination descriptions and planning estimates are illustrative.
 
 ## Who it is for
 
@@ -22,7 +22,7 @@ Build TripViews in this order. The owner reviews and approves each foundation be
 1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
 2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
 3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
-4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home is reviewed; Explore destinations is the current screen for review. Do not start the Destination guide until Explore is approved.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home and Explore destinations are reviewed; the Destination guide is the current screen for review. Do not start the Place detail screen until the Destination guide is approved.
 
 ## MVP page map — owner-approved
 
@@ -33,7 +33,7 @@ This is a proposed information architecture, not a screen design. Routes are ill
 | Shared | Site shell on all pages | Header: TripViews, Explore, My Trips, Contribute, account/profile entry; page content; footer: About, Contact, Privacy, Terms | Main navigation and footer pages |
 | 1 | Home `/` | Destination search; featured mountain destinations; useful trip-planning highlights; creator filming inspiration; how TripViews works | Explore results, destination guides, sign-in, contribution flow |
 | 2 | Explore destinations `/destinations` | Search; lightweight filters; destination cards with image, short description, and planning snapshot | Destination guide |
-| 3 | Destination guide `/destinations/[slug]` | Overview; estimated budget and access snapshot; how to reach; best time/practical notes; places to visit; food and stays; creator filming ideas; build-a-trip action | Place details, trip builder, external directions, report flow |
+| 3 | Destination guide `/destinations/[slug]` | Overview; public demo budget calculator (departure city, dates, one traveler, bus/own-vehicle comparison); estimated budget and access snapshot; eight-frame editorial photo gallery; how to reach; best time/practical notes; places to visit; food and stays; creator filming ideas; build-a-trip action | Place details, trip builder, external directions, report flow |
 | 4 | Place detail `/places/[slug]` | Original/approved media gallery with creator credit; place description and category; approximate cost; access/timing notes; local tip or filming idea; directions; save to trip (requires sign-in); report information | Destination guide, account, trip builder, external map app, report flow |
 | 5 | My Trips `/trips` | Create a trip; saved trip cards; continue editing; open shared-trip settings | Trip builder, shared trip |
 | 6 | Trip builder `/trips/[tripId]` | Trip name/destination; day-by-day itinerary; add/reorder places; notes; rough budget summary; directions links; share controls | Place details, destination guide, shared trip |
@@ -78,10 +78,15 @@ Design cues we want to explore:
 - Selective blurred, translucent “liquid glass” panels over photography for navigation, place labels, and small information cards.
 - Rounded cards, clear typography, and route or place markers that lead to useful destination details.
 - Subtle, purposeful animation that supports discovery without delaying content or distracting from it.
+- Every destination hero has a distinct, place-specific poetic line, set in an elegant serif italic style. Keep this required when adding destinations to the shared guide data.
 - Responsive layouts designed for phones first, while remaining comfortable on tablets and laptops.
 - Readable contrast over images and glass effects; honor reduced-motion preferences and keep effects lightweight on mobile.
 
 The reference presents AI route optimization, real-time weather, and terrain-risk analysis. These are **not** TripViews MVP promises. The first release should show curated recommendations and practical trip information only; add live or safety-sensitive features only when reliable data and operations are available.
+
+The destination guide budget calculator is a public, local demo using illustrative fixed rates for Delhi, Lucknow, and Rishikesh, with one traveler and up to 30 nights. It makes no booking or live-price requests. Its departure-city menu and date calendars use custom TripViews glass styling; the calendar enforces the trip date range in the browser, and the calculation validates it again before showing a result. Add a matching entry to `app/destinations/[slug]/budget-rates.ts` whenever a destination is added; the guide slug type requires a rate profile for each guide. Verify every amount with local sources before treating it as travel advice. Later improvements can use the origin-to-destination distance for travel estimates and divide a trip total by the selected number of travelers to show an approximate per-person amount; those calculations are intentionally deferred.
+
+The guide gallery currently has eight decorative photo placeholders per destination, with original short quote overlays, scroll reveals, hover motion, and dark blurred glass captions. No destination photos have been assigned to these frames yet; add approved local images to `public/images/` and map each file to its destination gallery entry when they are provided. There is no See more action, user upload, API, database, or storage operation in this preview. Before enabling creator uploads, require sign-in and enforce server-side file/type/size/quota validation, private storage paths and access rules, moderation before public display, safe EXIF handling, and focused authorization checks.
 
 ![AIVenture travel UI visual reference](docs/design-references/aiventure-travel-ui-reference.png)
 
@@ -119,9 +124,19 @@ These can be reconsidered after the basic discovery and planning flow has been t
 
 ## Run TripViews locally
 
-You can start the website yourself from Windows whenever you want to show it to someone. The setup below is done once; after that, you only need to start the server.
+You can start the website yourself from Windows whenever you want to show it to someone. If Node.js, pnpm, and the project dependencies are already installed, use the quick steps first. The setup steps are only for a new computer or first-time checkout.
 
-### One-time setup
+### Quick start — everything is already installed
+
+1. Open **GitHub Desktop** and select **TripViews**.
+2. Choose **Repository → Open in PowerShell**.
+3. In the PowerShell window, type `pnpm dev` and press Enter.
+4. Keep that window open while the server runs.
+5. Open Chrome or another browser and go to [http://localhost:3000](http://localhost:3000).
+
+To stop the server, click the PowerShell window and press **Ctrl+C**. Next time, repeat these five steps. This address opens the site on the same computer running the server.
+
+### First-time setup on a new computer
 
 1. **Install Node.js.** Download and install Node.js 22.13 or newer from [nodejs.org](https://nodejs.org/). Choose the recommended LTS download. This also gives you `npm`, which we use to install pnpm.
 2. **Install GitHub Desktop** from [desktop.github.com](https://desktop.github.com/) and open it.
@@ -140,21 +155,6 @@ You can start the website yourself from Windows whenever you want to show it to 
    ```
 
    Wait until it finishes. You only need to do this setup step once, unless the project’s dependencies change.
-
-### Start the website
-
-1. Open the TripViews project in GitHub Desktop.
-2. Choose **Repository → Open in PowerShell**.
-3. Type this and press Enter:
-
-   ```text
-   pnpm dev
-   ```
-
-4. Keep the PowerShell window open while the website is running.
-5. Open your web browser and go to [http://localhost:3000](http://localhost:3000). The website is now running on your computer and you can show it to someone using that computer.
-
-To stop the website, click the PowerShell window and press **Ctrl+C**. When you want to show it again later, repeat the five **Start the website** steps.
 
 **If `pnpm` is not recognized:** close PowerShell, open Command Prompt again, run `npm install --global pnpm`, then reopen PowerShell and try again.
 
