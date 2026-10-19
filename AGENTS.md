@@ -7,3 +7,16 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# TripViews repository guidance
+
+- Read `README.md`, `RULES.md`, `MEMORY.md`, and the relevant feature plan before substantial product work.
+- Follow the owner-approved page map and one-screen-at-a-time review gate. Stop after each screen for review.
+- Use the current shared TripViews design language and responsive rules in `DESIGN.md`.
+- Before implementing each feature, document data, roles, trust boundaries, abuse cases, server/database/storage controls, rate limits/costs, focused checks and remaining risks. Security is part of feature design.
+- Use Supabase Auth for future authentication, least-privilege grants and RLS for every exposed table. Never rely on UI hiding for access control; keep service-role/secrets server-side.
+- Keep trips and unapproved creator submissions private. Treat media uploads, public sharing, moderation and reviewer access as security-sensitive features.
+- Do not treat proposed services in README as configured or approved deployments. Identify costs before depending on a paid service.
+- Keep demo data/estimates clearly illustrative; do not claim legal compliance or perfect security. Flag India-specific privacy/legal questions for owner review.
+- Update `MEMORY.md`, `TASK.md`, `README.md`, and `WORK UPDATE.md` when the relevant decisions, status, setup guidance or daily work changes.
+- Preserve the generated Next.js instruction block above. Read the installed-version guide under `node_modules/next/dist/docs/` before changing Next.js APIs or configuration.

@@ -122,6 +122,31 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - **Calculator follow-up:** Distance-based travel pricing and dividing trip totals across multiple travelers for a per-person estimate are deferred; the current estimate remains fixed-rate and one-person.
 - **Still to do:** Remaining approved MVP pages, data-backed features, authentication, database/RLS, secure creator submissions and media storage, revocable trip sharing, feature-specific security checks and rate limits, deployment, and India-specific privacy/legal review.
 
+## 2026-10-20
+
+### Completed
+
+- Added a shared TripViews route-loading state so navigation gives immediate visual feedback while a page finishes rendering. This improves perceived responsiveness; it does not reduce the route's server-render time. The shared header already prefetches Home and Explore.
+- Built the Place detail demo route for 12 sample places (three per initial destination), linked from the destination guides. It includes the Creator's perspective card, local demo copy, gallery placeholders, and clearly labeled non-functional save/report guidance.
+- Added the Home field-notes interaction: optional preview, consent-required submit, warm confirmation popup with celebration, and clear/reset. The form is a non-saving preview and sends no Instagram messages.
+- Created and populated the project reference files, including PRD, architecture, rules, design, task plan, memory, database/API/security/integration notes, setup, features, QA, and the place research template.
+- Reconciled README, TASK, MEMORY, and feature notes so the current screen review gate is Place detail.
+
+### Security notes and focused checks
+
+- **Place detail:** Only fixed public demo copy and local assets are rendered. Slugs resolve against the known demo set; there is no user data, API, database, upload, or write action. Save and report guidance is not an authorization mechanism and is not connected to a backend. Public scraping and inaccurate placeholder travel information remain risks; verify facts before launch.
+- **Field notes:** Instagram handle and message are held only in component memory and are not sent, persisted, exported, logged, or displayed publicly. Preview does not submit. The UI consent checkbox gates the local confirmation only; it is not a substitute for future server-side consent enforcement. Do not collect real submissions until private storage, retention, owner access, and deletion are designed.
+- **Route loading:** Presentation-only fallback; no new data or authorization path. Home and Explore prefetch remain in the shared header. A loading fallback does not make server work faster.
+- **Checked:** The running Next.js development server compiled the loading UI successfully. This closeout did not run a separate test suite or claim a complete mobile/security audit.
+
+### Review gate and next work
+
+- **Waiting for review:** Place detail at `/places/[slug]`, including its responsive layout and creator card. Stop here until approved; then begin My Trips.
+- **Completed screens:** Home, Explore, and Destination guides have been iterated through owner review.
+- **Still pending:** Approved shared data shapes; Supabase Auth, least-privilege grants and RLS; private submissions and uploads; secure revocable shared trips; rate limits and focused allow/deny checks; verified destination data and gallery images; deployment; India-specific privacy/legal review.
+- **Deferred:** Instagram preview data storage/export or messaging, additional Instagram field-notes placements, and data-backed saves. Keep the current interaction non-persistent.
+- **README:** No setup steps changed today. The page-map review status was updated; optional future addition: a one-page troubleshooting section for mobile LAN access and route loading.
+
 ### Daily closeout checklist
 
 - When the owner says the day's work is done, update this work log with completed items, checks, the review gate, and deferred/pending work.

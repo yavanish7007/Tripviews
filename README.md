@@ -22,7 +22,7 @@ Build TripViews in this order. The owner reviews and approves each foundation be
 1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
 2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
 3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
-4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home and Explore destinations are reviewed; the Destination guide is the current screen for review. Do not start the Place detail screen until the Destination guide is approved.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, and Destination guides have been built through owner-directed review. The Place detail screen is the current screen for review; wait for approval before starting My Trips.
 
 ## MVP page map — owner-approved
 

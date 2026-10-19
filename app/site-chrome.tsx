@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 type SiteHeaderProps = {
@@ -5,8 +9,27 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ activePage }: SiteHeaderProps) {
+  const router = useRouter();
+  const [isNavDocked, setIsNavDocked] = useState(false);
+
+  useEffect(() => {
+    router.prefetch("/");
+    router.prefetch("/destinations");
+
+    const updateDockedState = () => {
+      const shouldDock = window.scrollY > 96;
+      setIsNavDocked((current) => current === shouldDock ? current : shouldDock);
+    };
+
+    updateDockedState();
+    window.addEventListener("scroll", updateDockedState, { passive: true });
+    return () => window.removeEventListener("scroll", updateDockedState);
+  }, [router]);
+
   return (
-    <header className="site-header">
+    <>
+    <div className={`site-header-spacer${isNavDocked ? " site-header-spacer-active" : ""}`} aria-hidden="true" />
+    <header className={`site-header${isNavDocked ? " site-header-nav-docked" : ""}`}>
       <a className="brand" href="/" aria-label="TripViews home">
         <span className="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
@@ -18,18 +41,21 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
         <span className="brand-word">trip<span>views</span></span>
       </a>
 
-      <nav className="main-nav" aria-label="Main navigation">
-        <Link href="/" aria-current={activePage === "home" ? "page" : undefined}>Home</Link>
-        <Link href="/destinations" aria-current={activePage === "explore" ? "page" : undefined}>Explore</Link>
-        <Link href="/trips" aria-current={activePage === "trips" ? "page" : undefined}>My Trips</Link>
-        <Link href="/contribute" aria-current={activePage === "contribute" ? "page" : undefined}>Contribute</Link>
-      </nav>
+      <div className="main-nav-slot">
+        <nav className={`main-nav${isNavDocked ? " main-nav-stuck" : ""}`} aria-label="Main navigation">
+          <Link href="/" aria-current={activePage === "home" ? "page" : undefined}>Home</Link>
+          <Link href="/destinations" aria-current={activePage === "explore" ? "page" : undefined}>Explore</Link>
+          <Link href="/trips" aria-current={activePage === "trips" ? "page" : undefined}>My Trips</Link>
+          <Link href="/contribute" aria-current={activePage === "contribute" ? "page" : undefined}>Contribute</Link>
+        </nav>
+      </div>
 
       <a className="account-link" href="/account">
         <span>Sign in</span>
         <span className="account-arrow" aria-hidden="true">↗</span>
       </a>
     </header>
+    </>
   );
 }
 

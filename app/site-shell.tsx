@@ -9,7 +9,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const activePage =
     pathname === "/"
       ? "home"
-      : pathname?.startsWith("/destinations")
+      : pathname?.startsWith("/destinations") || pathname?.startsWith("/places")
         ? "explore"
         : pathname?.startsWith("/trips")
           ? "trips"

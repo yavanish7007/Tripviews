@@ -1,0 +1,54 @@
+# TripViews Design System
+
+**Status:** Visual direction has been approved and is in use; this is a working summary from the current implementation. Exact token values may be refined from `app/globals.css`.
+
+## Visual direction
+
+- Use the README's AIVenture travel UI screenshot as inspiration for cinematic photography, shape-led hero imagery and a calm glassy interface. Do not copy its logo, composition, or branded assets.
+- Keep TripViews branding and sage/forest/teal palette, warm cream surfaces and restrained amber details.
+- Use liquid-glass panels selectively across page sections, with blur, translucent dark gradients, fine light borders and readable contrast. The owner has preferred blurrier, darker gradients over pale/weak glass.
+- Destination imagery is prominent. Cards and hero containers use intentional, consistent rounded/organic shapes; hero guide frames keep a consistent height and crop across portrait and landscape sources.
+- Use expressive serif italic destination lines alongside clear sans-serif UI text.
+- Motion should feel smooth and noticeable but remain controlled and respect reduced motion. Scroll reveals should replay as elements enter the viewport; image breathing and card hover lift are used where appropriate.
+- Hovered cards should lift/pop smoothly without clipping content or making controls hard to reach.
+
+## Shared patterns
+
+- Persistent shared header/navigation, account entry, main content and footer.
+- Reuse navigation and Explore filter capsule styling, search forms, destination cards, glass information capsules, budget form controls, custom glass date/calendar controls, icon-only circular actions and guide gallery frames.
+- Navigation is currently a distinct blurred glass capsule per owner direction; the request to connect it to the hero was reverted. Keep the current separate state unless explicitly changed.
+- Use consistent selected, hover, focus-visible, disabled and pressed states. Keyboard and touch interaction must work without pointer dragging.
+- Do not use browser-native popup menus/date-picker controls where the design requires custom glass styling; preserve keyboard accessibility and platform usability.
+
+## Responsive principles
+
+- Phone first, then tablet and desktop.
+- Prevent horizontal overflow; keep controls comfortably touchable and text readable.
+- Preserve all navigation options at small widths.
+- Stack or reflow content intentionally; do not simply shrink desktop layouts.
+- Keep budget calculator fields and result columns legible on narrow screens.
+- Use stable aspect/height rules for destination hero media; use `object-fit: cover` rather than stretching.
+- Verify on a real phone browser, as a desktop viewport alone does not catch all mobile behavior.
+- Avoid input text under 16px on mobile search fields to prevent browser focus zoom.
+
+## Motion and accessibility
+
+- Honor `prefers-reduced-motion`.
+- Avoid hydration-dependent random motion/layout. Keep server and client initial output consistent.
+- Provide visible keyboard focus and accessible names for search, reset, nav and icon-only controls.
+- Decorative SVGs must be hidden from assistive technology; meaningful icons need labels or accompanying text.
+- Text over imagery needs sufficient contrast; do not rely on blur alone to improve legibility.
+
+## Image workflow
+
+- Owner-provided local images go in `public/images/` unless a more specific asset path is agreed.
+- Current supplied assets include the Home hero and four destination images plus one creator image; verify exact current filenames before mapping new assets.
+- Destination gallery currently has eight placeholders per guide; owner has not supplied the destination gallery sets yet.
+- Obtain rights/permission before publishing imagery. Strip or avoid disclosing GPS/EXIF in future user media.
+
+## Design decisions pending
+
+- Final typeface choice/licensing and font loading strategy.
+- Approved gallery images and creator image mapping.
+- Whether Instagram usernames are ever publicly shown.
+- Exact contrast/accessibility acceptance checks and whether to introduce a component library (current app uses CSS and React components).

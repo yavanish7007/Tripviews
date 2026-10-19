@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import Image from "next/image";
+import FieldNotesPreview from "./field-notes-preview";
 
 const destinations = [
   { name: "Kasar", descriptor: "Quiet ridgelines & orchard air", tone: "kasar", image: "/images/kasar.jpg" },
@@ -114,6 +115,18 @@ export default async function HomePage() {
             <h2 id="creator-title">A local tip can<br />change the whole trip.</h2>
             <p>Discover thoughtful filming ideas and practical notes from people who know these places. Every published contribution is credited to its creator.</p>
             <a className="button button-outline" href="/contribute">Share what you know <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section className="field-notes-section section-wrap" aria-labelledby="field-notes-title" data-scroll-reveal="depth">
+          <div className="field-notes-card">
+            <div className="field-notes-intro">
+              <p className="eyebrow">TripViews field notes</p>
+              <h2 id="field-notes-title">Every trip has<br /><em>a point of view.</em></h2>
+              <p>Tell us about a place that stayed with you. Share your Instagram username if you’d like a personal hello and a chance to tell us how the experience felt.</p>
+              <div className="field-notes-promise"><span aria-hidden="true">✳</span><p><strong>Your voice, your choice.</strong><br />Your handle is for a possible one-time hello. It won’t appear publicly in this preview.</p></div>
+            </div>
+            <FieldNotesPreview />
           </div>
         </section>
 

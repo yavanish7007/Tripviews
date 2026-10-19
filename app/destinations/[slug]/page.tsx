@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import BudgetCalculator from "./budget-calculator";
 import type { BudgetDestinationSlug } from "./budget-rates";
 
-type GuideSection = { title: string; description: string };
+type GuideSection = { title: string; description: string; slug?: string };
 type GalleryMoment = { whisper: string; note: string };
 
 const galleryMoments: GalleryMoment[] = [
@@ -61,9 +61,9 @@ const destinationGuides: DestinationGuide[] = [
       { title: "Carry out what you bring in", description: "Pack out waste, respect quiet areas, and ask before photographing people or private property." },
     ],
     places: [
-      { title: "A ridge walk", description: "A sample slow walk for wide views and a pause at the changing light." },
-      { title: "Village and orchard lanes", description: "A gentle way to explore the surroundings while keeping to public paths." },
-      { title: "A quiet viewpoint", description: "Choose a safe, locally recommended lookout and avoid standing near exposed edges." },
+      { slug: "kasar-ridge-walk", title: "A ridge walk", description: "A sample slow walk for wide views and a pause at the changing light." },
+      { slug: "kasar-orchard-lanes", title: "Village and orchard lanes", description: "A gentle way to explore the surroundings while keeping to public paths." },
+      { slug: "kasar-quiet-viewpoint", title: "A quiet viewpoint", description: "Choose a safe, locally recommended lookout and avoid standing near exposed edges." },
     ],
     foodAndStays: [
       { title: "Small local cafés", description: "Look for simple meals nearby and confirm hours locally, especially outside busy periods." },
@@ -98,9 +98,9 @@ const destinationGuides: DestinationGuide[] = [
       { title: "Stay on known paths", description: "Ask locally about safe public routes and avoid going alone into unfamiliar terrain." },
     ],
     places: [
-      { title: "A town viewpoint", description: "A sample stop for taking in the wider mountain setting from a safe public area." },
-      { title: "A short nature walk", description: "Choose a route suited to current conditions and your group’s comfort." },
-      { title: "A slow town morning", description: "Leave room to explore nearby public lanes and local shops without rushing." },
+      { slug: "munsyari-town-viewpoint", title: "A town viewpoint", description: "A sample stop for taking in the wider mountain setting from a safe public area." },
+      { slug: "munsyari-nature-walk", title: "A short nature walk", description: "Choose a route suited to current conditions and your group’s comfort." },
+      { slug: "munsyari-slow-morning", title: "A slow town morning", description: "Leave room to explore nearby public lanes and local shops without rushing." },
     ],
     foodAndStays: [
       { title: "Local kitchens", description: "Ask what is available that day and confirm opening times in advance." },
@@ -135,9 +135,9 @@ const destinationGuides: DestinationGuide[] = [
       { title: "Leave places as you found them", description: "Avoid litter, loud playback, and blocking shared paths for photos or filming." },
     ],
     places: [
-      { title: "A riverside pause", description: "Choose a safe public spot away from slippery banks and strong currents." },
-      { title: "A cedar-lined walk", description: "Ask locally for a short, suitable route and stay on marked paths." },
-      { title: "A village lane", description: "Explore at a relaxed pace and be mindful that lanes can be private access routes." },
+      { slug: "jibhi-riverside-pause", title: "A riverside pause", description: "Choose a safe public spot away from slippery banks and strong currents." },
+      { slug: "jibhi-cedar-walk", title: "A cedar-lined walk", description: "Ask locally for a short, suitable route and stay on marked paths." },
+      { slug: "jibhi-village-lane", title: "A village lane", description: "Explore at a relaxed pace and be mindful that lanes can be private access routes." },
     ],
     foodAndStays: [
       { title: "Independent cafés", description: "Check hours and availability locally, particularly during quieter seasons." },
@@ -172,9 +172,9 @@ const destinationGuides: DestinationGuide[] = [
       { title: "Keep the forest quiet", description: "Stay on established routes, carry waste out, and avoid disturbing wildlife." },
     ],
     places: [
-      { title: "A forest-edge walk", description: "A sample outing to enjoy the surroundings from an established public path." },
-      { title: "An open hillside view", description: "Ask locally for a safe viewpoint and avoid steep or unstable edges." },
-      { title: "A slow village loop", description: "Take a short walk near your base while respecting private paths and homes." },
+      { slug: "sojha-forest-edge", title: "A forest-edge walk", description: "A sample outing to enjoy the surroundings from an established public path." },
+      { slug: "sojha-hillside-view", title: "An open hillside view", description: "Ask locally for a safe viewpoint and avoid steep or unstable edges." },
+      { slug: "sojha-village-loop", title: "A slow village loop", description: "Take a short walk near your base while respecting private paths and homes." },
     ],
     foodAndStays: [
       { title: "Local meals", description: "Confirm what is open and available with your host before you arrive." },
@@ -196,10 +196,17 @@ function GuideCards({ items }: { items: GuideSection[] }) {
   return (
     <div className="guide-card-grid">
       {items.map((item, index) => (
-        <article className="guide-info-card" key={item.title} data-scroll-reveal="row">
-          <span className="guide-card-index">0{index + 1}</span>
-          <div><h3>{item.title}</h3><p>{item.description}</p></div>
-        </article>
+        item.slug ? (
+          <Link className="guide-info-card guide-info-card-link" href={`/places/${item.slug}`} key={item.title} data-scroll-reveal="row">
+            <span className="guide-card-index">0{index + 1}</span>
+            <div><h3>{item.title}</h3><p>{item.description}</p><span className="guide-card-open">Open place <span aria-hidden="true">↗</span></span></div>
+          </Link>
+        ) : (
+          <article className="guide-info-card" key={item.title} data-scroll-reveal="row">
+            <span className="guide-card-index">0{index + 1}</span>
+            <div><h3>{item.title}</h3><p>{item.description}</p></div>
+          </article>
+        )
       ))}
     </div>
   );

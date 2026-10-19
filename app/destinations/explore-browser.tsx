@@ -160,7 +160,12 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
       </section>
 
       <section className="explore-bottom-note" data-scroll-reveal="depth">
-        <span className="note-icon" aria-hidden="true">✳</span>
+        <span className="note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M12 2.75 14.1 9.9 21.25 12l-7.15 2.1L12 21.25 9.9 14.1 2.75 12 9.9 9.9 12 2.75Z" />
+            <path d="m19 2 .65 2.35L22 5l-2.35.65L19 8l-.65-2.35L16 5l2.35-.65L19 2Z" />
+          </svg>
+        </span>
         <div><strong>Good details take local knowledge.</strong><p>Access, stays, and cost notes will be checked and updated as each guide is completed.</p></div>
       </section>
     </main>
