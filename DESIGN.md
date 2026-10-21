@@ -15,6 +15,9 @@
 ## Shared patterns
 
 - Persistent shared header/navigation, account entry, main content and footer.
+- Keep the account entry as a circular profile slot at the end of the navigation capsule, so sign-in and future signed-in avatar states share one consistent control. Until authentication exists, show a neutral profile icon; do not fabricate a user avatar or expose profile data.
+- On mobile and touch-first tablet layouts, keep the header in its normal top position initially, then dock only the navigation capsule near the bottom safe area after scrolling. On desktop, preserve the existing top-docked behavior.
+- Center the desktop navigation capsule both in the initial header and docked state, and keep its resting size consistent between both states. During active scrolling, give the capsule a very slight squeeze, then smoothly restore its normal shape shortly after scrolling stops. Release the squeeze immediately while returning near the top. Provide a small shared back-to-top button after scrolling, positioned clear of the bottom navigation on phones/tablets.
 - Reuse navigation and Explore filter capsule styling, search forms, destination cards, glass information capsules, budget form controls, custom glass date/calendar controls, icon-only circular actions and guide gallery frames.
 - Navigation is currently a distinct blurred glass capsule per owner direction; the request to connect it to the hero was reverted. Keep the current separate state unless explicitly changed.
 - Use consistent selected, hover, focus-visible, disabled and pressed states. Keyboard and touch interaction must work without pointer dragging.

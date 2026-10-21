@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -11,19 +11,44 @@ type SiteHeaderProps = {
 export function SiteHeader({ activePage }: SiteHeaderProps) {
   const router = useRouter();
   const [isNavDocked, setIsNavDocked] = useState(false);
+  const [isScrollSqueezed, setIsScrollSqueezed] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const scrollSettleTimer = useRef<number | null>(null);
 
   useEffect(() => {
     router.prefetch("/");
     router.prefetch("/destinations");
 
     const updateDockedState = () => {
-      const shouldDock = window.scrollY > 96;
-      setIsNavDocked((current) => current === shouldDock ? current : shouldDock);
+      const scrollY = window.scrollY;
+      setIsNavDocked((current) => {
+        const shouldDock = scrollY > (current ? 16 : 96);
+        return current === shouldDock ? current : shouldDock;
+      });
+      setShowBackToTop((current) => current === (scrollY > 320) ? current : scrollY > 320);
+    };
+    const handleScroll = () => {
+      updateDockedState();
+      if (window.scrollY <= 24) {
+        if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
+        scrollSettleTimer.current = null;
+        setIsScrollSqueezed(false);
+        return;
+      }
+      setIsScrollSqueezed(true);
+      if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
+      scrollSettleTimer.current = window.setTimeout(() => {
+        setIsScrollSqueezed(false);
+        scrollSettleTimer.current = null;
+      }, 160);
     };
 
     updateDockedState();
-    window.addEventListener("scroll", updateDockedState, { passive: true });
-    return () => window.removeEventListener("scroll", updateDockedState);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
+    };
   }, [router]);
 
   return (
@@ -42,19 +67,32 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
       </a>
 
       <div className="main-nav-slot">
-        <nav className={`main-nav${isNavDocked ? " main-nav-stuck" : ""}`} aria-label="Main navigation">
+        <nav className={`main-nav${isNavDocked ? " main-nav-stuck" : ""}${isScrollSqueezed ? " is-scroll-squeezed" : ""}`} aria-label="Main navigation">
           <Link href="/" aria-current={activePage === "home" ? "page" : undefined}>Home</Link>
           <Link href="/destinations" aria-current={activePage === "explore" ? "page" : undefined}>Explore</Link>
           <Link href="/trips" aria-current={activePage === "trips" ? "page" : undefined}>My Trips</Link>
           <Link href="/contribute" aria-current={activePage === "contribute" ? "page" : undefined}>Contribute</Link>
+          <Link className="main-nav-account" href="/account" aria-label="Sign in" title="Sign in">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.4" />
+              <path d="M5.5 19c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8" />
+            </svg>
+          </Link>
         </nav>
       </div>
-
-      <a className="account-link" href="/account">
-        <span>Sign in</span>
-        <span className="account-arrow" aria-hidden="true">↗</span>
-      </a>
     </header>
+    <button
+      className={`back-to-top${showBackToTop ? " back-to-top-visible" : ""}`}
+      type="button"
+      aria-label="Back to top"
+      aria-hidden={!showBackToTop}
+      tabIndex={showBackToTop ? 0 : -1}
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m6 14 6-6 6 6M12 8v11" />
+      </svg>
+    </button>
     </>
   );
 }

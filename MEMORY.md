@@ -1,6 +1,6 @@
 # TripViews Project Memory
 
-This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-10-20.
+This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-10-21.
 
 ## Durable decisions
 
@@ -9,7 +9,10 @@ This file records durable decisions and the current product state. It is not a s
 - Use the approved page map in README and build one screen at a time; stop at each screen for owner review.
 - Use the shared TripViews visual style throughout: sage/forest/teal, dark blurred liquid glass, destination photography, intentional organic shapes and smooth restrained motion.
 - Navigation stays its own blurred capsule for now; the attempted connection/overlap with the hero was reverted at the owner's direction.
-- After scrolling, only the navigation capsule and sign-in button remain docked; hide the TripViews mark/name. Keep the capsule floating gently, dock the controls smoothly without shifting page content, and honor reduced-motion preferences.
+- The account entry is a circular profile slot inside the navigation capsule. Until authentication exists, use a neutral profile icon; later show only the signed-in user's avatar in that same slot.
+- After scrolling, only the navigation capsule remains docked; hide the TripViews mark/name. Keep the capsule floating gently, dock it smoothly without shifting page content, and honor reduced-motion preferences.
+- On mobile and touch-first tablets, dock that capsule at the bottom safe area after scrolling; leave the initial header at the top. Desktop remains top-docked.
+- Keep the desktop capsule centered and the same resting size in initial and docked header states. Briefly squeeze it very slightly during active scrolling, restore it smoothly after scrolling stops, and release the squeeze immediately while returning near the top. Show a small shared back-to-top control after scrolling, clear of the mobile/tablet dock.
 - Design for desktop, tablet and mobile. Mobile controls must function, not only look correct.
 - Every destination hero gets a place-specific poetic line; maintain a consistent image frame/crop.
 - Saving places or trips requires sign-in. Signed-out users should resume the action after signing in.
