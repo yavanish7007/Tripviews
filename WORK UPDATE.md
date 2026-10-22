@@ -152,3 +152,29 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - When the owner says the day's work is done, update this work log with completed items, checks, the review gate, and deferred/pending work.
 - Update the README when setup or project guidance changed, then mention useful README additions for the owner to consider.
 - Check the working tree, commit the day's changes locally, and push the commit to the configured GitHub remote. If the environment requires an external-action approval for the push, request it after preparing and reviewing the commit.
+
+## 2026-10-22
+
+### Completed
+
+- Built the responsive `/account` UI prototype with sign-in and create-account modes, a local-only password recovery notice, and optional Instagram profile information.
+- Kept the prototype non-persistent: visible warning not to enter real credentials, no auth/API request or browser storage, no server form submission, and mock submit clears fields and says nothing was sent or saved.
+- Documented the account screen's data, roles, trust boundary, abuse cases, future server/session/RLS controls, rate-limit considerations, and remaining auth decisions.
+- Recorded the current verification direction: begin with email confirmation links; defer phone OTP until provider costs, expected usage, abuse controls and India-specific requirements are reviewed. No email/SMS provider is configured.
+- Updated README, TASK, MEMORY, feature development and authentication/security notes to reflect the account-screen review gate.
+
+### Focused checks
+
+- `npm run typecheck` passes.
+- `git diff --check` passes.
+- Reviewed the account screen source for network calls, Supabase/auth calls, form submission, browser storage and credential logging; none are present. No backend authorization, database or rate-limit path exists in this UI-only prototype.
+
+### Review gate and next work
+
+- **Waiting for review:** `/account` at `http://localhost:3000/account`. Stop here until the owner approves this screen.
+- After approval, continue with the private user dashboard UI prototype, keeping it fictional and non-persistent.
+- Before production account access, configure Supabase Auth and email delivery; verify sessions server-side, enforce ownership in database RLS, define recovery/redirect/session policies, and test guest/owner/other-user/reviewer allow/deny behavior.
+
+### Still pending
+
+- Remaining UI prototypes, Supabase Auth and database/RLS, private creator submissions and uploads, secure revocable trip sharing, feature-specific security checks and rate limits, deployment, verified destination content, and India-specific privacy/legal owner review.

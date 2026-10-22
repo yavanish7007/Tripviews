@@ -22,7 +22,9 @@
 | Save/remove place | Authenticated owner only | Ownership from verified session, unique owner/place constraint, request rate limit. |
 | Create/update trip | Authenticated owner only | Verify trip ownership on every mutation; validate itinerary IDs and lengths. |
 | Create/revoke share | Trip owner only | High-entropy token, limited DTO, read-only behavior, revocation and throttling. |
-| Shared trip read | Valid share capability or chosen recipient auth | No write methods; minimal fields; expiration/revocation; avoid token leakage in logs/referrers. |
+| Shared trip read | Authenticated recipient with an active share link | Read-only minimal fields; sign-in required; expiration/revocation; avoid token leakage in logs/referrers. |
+| Copy shared trip | Authenticated recipient | Create a new recipient-owned trip from an explicit allowlist of shared fields; never mutate the owner's original; enforce quotas and idempotency. |
+| Export trip PDF | Authenticated owner of trip (or an explicitly approved shared projection later) | Owner check on server; explicit export action; omit account data/private notes/internal IDs by default; bounded response size; safe text rendering. |
 | Submit/edit contribution | Authenticated creator | Server validates state, ownership, rights confirmation and quota; keep private. |
 | Upload authorization/finalization | Authenticated creator; server-mediated | Type/size/quota checks, randomized scoped paths, short-lived capability, actual-file validation and private quarantine. |
 | Review/moderate | Reviewer role only | Server and DB authorization, allowed state transitions, audit records and safe media preview. |

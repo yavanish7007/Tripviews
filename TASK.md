@@ -1,13 +1,15 @@
 # TripViews Task Plan
 
-**Status:** Place detail demo screen is built and awaiting owner review. Home field-notes preview remains non-saving; route transitions now show an immediate branded loading state.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
 
 ## Immediate next steps
 
-1. Stop for owner review of the Place detail page and its mobile layout.
-2. After approval, begin My Trips one screen at a time and stop for review.
-3. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
-4. Before data-backed work, present the data shapes, access matrix and threat model for approval; Supabase is not required for static UI review.
+1. Review the `/account` sign-in/create-account prototype and provide feedback; do not start another screen until approved.
+2. Continue one screen at a time with the private `/dashboard`, creator flows, reviewer tools, and separate `/admin` super-admin dashboard.
+3. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
+4. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
+5. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
+6. Continue documenting the data shapes, access matrix and threat model as each screen is designed; complete feature-specific security review before any data-backed implementation.
 
 ## MVP screen queue
 
@@ -15,11 +17,22 @@
 - [x] Home Instagram field-notes preview; non-saving, with optional preview, consent-gated submit, celebratory confirmation, and clear/reset.
 - [x] Explore responsive visual prototype, static search and multi-tag filters; reviewed in conversation.
 - [x] Destination guide template exists for the four initial destinations; later owner-directed iterations led to the approved Place detail plan.
-- [ ] Place detail demo screen built at `/places/[slug]`, linked from the guide and including the Creator's perspective card; awaiting owner review.
-- [ ] My Trips.
-- [ ] Trip builder.
-- [ ] Read-only shared trip and revocation flow.
-- [ ] Account/sign-in/create-account experience.
+- [x] Place detail demo screen built at `/places/[slug]`, including the Creator's perspective and community invite; approved 2026-10-22.
+- [x] My Trips visual demo built at `/trips`; approved 2026-10-22. Create a trip opens the non-saving form preview at `/trips/new`.
+- [x] Core Trip/TripDay/TripItem shape proposal and guest/owner/other/reviewer access intent approved 2026-10-22; detailed limits, share lifetime and PDF field policy remain to settle before backend work.
+  - [x] Create Trip non-saving preview at `/trips/new`; owner considers it good enough to proceed on 2026-10-22. Layout is provisional; owner will provide a visual reference before a future revision.
+- [x] Trip builder demo at `/trips/example-kasar`; fixed illustrative data and page-local edits only, including a bus/train vs own-vehicle budget selector. Owner approved 2026-10-22; no persistence or auth.
+- [x] Shared trip preview at `/share/example-kasar`; owner approved. Read-only sample, prototype sign-in gate and copy explanation only; no real tokens or backend access.
+- [ ] Review the `/account` sign-in/create-account prototype; no auth is connected. Wait for owner approval before starting the next screen.
+- [ ] Immersive private user dashboard `/dashboard`; show only the authenticated user's own saved places, trips, and creator status after authorization is implemented.
+- [ ] Separate super-admin dashboard `/admin`; server-verified super-admin role only, no self-grant, audit sensitive actions, deny guests/users/reviewers by default.
+- [ ] My Trips real features: private saved-trip list, create/continue planning, per-trip illustrative budget calculator, PDF export, and revocable share-link management. Requires Supabase Auth and server/database access controls before persistence.
+- [x] Trip builder visual demo with editable day-by-day itinerary and illustrative budget; real persistence remains pending.
+- [ ] Sign-in-gated, read-only shared trip; recipient can add an editable personal copy; owner can revoke link.
+- [ ] Review `/account` sign-in/create-account prototype; no auth is connected.
+- [ ] Private user dashboard.
+- [ ] Separate super-admin dashboard with server-verified role assignment and audited privileged actions.
+- [ ] Instagram Story/device-share entry point for the same share link; no direct Instagram API integration planned.
 - [ ] Contribution submission.
 - [ ] Creator submission status.
 - [ ] Private reviewer queue and report workflow.
@@ -27,7 +40,7 @@
 
 ## Cross-cutting work
 
-- [ ] Owner approval of shared domain data shapes.
+- [x] Core Trip/TripDay/TripItem domain shapes approved; [ ] approve remaining domain shapes as their features are designed.
 - [ ] Per-feature threat models and guest/owner/other-user/reviewer access matrices.
 - [ ] Define private storage, consent wording, retention and owner-only access for Instagram field notes before collecting real submissions.
 - [ ] Supabase Auth, PostgreSQL schema, least-privilege grants and RLS.
@@ -38,6 +51,7 @@
 - [ ] Map owner-provided gallery photos to the 8 gallery frames per destination.
 - [ ] Decide distance-based pricing and multi-person/per-person estimate behavior.
 - [ ] Decide safe, revocable share-link lifetime/audience and response fields.
+- [ ] Define PDF fields and default exclusions for private notes/account data; specify token entropy, link expiry/revocation, permitted shared fields, and server/RLS allow/deny behavior before implementation.
 - [ ] Accessibility, mobile-device and security-focused checks for each implemented control.
 - [ ] India-specific privacy/legal owner review before collection or public launch.
 

@@ -159,6 +159,26 @@ export default async function PlaceDetailPage({ params }: { params: Promise<{ sl
             <small className="place-map-note">This opens an area search, not a verified place pin.</small>
           </section>
 
+          <section className="place-community-card" aria-labelledby="place-community-title" data-scroll-reveal="row">
+            <span className="place-community-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle className="place-community-icon-dot" cx="17.5" cy="6.7" r=".9" />
+              </svg>
+            </span>
+            <p className="eyebrow">Find us between the views</p>
+            <h2 id="place-community-title">Keep the story going.</h2>
+            <p>Follow TripViews for more mountain moments. Been here? Share what this place felt like through your eyes.</p>
+            <div className="place-community-profile" aria-label="TripViews Instagram profile link coming soon">
+              <span aria-hidden="true">◎</span><span>TripViews on Instagram</span><small>profile link coming soon</small>
+            </div>
+            <Link className="place-community-share" href="/#field-notes">
+              <span>Share your experience</span><span aria-hidden="true">↗</span>
+            </Link>
+            <small className="place-community-note">This is a preview for now; nothing is saved or sent.</small>
+          </section>
+
           <section className="place-report-card" aria-labelledby="place-report-title" data-scroll-reveal="row">
             <span className="place-report-icon" aria-hidden="true">i</span>
             <div><h2 id="place-report-title">Help keep details thoughtful.</h2><p>Reporting inaccurate information will be available once TripViews has its review process.</p></div>

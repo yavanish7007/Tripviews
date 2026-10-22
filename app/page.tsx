@@ -118,7 +118,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="field-notes-section section-wrap" aria-labelledby="field-notes-title" data-scroll-reveal="depth">
+        <section id="field-notes" className="field-notes-section section-wrap" aria-labelledby="field-notes-title" data-scroll-reveal="depth">
           <div className="field-notes-card">
             <div className="field-notes-intro">
               <p className="eyebrow">TripViews field notes</p>

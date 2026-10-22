@@ -1,6 +1,6 @@
 # TripViews Project Memory
 
-This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-10-21.
+This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-10-22.
 
 ## Durable decisions
 
@@ -19,7 +19,14 @@ This file records durable decisions and the current product state. It is not a s
 - Instagram username is optional profile information, not a login credential. Public visibility is undecided; default private.
 - Creator submissions require sign-in and must be private pending approval, with permission and attribution captured.
 - Shared trips are read-only, limited to intended content, hard to guess and revocable.
+- Trip sharing direction: owner can export an itinerary as PDF or share a link, including through the device share sheet/Instagram Story. A recipient must sign in to view the shared trip, which is read-only; “Add to My Trips” creates a separate editable copy under the recipient's account. Never let a recipient edit the owner's original trip through the share link. Link issuance, revocation, fields exposed, expiration and copy behavior require approved data shapes and security design before implementation.
+- Owner approved the core Trip/TripDay/TripItem shape proposal and its access intent on 2026-10-22. Detailed limits, share lifetime/scope, retention and PDF field policy remain open. Approval is for the proposed domain shapes, not a database schema or authorization implementation.
+- The owner considers the current `/trips/new` day-wise itinerary preview good enough to move forward, but wants to provide a visual reference before we revisit or finalize that layout. Ask for/use that reference at the next Create Trip layout revision; do not treat the current design as final.
+- Owner-approved sequencing: complete UI prototypes for the planned pages first, then begin backend integration. Keep security requirements documented during UI design. Use only clearly labeled fictional/demo data for account, personal dashboard, sharing and super-admin prototypes; never present mock gates as real authorization or enable real account/admin actions before server/database controls exist.
+- My Trips should eventually include a per-trip budget calculator. Until local prices and data are verified, its results remain illustrative estimates, not bookings or current quotes. PDF export should expose only an explicit, reviewed trip snapshot and must not leak private account details or internal identifiers.
 - Supabase Auth is the chosen direction for accounts. Least-privilege grants and RLS are required on every exposed table. No auth/database exists yet.
+- Initial verification direction: use an email confirmation link for account email verification; defer phone OTP until expected usage, SMS provider cost, rate limits/CAPTCHA, and India-specific requirements are reviewed. Production email delivery needs custom SMTP; Supabase's built-in mail service is for testing and has strict limits. This is a planning decision only; providers are not configured.
+- Required future account surfaces: an immersive private user dashboard at `/dashboard`; an account screen at `/account` with sign-in/login and create-account modes; and a separate super-admin dashboard at `/admin`. The user dashboard may show only the signed-in user's authorized records. `/admin` must deny ordinary users, guests, and reviewers unless separately granted the super-admin role. Never trust a client-supplied role or allow users to grant themselves elevated access.
 - Current budget calculator is public demo-only, local to the browser, with Delhi/Lucknow/Rishikesh origins, fixed destination, one person, date bounds and illustrative costs.
 - Distance-based travel pricing and per-person cost division for multiple travelers are future work.
 - Gallery is currently eight decorative frames per guide with quotes; no upload or See more behavior exists. Owner images should be mapped from `public/images/` once supplied.
@@ -34,27 +41,33 @@ This file records durable decisions and the current product state. It is not a s
 - Shared site shell, route-aware header, footer, CSS design tokens, motion system and responsive rules exist.
 - Explore supports static demo search and multi-tag filters; current demo destinations are fixed local data.
 - Four destination guide routes share a template, local demo copy, illustrative calculator, custom glass dropdown/calendar and gallery placeholders.
-- Place detail routes now share a responsive template for 12 demo place concepts (three per destination), linked from destination guide cards. The screen includes clearly labeled placeholder content, area-search directions, disabled save messaging, report-process messaging, a Creator's perspective demo card, and gallery image placeholders. It has no auth, persistence, submission, or database behavior and is awaiting owner review.
+- Place detail routes now share a responsive template for 12 demo place concepts (three per destination), linked from destination guide cards. The screen includes clearly labeled placeholder content, area-search directions, disabled save messaging, report-process messaging, a Creator's perspective demo card, gallery image placeholders, and a dark glass Instagram/community invite. “Share your experience” links to the Home field-notes preview; the Instagram profile row is a non-clickable placeholder until the owner supplies the public profile URL. No auth, persistence, Instagram messages, or database behavior is connected; owner approved the screen on 2026-10-22.
 - The Place detail creator card invites a personal point of view. Optional Instagram profile information remains private by default; public visibility is still undecided.
 - Route changes now show a shared branded loading state while the destination route finishes rendering. This improves feedback but does not reduce underlying server-render time. Home and Explore prefetch are enabled in the shared header.
 - Public image assets live under `public/images/`.
 - `proxy.ts` sets a CSP and response security headers. This is not a substitute for feature authorization or a production security review.
 - LAN dev-origin config is specific to the owner's current local network and may need updating if their address changes.
 - No Supabase, database, APIs for product data, sessions, trip saving, share tokens, creator upload, moderation queue or production deployment is connected.
+- My Trips at `/trips` has three fixed illustrative itinerary cards and links to public destination guides; the screen was approved 2026-10-22. `/trips/new` is a client-only non-saving preview with title, destination, optional origin/date range and traveler count; day cards; editable route text; categorized free-text stops; optional visit time; manual days without dates; and grouped preview. Edits remain in page memory only. The owner considers the layout good enough to proceed but will provide a reference before it is revisited/finalized.
+- `/trips/example-kasar` is an owner-approved Trip builder visual demo with fixed sample content and page-local edits. Its budget selector switches between bus/train and own vehicle and recalculates the illustrative travel line and total from fixed sample figures. It is not a real/private trip; there is no API, auth, database, or save action.
+- `/share/example-kasar` is an owner-approved shared-trip UI prototype using one fixed public example. Its demo gate and “add to My Trips” notice are local presentation only; there is no real authentication, share token, private trip lookup, or copy/save operation. The real shared-trip gate must be enforced by server/database controls later.
 
 ## Current review state
 
-Home, Explore and the Destination guide have been reviewed through owner-directed iterations. Place detail is the current screen awaiting owner review. Do not start My Trips until it is approved.
+`/account` sign-in/create-account UI prototype built on 2026-10-22 and awaiting owner review. It is non-persistent, shows a do-not-enter-real-credentials warning, offers a local recovery notice, and keeps optional Instagram username separate from login (private by default; public visibility undecided). Typecheck and source/diff security checks pass. Do not start the next screen until the owner reviews this one.
+
+Home, Explore, Destination guide, Place detail, My Trips, Trip builder demo, and shared-trip preview at `/share/example-kasar` have been reviewed/approved. The core trip data-shape proposal was approved on 2026-10-22. The owner accepted `/trips/new` as good enough to proceed, with a reference still needed before its layout is revisited. The `/account` prototype is the current review gate. After approval, continue with private user dashboard, creator/reviewer and role-restricted super-admin screens. Keep all previews fictional and non-persistent; do not enable real trip persistence or admin actions before Supabase Auth, server authorization, least-privilege grants and RLS are implemented and reviewed.
 
 ## Open decisions
 
-- Should Home's field-notes preview also appear on Explore and place detail pages? The owner requested placement across multiple pages; implement one screen at a time after approval.
+- Should Explore receive an Instagram/community invite? Place detail now has an invite card that links to the non-saving Home field-notes preview; no Instagram profile URL has been provided yet.
 - Which hosting provider/deployment adapter will be used for the installed Next.js version? README proposes Cloudflare Workers but it is unvalidated.
 - Confirm Supabase project, region, supported authentication methods and account recovery settings when integration begins.
 - Confirm object storage provider (Cloudflare R2 is proposed), file formats, max size/duration, per-user quotas, retention and public image processing.
 - Who can be a reviewer/admin, how that role is granted, and whether multiple reviewer levels are required?
 - Should an Instagram username ever be public? No public exposure until explicitly decided.
-- Which recipients can access a shared trip, and for how long? Link possession vs recipient account requirement is undecided.
+- How long shared-trip links remain valid, what exact fields they expose, and how owners revoke them. Current direction is sign-in required, read-only viewing, and a separate editable copy after “Add to My Trips.”
+- Which fields should PDF exports include by default, and which private notes or personal details must be excluded unless the owner explicitly chooses them?
 - What precise source/review process and freshness labels are needed for travel facts and estimates?
 - Owner review of India-specific privacy/legal requirements, retention, consent, grievance/contact process and creator rights.
 - For Instagram field notes: choose a private storage/retention and owner export workflow before collecting real submissions; never imply a message will definitely be delivered. Meta's messaging API may require the Instagram user to initiate contact.

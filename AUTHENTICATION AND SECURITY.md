@@ -2,13 +2,25 @@
 
 **Status:** Authentication and user-owned persistence are not implemented. Supabase Auth is the selected direction for future accounts. This document is a security plan, not a claim of certification or compliance.
 
+## UI-first prototype boundary
+
+The owner approved completing visual prototypes before backend integration. Prototypes for sign-in, personal dashboards, shared trips, and super-admin operations may use fictional fixed data and local-only interactions. They must visibly say when a gate/action is illustrative. A UI mock, disabled control, demo toggle, or hidden navigation item is not authentication or authorization. Do not show real personal/admin data or enable persistence/admin mutations until the server and database access controls below are implemented and reviewed.
+
+The `/account` prototype must warn users not to enter real credentials. Its controls must not POST form fields, call an auth provider, persist credentials, or log them. The optional Instagram username is profile information only, never a login credential; treat visibility as private until the owner decides otherwise. The mock recovery flow sends no email. No production auth method, password policy, confirmation policy, or callback behavior is implied by the visual form.
+
+The current `/account` prototype uses a local non-submitting control flow: native browser validation runs without application code reading credential values; valid fields are cleared and a notice says nothing was sent or saved. Recovery only displays a notice. This is not an authentication mechanism and must not be presented as one.
+
 ## Product decisions
 
 - Public destination browsing does not require an account.
 - Saving places or trips requires sign-in; restore the pending action after authentication.
 - Instagram username is optional profile information, not a login credential. Public visibility is undecided; default to private and do not include it in public responses.
+- Current owner direction for a future first verification flow: use email confirmation links initially; defer phone OTP until expected usage, provider costs, rate limits/CAPTCHA and India-specific requirements are reviewed. This does not select/configure a production SMTP or SMS provider. Supabase's built-in mail service is for testing; production email requires custom SMTP. See [Supabase custom SMTP guidance](https://supabase.com/docs/guides/auth/auth-smtp) and [phone sign-in guidance](https://supabase.com/docs/guides/auth/phone-login).
 - Creator submission requires sign-in; unapproved submissions and media remain private.
 - Shared trip recipients have read-only access to a limited view; owners can revoke sharing.
+- Planned account screens include `/account` for sign-in/login and account creation, `/dashboard` for the signed-in user's private records, and `/admin` for a separately restricted super-admin surface.
+- Super-admin access must be granted through a protected owner-controlled process, never through client input or a user-editable profile field. Guests, ordinary users and reviewers are denied `/admin` and its data/actions by default. Verify the role on the server and at the database boundary for every operation; require strong authentication (MFA should be evaluated before release), least privilege, and audit privileged changes without logging secrets or unnecessary personal data.
+- A dashboard UI is not an authorization boundary. User dashboard queries must scope records to the verified session owner. Super-admin UI and APIs must not load sensitive data until server-side role verification succeeds; hiding navigation alone is insufficient.
 
 ## Implementation requirements
 

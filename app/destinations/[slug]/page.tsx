@@ -199,7 +199,7 @@ function GuideCards({ items }: { items: GuideSection[] }) {
         item.slug ? (
           <Link className="guide-info-card guide-info-card-link" href={`/places/${item.slug}`} key={item.title} data-scroll-reveal="row">
             <span className="guide-card-index">0{index + 1}</span>
-            <div><h3>{item.title}</h3><p>{item.description}</p><span className="guide-card-open">Open place <span aria-hidden="true">↗</span></span></div>
+            <div><h3>{item.title}</h3><p>{item.description}</p><span className="guide-card-open">Explore this place <span aria-hidden="true">↗</span></span></div>
           </Link>
         ) : (
           <article className="guide-info-card" key={item.title} data-scroll-reveal="row">
@@ -307,7 +307,7 @@ export default async function DestinationGuidePage({ params }: { params: Promise
       <section className="guide-section" id="places" aria-labelledby="places-title">
         <div className="guide-section-heading" data-scroll-reveal="row">
           <div><p className="eyebrow">Small moments, nearby</p><h2 id="places-title">Places to explore</h2></div>
-          <p>Sample ideas for the guide. Confirm locations, access, and safety locally before heading out.</p>
+          <p>Tap anywhere on a card to open its place guide. These are sample ideas; confirm locations, access, and safety locally before heading out.</p>
         </div>
         <GuideCards items={guide.places} />
       </section>

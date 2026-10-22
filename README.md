@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** The responsive Home and Explore pages have been reviewed. The Destination guide is now a visual prototype for owner review. The pages are not connected to authentication, a database, or media storage; destination descriptions and planning estimates are illustrative.
+> **Project status:** UI-first sequencing is approved: prototype the planned screens using clearly labeled demo content, then move into backend integration. Home, Explore, Destination guides, Place detail, My Trips, Trip builder, and shared trip preview have been reviewed. Create Trip has a provisional non-saving preview; the owner will provide a reference before its layout is revisited. The `/account` UI prototype is now ready for review; it does not send or save credentials. Authentication, database persistence and media storage are not connected.
 
 ## Who it is for
 
@@ -22,7 +22,7 @@ Build TripViews in this order. The owner reviews and approves each foundation be
 1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
 2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
 3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
-4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, and Destination guides have been built through owner-directed review. The Place detail screen is the current screen for review; wait for approval before starting My Trips.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, Destination guides, Place detail, My Trips, Trip builder, and shared trip preview have been reviewed. The core Trip/TripDay/TripItem shape proposal is owner-approved; other domain shapes remain pending. Create Trip is provisionally accepted to proceed, with a reference needed before its layout is revisited. The `/account` prototype is built and awaiting review; do not start the next screen until it is approved. Do not connect persistence until Supabase Auth, server authorization and RLS are implemented and reviewed.
 
 ## MVP page map — owner-approved
 
@@ -35,14 +35,17 @@ This is a proposed information architecture, not a screen design. Routes are ill
 | 2 | Explore destinations `/destinations` | Search; lightweight filters; destination cards with image, short description, and planning snapshot | Destination guide |
 | 3 | Destination guide `/destinations/[slug]` | Overview; public demo budget calculator (departure city, dates, one traveler, bus/own-vehicle comparison); estimated budget and access snapshot; eight-frame editorial photo gallery; how to reach; best time/practical notes; places to visit; food and stays; creator filming ideas; build-a-trip action | Place details, trip builder, external directions, report flow |
 | 4 | Place detail `/places/[slug]` | Original/approved media gallery with creator credit; place description and category; approximate cost; access/timing notes; local tip or filming idea; directions; save to trip (requires sign-in); report information | Destination guide, account, trip builder, external map app, report flow |
-| 5 | My Trips `/trips` | Create a trip; saved trip cards; continue editing; open shared-trip settings | Trip builder, shared trip |
-| 6 | Trip builder `/trips/[tripId]` | Trip name/destination; day-by-day itinerary; add/reorder places; notes; rough budget summary; directions links; share controls | Place details, destination guide, shared trip |
-| 7 | Shared trip `/share/[token]` | Read-only trip overview; day-by-day plan; included place details; rough budget; directions links; creator/content credits | Destination guide, place details, create/return to own trip |
-| 8 | Sign in / create account `/account` | Sign in or create an account; optional Instagram username in profile setup; return to the action the user started | Save places/trips, submit contribution, manage submissions |
-| 9 | Submit contribution `/contribute` | Select destination; submit a place or practical tip; attach creator-owned/permitted photo or short video; attribution and rights confirmation; submission confirmation | Account, destination guide, My Contributions |
-| 10 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
-| 11 | Private review queue `/admin/review` | Pending creator submissions and reports; submission/media preview; attribution and rights details; approve, request changes, reject, or hide content | My Contributions, published destination/place, report flow |
-| 12 | About, Contact, Privacy, Terms | Purpose and contact route; privacy, terms, content rights and reporting details | Footer links and relevant report/contribution flows |
+| 5 | My Trips `/trips` | Create a trip; saved trip cards; continue editing; trip budget calculator; export a trip as PDF; manage a read-only share link and share it through the device's sharing options | Create Trip form, Trip builder, shared trip |
+| 5a | Create Trip `/trips/new` | Trip title; primary destination; optional departure city and dates; day-wise route from/to and free-text stops for route detours, viewpoints, cafés/restaurants, must-visit places/temples or other; optional visit time; non-saving preview until authenticated persistence is implemented | My Trips, Trip builder |
+| 6 | Trip builder `/trips/[tripId]` | Trip name/destination; day-by-day itinerary; add/reorder places; notes; rough budget summary with bus/train or own-vehicle travel choice; directions links; share controls | Place details, destination guide, shared trip |
+| 7 | Shared trip `/share/[token]` | Sign-in gate; read-only trip overview; day-by-day plan; included place details; rough budget; directions links; creator/content credits; add a copy to My Trips | Destination guide, place details, editable personal trip copy |
+| 8 | Sign in / create account `/account` | Sign in/login and create-account modes; recovery; optional Instagram username in profile setup; return to the action the user started | User dashboard, save places/trips, submit contribution |
+| 9 | User dashboard `/dashboard` | Private profile and account controls; saved places; personal trips and draft status; contribution status; shortcuts to continue planning | My Trips, trip builder, saved place, My Contributions, account settings |
+| 10 | Submit contribution `/contribute` | Select destination; submit a place or practical tip; attach creator-owned/permitted photo or short video; attribution and rights confirmation; submission confirmation | Account, destination guide, My Contributions |
+| 11 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
+| 12 | Private review queue `/admin/review` | Pending creator submissions and reports; submission/media preview; attribution and rights details; approve, request changes, reject, or hide content | My Contributions, published destination/place, report flow |
+| 13 | Super-admin dashboard `/admin` | Restricted operational overview; account/role and reviewer management; moderation and abuse metrics; audited administrative actions | Review queue, account administration, operational settings |
+| 14 | About, Contact, Privacy, Terms | Purpose and contact route; privacy, terms, content rights and reporting details | Footer links and relevant report/contribution flows |
 
 ### Proposed page connections
 
@@ -66,7 +69,7 @@ flowchart LR
   PLACE -. report information .-> REVIEW
 ```
 
-Saving a place or trip requires sign-in. If a signed-out visitor tries to save, return them to the original place/trip action after account creation or sign-in. The Instagram username is optional profile information, not a login credential; whether it appears publicly will be decided during profile-flow design. A public creator-profile directory is not included in this MVP proposal; creator credit appears on the submitted content itself.
+Saving a place or trip requires sign-in. If a signed-out visitor tries to save, return them to the original place/trip action after account creation or sign-in. Shared itinerary links are intended to require sign-in to view and remain read-only; a recipient can add a separate copy to their own trips and edit that copy. PDF export and link-sharing are planned features, not implemented. The Instagram username is optional profile information, not a login credential; whether it appears publicly will be decided during profile-flow design. A public creator-profile directory is not included in this MVP proposal; creator credit appears on the submitted content itself.
 
 ## Visual direction
 

@@ -1,6 +1,6 @@
 # TripViews Database Plan
 
-**Status:** No database is implemented. Supabase PostgreSQL is the approved direction, pending owner account setup, data-shape review and a feature-specific threat model.
+**Status:** No database is implemented. Supabase PostgreSQL is the approved direction. The core Trip/TripDay/TripItem domain-shape proposal and intended access model were approved on 2026-10-22; migrations still require owner setup and feature-specific security review.
 
 ## Principles
 
@@ -31,13 +31,41 @@
 
 These are conceptual shapes for review, not finalized table names, columns or migrations.
 
+## Owner-approved Trip and itinerary domain shapes — not a database migration
+
+This proposal supports the My Trips creation flow, a day-by-day builder, an illustrative budget, and later PDF/share features. It is a domain model proposal, not a database migration.
+
+| Shape | Proposed fields | Notes |
+|---|---|---|
+| `Trip` | `id`, `ownerUserId`, `title`, `primaryDestinationId` (optional), `originCity` (optional), `startDate` (optional), `endDate` (optional), `travelerCount` (default 1), `createdAt`, `updatedAt` | Private by default. Itinerary places can span destinations; primary destination is for display/filtering. `ownerUserId` always comes from the verified server session. Avoid storing a calculated estimate as authoritative price. |
+| `TripDay` | `id`, `tripId`, `dayNumber`, `date` (optional), `title` (optional), `privateNote` (optional), `position` | Day order is controlled by the owner; dates must be valid and fall within trip dates when dates are present. |
+| `TripItem` | `id`, `tripDayId`, `placeId` (optional), `label` (free-text place name), `category` (`route`, `viewpoint`, `cafe`, `must-visit`, `other`), `plannedTime` (optional local time), `position`, `privateNote` (optional) | Revised to support owner-requested custom route stops, cafés, viewpoints and temples beyond the finite public catalog. Validate text length and category on server; preserve itinerary order. Reordering/removing items must verify ownership through the parent trip. This is a proposal revision, not a migration. |
+| `TripBudgetEstimate` (computed view, not stored initially) | `originCity`, destination, dates/duration, traveler count, transport choice, line-item estimates, total, per-person estimate, disclaimer | Estimate is illustrative and calculated from reviewed local rates. No booking, payment or live quote. Persist only if the owner approves a future snapshot/audit need. |
+
+Suggested first creation flow: signed-out user selects Create a trip and is sent to sign-in with the action preserved; signed-in user creates a private draft with a title and optional destination/origin/dates, then continues into the builder. Trip content is private until the owner explicitly shares a limited read-only projection. A recipient must authenticate to view the projection; “Add to My Trips” copies approved fields into a new trip owned by that recipient. The original remains unchanged.
+
+### Proposed trip access matrix
+
+| Data/action | Guest | Trip owner | Other signed-in user | Reviewer/admin |
+|---|---|---|---|---|
+| List/read private trips | Deny | Own trips only | Deny | Deny by default |
+| Create/update/delete trip, days or items | Deny | Own trips only | Deny | Deny by default |
+| Read shared trip | Deny; preserve return to sign-in | Owner can view original | Allow minimal read-only projection only after authentication and with an active, unexpired share | No special access by default |
+| Copy shared trip to own account | Deny until authenticated | Not applicable | Allow a validated copy into own account; subsequent edits affect only the copy | Deny by default |
+| Create/revoke share | Deny | Own trip only | Deny | Deny by default |
+| Export PDF | Deny | Own trip after explicit action | Only their own copy; shared projection export is a future explicit decision | Deny by default |
+
+Security controls before implementation: verify Supabase Auth on every server mutation/read; derive owner IDs from session, never request bodies; enforce ownership in server code and RLS on every exposed trip table; deny by default including reviewer access; validate dates, counts, text lengths and item ownership; bound trip/day/item counts; protect writes against CSRF; use safe errors and logs without private notes or tokens. Share tokens should be high-entropy, stored hashed, revocable/expiring, excluded from logs/referrers, and return only selected fields. Rate-limit create/update/copy/export/share actions with low-cost controls; identify any paid provider before reliance. No paid service is needed for this proposal.
+
+Focused checks required when implemented: guest CRUD denied; owner CRUD allowed only for own records; cross-user ID/IDOR reads and writes denied; reviewer denied without a separately approved role; share projection read-only and unavailable before sign-in or after revocation/expiry; copying creates an independent recipient-owned trip; unsafe/oversized fields and excessive itinerary sizes rejected; private notes and identifiers omitted from PDF/share output unless explicitly approved. Remaining risks: retention/deletion, reviewer support access, exact sharing lifetime/scope, and India-specific privacy/legal review remain undecided.
+
 ## Candidate access matrix (must be refined per feature)
 
 | Data/action | Guest | Owner | Other signed-in user | Reviewer/admin |
 |---|---|---|---|---|
 | Published destination/place | Read approved public fields | Same | Same | Read and moderate with audit trail |
 | Private trip | Deny | Read/write own | Deny | Deny by default; access only if a narrowly justified support workflow is approved and audited |
-| Shared trip | Read limited view with valid, active share capability | Read/write and revoke | Read limited view only if authorized by share rule | No special access by default |
+| Shared trip | Deny; redirect to sign-in while preserving return action | Read/write original and revoke | Authenticated recipient may read minimal active shared projection only | No special access by default |
 | Unapproved contribution/media | Deny | Read/edit own draft or submission as allowed | Deny | Read/review under assigned role |
 | Approved contribution fields | Read published subset | Manage own creator-submission status as designed | Read published subset | Review/hide with audit |
 | Report details | Submit; no list access | Read own report status only if decided | Deny | Read/resolve; minimize reporter identity exposure |
