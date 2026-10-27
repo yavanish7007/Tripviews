@@ -13,6 +13,7 @@ These rules capture project decisions and collaboration expectations. `AGENTS.md
 7. Do not treat hiding a control or route in the UI as authorization.
 8. Demo content and estimates must be clearly identified as illustrative until verified.
 9. Do not invent product decisions. Record open questions for the owner.
+10. For each feature, discuss and document which product surfaces and roles need it before implementation. If a feature requires a super-admin view or action, explicitly review and document its purpose, data, permissions and access boundaries; consider whether related controls are also needed for travelers, creators, reviewers or other roles. Do not assume every feature belongs in the super-admin account.
 
 ## Security rules
 

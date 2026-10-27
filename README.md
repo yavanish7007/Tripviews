@@ -32,7 +32,7 @@ This is a proposed information architecture, not a screen design. Routes are ill
 |---|---|---|---|
 | Shared | Site shell on all pages | Header: TripViews, Explore, My Trips, Contribute, account/profile entry; page content; footer: About, Contact, Privacy, Terms | Main navigation and footer pages |
 | 1 | Home `/` | Destination search; featured mountain destinations; useful trip-planning highlights; creator filming inspiration; how TripViews works | Explore results, destination guides, sign-in, contribution flow |
-| 2 | Explore destinations `/destinations` | Search; lightweight filters; destination cards with image, short description, and planning snapshot | Destination guide |
+| 2 | Explore destinations `/destinations` | Search; lightweight filters; destination cards with image, short description, planning snapshot; entry point to suggest a missing place | Destination guide, place suggestion form |
 | 3 | Destination guide `/destinations/[slug]` | Overview; public demo budget calculator (departure city, dates, one traveler, bus/own-vehicle comparison); estimated budget and access snapshot; eight-frame editorial photo gallery; how to reach; best time/practical notes; places to visit; food and stays; creator filming ideas; build-a-trip action | Place details, trip builder, external directions, report flow |
 | 4 | Place detail `/places/[slug]` | Original/approved media gallery with creator credit; place description and category; approximate cost; access/timing notes; local tip or filming idea; directions; save to trip (requires sign-in); report information | Destination guide, account, trip builder, external map app, report flow |
 | 5 | My Trips `/trips` | Create a trip; saved trip cards; continue editing; trip budget calculator; export a trip as PDF; manage a read-only share link and share it through the device's sharing options | Create Trip form, Trip builder, shared trip |
@@ -41,10 +41,10 @@ This is a proposed information architecture, not a screen design. Routes are ill
 | 7 | Shared trip `/share/[token]` | Sign-in gate; read-only trip overview; day-by-day plan; included place details; rough budget; directions links; creator/content credits; add a copy to My Trips | Destination guide, place details, editable personal trip copy |
 | 8 | Sign in / create account `/account` | Sign in/login and create-account modes; recovery; optional Instagram username in profile setup; return to the action the user started | User dashboard, save places/trips, submit contribution |
 | 9 | User dashboard `/dashboard` | Private profile and account controls; saved places; personal trips and draft status; contribution status; shortcuts to continue planning | My Trips, trip builder, saved place, My Contributions, account settings |
-| 10 | Submit contribution `/contribute` | Select destination; submit a place or practical tip; attach creator-owned/permitted photo or short video; attribution and rights confirmation; submission confirmation | Account, destination guide, My Contributions |
+| 10 | Submit contribution `/contribute` | Select destination; submit a place or practical tip as text; attribution; submission confirmation | Account, destination guide, My Contributions |
 | 11 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
 | 12 | Private review queue `/admin/review` | Pending creator submissions and reports; submission/media preview; attribution and rights details; approve, request changes, reject, or hide content | My Contributions, published destination/place, report flow |
-| 13 | Super-admin dashboard `/admin` | Restricted operational overview; account/role and reviewer management; moderation and abuse metrics; audited administrative actions | Review queue, account administration, operational settings |
+| 13 | Super-admin dashboard `/admin` | Restricted operational overview; account/role and reviewer management; moderation and abuse metrics; private queue of suggested places; audited administrative actions | Review queue, place suggestions, account administration, operational settings |
 | 14 | About, Contact, Privacy, Terms | Purpose and contact route; privacy, terms, content rights and reporting details | Footer links and relevant report/contribution flows |
 
 ### Proposed page connections
@@ -107,16 +107,25 @@ The first version is a responsive website that works well on phones, tablets, an
 - Save places and filming ideas to a trip board.
 - Arrange saved places by day, add notes, and share a read-only trip plan.
 - Report information that is incorrect, unsafe, or no longer current.
+- Suggest a place that is not covered yet; the request is private and appears in the super-admin review area.
 
 ### Creator contributions
 
-- Submit a place, practical tip, photo, or short video.
-- Add attribution and confirm that the creator owns the media or has permission to share it.
+- Submit a place or practical tip as text.
 - See whether a contribution is pending review, approved, or needs changes.
 - Keep new submissions private until a reviewer approves them.
 
+User photo/video upload is excluded from the first release to avoid storage, moderation, and media-processing costs. The planned savings can go toward ads and marketing. Curated photography supplied by the owner may still be included as static site assets. Revisit user uploads after launch; if added later, implement the required upload security and moderation controls first.
+
+### Place suggestions
+
+- Let travelers request a guide for a place that is not on TripViews yet.
+- Keep suggestions private; only the super-admin can review them. A suggestion is a request, not a promise that the place will be added.
+- Before building, decide whether guests can submit, the minimum fields to collect, retention/deletion, and spam controls. Never expose submissions in public APIs or to ordinary users/reviewers by default.
+
 ### Not in the first release
 
+- User photo or video uploads and creator media attachments.
 - Unlimited original video storage or 4K streaming.
 - Downloading or reposting media from Instagram or other creators without permission.
 - Booking checkout, direct messages, public comments, or a general social feed.

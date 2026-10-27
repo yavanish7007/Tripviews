@@ -10,6 +10,7 @@
 4. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 5. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
 6. Continue documenting the data shapes, access matrix and threat model as each screen is designed; complete feature-specific security review before any data-backed implementation.
+7. For each proposed feature, decide and document its destination page/account surface and required roles. Explicitly discuss super-admin access when needed and check whether other roles need related controls; do not assume placement.
 
 ## MVP screen queue
 
@@ -32,6 +33,7 @@
 - [ ] Review `/account` sign-in/create-account prototype; no auth is connected.
 - [ ] Private user dashboard.
 - [ ] Separate super-admin dashboard with server-verified role assignment and audited privileged actions.
+- [ ] Design a private “Suggest a place” request flow and a super-admin review queue. Decide guest/sign-in eligibility, minimal fields, retention/deletion, spam controls and allow/deny checks before implementation.
 - [ ] Instagram Story/device-share entry point for the same share link; no direct Instagram API integration planned.
 - [ ] Contribution submission.
 - [ ] Creator submission status.
@@ -44,7 +46,7 @@
 - [ ] Per-feature threat models and guest/owner/other-user/reviewer access matrices.
 - [ ] Define private storage, consent wording, retention and owner-only access for Instagram field notes before collecting real submissions.
 - [ ] Supabase Auth, PostgreSQL schema, least-privilege grants and RLS.
-- [ ] Private creator-media storage, upload validation, quotas, moderation and EXIF policy.
+- [Later phase] If user photo/video uploads are reintroduced after v1, implement private creator-media storage, server-side validation, quotas, moderation and EXIF policy before enabling them.
 - [ ] Rate limits and abuse handling for auth, saving, sharing, reports and uploads.
 - [ ] Production hosting decision and deployment prototype.
 - [ ] Source and verify destination information and budget rates; current numbers are illustrative.
@@ -57,7 +59,7 @@
 
 ## Not planned for MVP (revisit only with owner direction)
 
-Bookings, direct messages, public comments, social feed, unlimited video/4K, AI planning, native mobile apps, and unverified live weather or route-risk claims.
+Bookings, direct messages, public comments, social feed, user photo/video uploads in the first release, unlimited video/4K, AI planning, native mobile apps, and unverified live weather or route-risk claims. Revisit creator media uploads after v1; planned cost savings are intended for ads and marketing.
 
 ## Decisions required from owner
 
