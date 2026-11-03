@@ -2,6 +2,8 @@
 
 Use this checklist to collect real place details for **Kasar, Munsyari, Jibhi and Sojha**. You can prepare an Excel workbook with one row per place using the columns below, then share it when your research is ready.
 
+Future super-admin place management should use structured fields matching the current destination/place guide content and this template, including image references, credits/permissions, sources, and verification dates. This template does not authorize visitor uploads; the admin image-selection workflow remains to be decided.
+
 ## Excel column headings
 
 Copy this header row into the first row of Excel. Use one row for each place. Keep the same place name consistent wherever it appears.

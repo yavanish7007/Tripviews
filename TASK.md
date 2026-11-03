@@ -27,6 +27,7 @@
 - [ ] Review the `/account` sign-in/create-account prototype; no auth is connected. Wait for owner approval before starting the next screen.
 - [ ] Immersive private user dashboard `/dashboard`; show only the authenticated user's own saved places, trips, and creator status after authorization is implemented.
 - [ ] Separate super-admin dashboard `/admin`; server-verified super-admin role only, no self-grant, audit sensitive actions, deny guests/users/reviewers by default.
+- [ ] Include super-admin place/destination content management: structured add/edit/publish/unpublish flow so routine guide additions do not require code edits. Match the current destination/place guide fields and repeatable sections, including hero/gallery image references, captions, credits and permissions; use the research template for factual source/verification fields. Keep drafts private and published records public. Decide approved static image selection separately because visitor photo uploads are excluded from v1.
 - [ ] My Trips real features: private saved-trip list, create/continue planning, per-trip illustrative budget calculator, PDF export, and revocable share-link management. Requires Supabase Auth and server/database access controls before persistence.
 - [x] Trip builder visual demo with editable day-by-day itinerary and illustrative budget; real persistence remains pending.
 - [ ] Sign-in-gated, read-only shared trip; recipient can add an editable personal copy; owner can revoke link.

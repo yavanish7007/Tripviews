@@ -44,7 +44,7 @@ This is a proposed information architecture, not a screen design. Routes are ill
 | 10 | Submit contribution `/contribute` | Select destination; submit a place or practical tip as text; attribution; submission confirmation | Account, destination guide, My Contributions |
 | 11 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
 | 12 | Private review queue `/admin/review` | Pending creator submissions and reports; submission/media preview; attribution and rights details; approve, request changes, reject, or hide content | My Contributions, published destination/place, report flow |
-| 13 | Super-admin dashboard `/admin` | Restricted operational overview; account/role and reviewer management; moderation and abuse metrics; private queue of suggested places; audited administrative actions | Review queue, place suggestions, account administration, operational settings |
+| 13 | Super-admin dashboard `/admin` | Restricted operational overview; add and manage destination/place guide records through a structured admin form; account/role and reviewer management; moderation and abuse metrics; private queue of suggested places; audited administrative actions | Place and destination guides, review queue, place suggestions, account administration, operational settings |
 | 14 | About, Contact, Privacy, Terms | Purpose and contact route; privacy, terms, content rights and reporting details | Footer links and relevant report/contribution flows |
 
 ### Proposed page connections
@@ -122,6 +122,14 @@ User photo/video upload is excluded from the first release to avoid storage, mod
 - Let travelers request a guide for a place that is not on TripViews yet.
 - Keep suggestions private; only the super-admin can review them. A suggestion is a request, not a promise that the place will be added.
 - Before building, decide whether guests can submit, the minimum fields to collect, retention/deletion, and spam controls. Never expose submissions in public APIs or to ordinary users/reviewers by default.
+
+### Super-admin place management
+
+- Add and manage destination and place guide content through a structured form in the super-admin dashboard, so routine content updates do not require editing application code.
+- Published guide content is public; drafts and unpublished edits remain private. Only a server-verified super-admin may create, edit, publish, unpublish, or remove records. Reviewers and ordinary users do not receive these permissions by default.
+- Make the editor a structured field-for-field match for the content shown on current destination and place guides—not a single generic text box. Include the current guide sections and repeatable items, image/hero/gallery references and captions, plus the research template's credits, permissions, sources, and last-checked details.
+- Validate fields on the server and at the database boundary, use safe text rendering, keep an audit trail for publish and edit actions, and test guest/owner/other-user/reviewer/super-admin permissions.
+- No visitor photo uploads are included in v1. Decide whether the admin editor selects approved static site assets or needs a separately secured owner-only media workflow; include image credits and permission checks either way.
 
 ### Not in the first release
 
