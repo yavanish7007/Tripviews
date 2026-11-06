@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 
 type SiteHeaderProps = {
   activePage: "home" | "explore" | "trips" | "contribute" | null;
@@ -13,9 +14,12 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
   const [isNavDocked, setIsNavDocked] = useState(false);
   const [isScrollSqueezed, setIsScrollSqueezed] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
+  const scrollFrame = useRef<number | null>(null);
   const scrollSettleTimer = useRef<number | null>(null);
 
   useEffect(() => {
+    setPortalReady(true);
     router.prefetch("/");
     router.prefetch("/destinations");
 
@@ -28,32 +32,35 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
       setShowBackToTop((current) => current === (scrollY > 320) ? current : scrollY > 320);
     };
     const handleScroll = () => {
-      updateDockedState();
-      if (window.scrollY <= 24) {
+      if (scrollFrame.current !== null) return;
+      scrollFrame.current = window.requestAnimationFrame(() => {
+        scrollFrame.current = null;
+        updateDockedState();
+        if (window.scrollY <= 24) {
+          if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
+          scrollSettleTimer.current = null;
+          setIsScrollSqueezed(false);
+          return;
+        }
+        setIsScrollSqueezed(true);
         if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
-        scrollSettleTimer.current = null;
-        setIsScrollSqueezed(false);
-        return;
-      }
-      setIsScrollSqueezed(true);
-      if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
-      scrollSettleTimer.current = window.setTimeout(() => {
-        setIsScrollSqueezed(false);
-        scrollSettleTimer.current = null;
-      }, 160);
+        scrollSettleTimer.current = window.setTimeout(() => {
+          setIsScrollSqueezed(false);
+          scrollSettleTimer.current = null;
+        }, 160);
+      });
     };
 
     updateDockedState();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
       if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
     };
   }, [router]);
 
-  return (
-    <>
-    <div className={`site-header-spacer${isNavDocked ? " site-header-spacer-active" : ""}`} aria-hidden="true" />
+  const header = (
     <header className={`site-header${isNavDocked ? " site-header-nav-docked" : ""}`}>
       <a className="brand" href="/" aria-label="TripViews home">
         <span className="brand-mark" aria-hidden="true">
@@ -81,6 +88,12 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
         </nav>
       </div>
     </header>
+  );
+
+  return (
+    <>
+    <div className={`site-header-spacer${isNavDocked ? " site-header-spacer-active" : ""}`} aria-hidden="true" />
+    {isNavDocked && portalReady ? createPortal(header, document.body) : header}
     <button
       className={`back-to-top${showBackToTop ? " back-to-top-visible" : ""}`}
       type="button"

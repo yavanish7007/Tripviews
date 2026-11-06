@@ -6,10 +6,12 @@
 
 - Use the README's AIVenture travel UI screenshot as inspiration for cinematic photography, shape-led hero imagery and a calm glassy interface. Do not copy its logo, composition, or branded assets.
 - Keep TripViews branding and sage/forest/teal palette, warm cream surfaces and restrained amber details.
+- Support both light and dark themes: follow the device preference on first visit, then remember the visitor's explicit toggle choice. Dark mode uses a near-black/slate base with restrained cool highlights, readable text and crisp blurred liquid-glass surfaces across both page backgrounds and inner cards/forms; avoid a green-tinted page wash. Keep the floating theme control compact (38px) and inset from the viewport edges.
 - Use liquid-glass panels selectively across page sections, with blur, translucent dark gradients, fine light borders and readable contrast. The owner has preferred blurrier, darker gradients over pale/weak glass.
 - Destination imagery is prominent. Cards and hero containers use intentional, consistent rounded/organic shapes; hero guide frames keep a consistent height and crop across portrait and landscape sources.
 - Use expressive serif italic destination lines alongside clear sans-serif UI text.
 - Motion should feel smooth and noticeable but remain controlled and respect reduced motion. Scroll reveals should replay as elements enter the viewport; image breathing and card hover lift are used where appropriate.
+- Reuse the slow, glossy wave sheen from the My Trips hero across glass cards, forms, navigation-adjacent surfaces and page containers. Keep the sweep subtle enough to preserve text and image clarity, and disable its motion for reduced-motion preferences.
 - Hovered cards should lift/pop smoothly without clipping content or making controls hard to reach.
 
 ## Shared patterns
@@ -17,6 +19,7 @@
 - Persistent shared header/navigation, account entry, main content and footer.
 - Keep the account entry as a circular profile slot at the end of the navigation capsule, so sign-in and future signed-in avatar states share one consistent control. Until authentication exists, show a neutral profile icon; do not fabricate a user avatar or expose profile data.
 - On mobile and touch-first tablet layouts, keep the header in its normal top position initially, then dock only the navigation capsule near the bottom safe area after scrolling. On desktop, preserve the existing top-docked behavior.
+- Keep the floating theme control inset from the viewport edges. The touch-screen dock must be fixed to the bottom safe area and keep every navigation label and the profile action readable above page content.
 - Center the desktop navigation capsule both in the initial header and docked state, and keep its resting size consistent between both states. During active scrolling, give the capsule a very slight squeeze, then smoothly restore its normal shape shortly after scrolling stops. Release the squeeze immediately while returning near the top. Provide a small shared back-to-top button after scrolling, positioned clear of the bottom navigation on phones/tablets.
 - Reuse navigation and Explore filter capsule styling, search forms, destination cards, glass information capsules, budget form controls, custom glass date/calendar controls, icon-only circular actions and guide gallery frames.
 - Navigation is currently a distinct blurred glass capsule per owner direction; the request to connect it to the hero was reverted. Keep the current separate state unless explicitly changed.

@@ -18,6 +18,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var r=document.documentElement;var t=localStorage.getItem("tripviews-theme");var s=t==="dark"||t==="light"?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-theme",s);r.setAttribute("data-theme-source",t==="dark"||t==="light"?"user":"system");document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=s==="dark"?"#090a0c":"#f3f5f0"})}catch(e){var r=document.documentElement;var s=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",s);r.setAttribute("data-theme-source","system")}})()`,
+          }}
+        />
+      </head>
       <body><SiteShell>{children}</SiteShell></body>
     </html>
   );

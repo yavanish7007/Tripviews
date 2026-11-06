@@ -178,3 +178,27 @@ The current Home page is a visual prototype. It does not implement authenticatio
 ### Still pending
 
 - Remaining UI prototypes, Supabase Auth and database/RLS, private creator submissions and uploads, secure revocable trip sharing, feature-specific security checks and rate limits, deployment, verified destination content, and India-specific privacy/legal owner review.
+
+## 2026-11-07
+
+### Completed
+
+- Refined the site-wide dark theme into a more consistent near-black glass palette, including cards, forms, search controls, navigation, profile control, and action buttons.
+- Adjusted the theme toggle size and spacing from the viewport edges, and kept the theme choice responsive across desktop, tablet, and mobile layouts.
+- Extended the subtle glossy glass-wave effect across shared cards and containers while removing the stray horizontal bar caused by a positioning conflict in the home hero.
+- Updated the shared design and memory notes to describe the current theme and visual direction.
+
+### Focused checks
+
+- `npm run typecheck` passes.
+- `git diff --check` passes.
+- CSS parsing passed; reviewed the hero positioning rules that caused the stray bar and removed the conflicting shared positioning override.
+- No backend, storage, account data, or authorization behavior was added or changed in this visual update.
+
+### Next session
+
+- Review the owner-provided 3D design prompt, try it as a reversible visual experiment, and decide together whether to keep it. Do not treat the experiment as approved until reviewed.
+
+### Still pending
+
+- Remaining UI prototypes and owner reviews; Supabase Auth, database/RLS, private creator submissions and uploads, secure revocable trip sharing, feature-specific security checks and rate limits, verified destination content, deployment, and India-specific privacy/legal owner review.

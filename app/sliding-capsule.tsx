@@ -22,6 +22,9 @@ type SlidingCapsuleProps = {
 type Gesture = {
   pointerId: number;
   startValue: string;
+  startX: number;
+  startY: number;
+  didDrag: boolean;
 };
 
 export default function SlidingCapsule({
@@ -104,15 +107,25 @@ export default function SlidingCapsule({
     gestureRef.current = {
       pointerId: event.pointerId,
       startValue: option.value,
+      startX: event.clientX,
+      startY: event.clientY,
+      didDrag: false,
     };
-    setIsDragging(true);
-    setPreviewValue(option.value);
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     const gesture = gestureRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
+
+    const deltaX = event.clientX - gesture.startX;
+    const deltaY = event.clientY - gesture.startY;
+    if (!gesture.didDrag && Math.abs(deltaX) > 8 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      gesture.didDrag = true;
+      setIsDragging(true);
+      setPreviewValue(gesture.startValue);
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    if (!gesture.didDrag) return;
 
     const capsule = capsuleRef.current;
     if (capsule && capsule.scrollWidth > capsule.clientWidth) {
@@ -134,6 +147,14 @@ export default function SlidingCapsule({
       gestureRef.current = null;
       setIsDragging(false);
       setPreviewValue(null);
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+      return;
+    }
+
+    if (!gesture.didDrag) {
+      gestureRef.current = null;
       if (event.currentTarget.hasPointerCapture(event.pointerId)) {
         event.currentTarget.releasePointerCapture(event.pointerId);
       }

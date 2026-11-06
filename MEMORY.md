@@ -8,10 +8,12 @@ This file records durable decisions and the current product state. It is not a s
 - Initial destinations: Kasar, Munsyari, Jibhi and Sojha.
 - Use the approved page map in README and build one screen at a time; stop at each screen for owner review.
 - Use the shared TripViews visual style throughout: sage/forest/teal, dark blurred liquid glass, destination photography, intentional organic shapes and smooth restrained motion.
+- The My Trips hero glossy wave is the shared glass-surface sheen reference. Reuse a subtler slow wave across cards, forms and main page containers, respecting reduced-motion preferences.
 - Navigation stays its own blurred capsule for now; the attempted connection/overlap with the hero was reverted at the owner's direction.
 - The account entry is a circular profile slot inside the navigation capsule. Until authentication exists, use a neutral profile icon; later show only the signed-in user's avatar in that same slot.
 - After scrolling, only the navigation capsule remains docked; hide the TripViews mark/name. Keep the capsule floating gently, dock it smoothly without shifting page content, and honor reduced-motion preferences.
 - On mobile and touch-first tablets, dock that capsule at the bottom safe area after scrolling; leave the initial header at the top. Desktop remains top-docked.
+- Theme preference follows the device setting on first visit and remembers a manual light/dark toggle. The requested dark direction is near-black/slate with subtle cool highlights and clear, shiny blurred glass across page and inner surfaces (not a green page background); use a 38px toggle comfortably inset from the viewport edges and a neutral charcoal profile action in dark mode.
 - Keep the desktop capsule centered and the same resting size in initial and docked header states. Briefly squeeze it very slightly during active scrolling, restore it smoothly after scrolling stops, and release the squeeze immediately while returning near the top. Show a small shared back-to-top control after scrolling, clear of the mobile/tablet dock.
 - Design for desktop, tablet and mobile. Mobile controls must function, not only look correct.
 - Every destination hero gets a place-specific poetic line; maintain a consistent image frame/crop.
