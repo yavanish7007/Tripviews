@@ -181,6 +181,14 @@ The current Home page is a visual prototype. It does not implement authenticatio
 
 ## 2026-11-07
 
+### Visual foundation experiment (pending owner review)
+
+- Added an isolated, reversible styling layer with twilight/saffron and regional tint variables, self-hosted DM Sans and Cormorant Garamond, shared type/spacing/layout tokens, hairlines, soft shadows, and a restrained grain layer.
+- Added app-level Lenis + GSAP ScrollTrigger synchronization and replayable reveal motion; native touch scrolling stays intact, and reduced-motion preference disables the smooth motion.
+- Kept pages, labels, routes, search, filters, demo data, forms, and security boundaries unchanged. No backend, API, database, storage, secret, or paid service was introduced.
+- Owner review required before adopting this as the locked design system.
+- TypeScript check passes and the local dev server returns HTTP 200. A production build did not finish in the available run and needs follow-up if production output is required.
+
 ### Completed
 
 - Refined the site-wide dark theme into a more consistent near-black glass palette, including cards, forms, search controls, navigation, profile control, and action buttons.
@@ -202,3 +210,29 @@ The current Home page is a visual prototype. It does not implement authenticatio
 ### Still pending
 
 - Remaining UI prototypes and owner reviews; Supabase Auth, database/RLS, private creator submissions and uploads, secure revocable trip sharing, feature-specific security checks and rate limits, verified destination content, deployment, and India-specific privacy/legal owner review.
+
+## 2026-11-08
+
+### Completed
+
+- Recorded owner approval of the updated `/account` prototype.
+- Built and refined the sample-only `/dashboard` visual prototype using the owner's glass dashboard reference, with scenic trip artwork, dark/light glass widgets, saved places, contribution preview, and profile shortcut.
+- Added the supplied `public/Avatars/Avatar-1.png` as large decorative artwork in the dashboard feature panel. Its head now rises above the widget while the lower edge stays masked; scroll-linked motion moves it down as the feature enters view and returns it on reverse scroll. Reduced-motion remains respected.
+- Recorded that 13 avatar assets are present. Only `Avatar-1.png` is used; ask the owner next session how to use the remaining 12 before integrating them.
+- Updated README, TASK, MEMORY, DESIGN, feature development and security notes. The dashboard visual version is accepted for now; real dashboard data remains blocked on backend authorization.
+
+### Focused checks and security
+
+- `npm run typecheck` passes and `git diff --check` passes.
+- The dashboard still contains fixed illustrative data and bundled public assets only. No account session, API, database, storage, or mutation was introduced. The dashboard is not a private dashboard until server authorization and RLS are implemented.
+- The avatar image is decorative sample artwork, not user identity data or an upload. No security guarantees are claimed for future data-backed behavior.
+
+### Next session
+
+- First ask the owner how they want to use the 13 avatar assets in `public/Avatars`; do not use the remaining 12 until directed.
+- Continue with the next UI page one screen at a time, pausing for owner review after each screen.
+
+### Still pending
+
+- User and super-admin dashboards backed by Supabase Auth, server-side authorization, least-privilege grants and RLS; remaining UI screens and review gates; secure sharing and creator workflows; verified place content; feature-specific rate limits and security checks; deployment and India-specific privacy/legal owner review.
+- The daily code and documentation changes are committed on `main` and will be pushed to the configured GitHub remote in this closeout. The other 12 unused avatar images remain local until the owner decides how to use them.

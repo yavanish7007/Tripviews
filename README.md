@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** UI-first sequencing is approved: prototype the planned screens using clearly labeled demo content, then move into backend integration. Home, Explore, Destination guides, Place detail, My Trips, Trip builder, and shared trip preview have been reviewed. Create Trip has a provisional non-saving preview; the owner will provide a reference before its layout is revisited. The `/account` UI prototype is now ready for review; it does not send or save credentials. Authentication, database persistence and media storage are not connected.
+> **Project status:** UI-first sequencing is approved: prototype the planned screens using clearly labeled demo content, then move into backend integration. Home, Explore, Destination guides, Place detail, My Trips, Trip builder, shared trip preview, the updated `/account` screen, and the `/dashboard` visual prototype have been accepted for now. The dashboard follows the owner's glass reference, includes `Avatar-1.png` as decorative art and uses fixed sample content only. The owner added 13 avatar assets; intended use for the remaining assets is an open discussion for the next work session. Create Trip has a provisional non-saving preview; the owner will provide a reference before its layout is revisited. Authentication, database persistence and media storage are not connected.
 
 ## Who it is for
 
@@ -22,7 +22,7 @@ Build TripViews in this order. The owner reviews and approves each foundation be
 1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
 2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
 3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
-4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, Destination guides, Place detail, My Trips, Trip builder, and shared trip preview have been reviewed. The core Trip/TripDay/TripItem shape proposal is owner-approved; other domain shapes remain pending. Create Trip is provisionally accepted to proceed, with a reference needed before its layout is revisited. The `/account` prototype is built and awaiting review; do not start the next screen until it is approved. Do not connect persistence until Supabase Auth, server authorization and RLS are implemented and reviewed.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, Destination guides, Place detail, My Trips, Trip builder, shared trip preview, updated `/account`, and the current sample-only `/dashboard` visual prototype have been reviewed and accepted for now. Before the next screen, ask the owner how to use the 13 supplied avatar assets. The core Trip/TripDay/TripItem shape proposal is owner-approved; other domain shapes remain pending. Create Trip is provisionally accepted to proceed, with a reference needed before its layout is revisited. Do not connect persistence until Supabase Auth, server authorization and RLS are implemented and reviewed.
 
 ## MVP page map — owner-approved
 
@@ -30,7 +30,7 @@ This is a proposed information architecture, not a screen design. Routes are ill
 
 | Order | Page / route | Sections in order | Connects to |
 |---|---|---|---|
-| Shared | Site shell on all pages | Header: TripViews, Explore, My Trips, Contribute, account/profile entry; page content; footer: About, Contact, Privacy, Terms | Main navigation and footer pages |
+| Shared | Site shell on all pages | Header: TripViews, Explore, My Trips, Contribute, account/profile entry; page content; grouped Explore/Plan/More footer links and social profile placeholders | Main navigation and footer pages |
 | 1 | Home `/` | Destination search; featured mountain destinations; useful trip-planning highlights; creator filming inspiration; how TripViews works | Explore results, destination guides, sign-in, contribution flow |
 | 2 | Explore destinations `/destinations` | Search; lightweight filters; destination cards with image, short description, planning snapshot; entry point to suggest a missing place | Destination guide, place suggestion form |
 | 3 | Destination guide `/destinations/[slug]` | Overview; public demo budget calculator (departure city, dates, one traveler, bus/own-vehicle comparison); estimated budget and access snapshot; eight-frame editorial photo gallery; how to reach; best time/practical notes; places to visit; food and stays; creator filming ideas; build-a-trip action | Place details, trip builder, external directions, report flow |
@@ -39,7 +39,7 @@ This is a proposed information architecture, not a screen design. Routes are ill
 | 5a | Create Trip `/trips/new` | Trip title; primary destination; optional departure city and dates; day-wise route from/to and free-text stops for route detours, viewpoints, cafés/restaurants, must-visit places/temples or other; optional visit time; non-saving preview until authenticated persistence is implemented | My Trips, Trip builder |
 | 6 | Trip builder `/trips/[tripId]` | Trip name/destination; day-by-day itinerary; add/reorder places; notes; rough budget summary with bus/train or own-vehicle travel choice; directions links; share controls | Place details, destination guide, shared trip |
 | 7 | Shared trip `/share/[token]` | Sign-in gate; read-only trip overview; day-by-day plan; included place details; rough budget; directions links; creator/content credits; add a copy to My Trips | Destination guide, place details, editable personal trip copy |
-| 8 | Sign in / create account `/account` | Sign in/login and create-account modes; recovery; optional Instagram username in profile setup; return to the action the user started | User dashboard, save places/trips, submit contribution |
+| 8 | Sign in / create account `/account` | Sign in/login and create-account modes; recovery; optional Instagram username in profile setup; opposite-direction public destination preview rails; return to the action the user started | User dashboard, save places/trips, submit contribution |
 | 9 | User dashboard `/dashboard` | Private profile and account controls; saved places; personal trips and draft status; contribution status; shortcuts to continue planning | My Trips, trip builder, saved place, My Contributions, account settings |
 | 10 | Submit contribution `/contribute` | Select destination; submit a place or practical tip as text; attribution; submission confirmation | Account, destination guide, My Contributions |
 | 11 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
@@ -83,7 +83,10 @@ Design cues we want to explore:
 - Subtle, purposeful animation that supports discovery without delaying content or distracting from it.
 - Every destination hero has a distinct, place-specific poetic line, set in an elegant serif italic style. Keep this required when adding destinations to the shared guide data.
 - Responsive layouts designed for phones first, while remaining comfortable on tablets and laptops.
+- Start visitors in dark mode regardless of their device setting; remember their explicit light/dark choice for later visits.
 - Readable contrast over images and glass effects; honor reduced-motion preferences and keep effects lightweight on mobile.
+
+The owner requested a reversible premium visual-foundation experiment (November 2026) with a twilight/saffron palette, self-hosted display and body fonts, shared spacing and layout tokens, subtle grain, and Lenis/GSAP scroll motion. It is currently pending owner review and is not yet the locked TripViews design system; remove the experiment marker/import and its stylesheet to roll it back.
 
 The reference presents AI route optimization, real-time weather, and terrain-risk analysis. These are **not** TripViews MVP promises. The first release should show curated recommendations and practical trip information only; add live or safety-sensitive features only when reliable data and operations are available.
 
@@ -155,6 +158,15 @@ You can start the website yourself from Windows whenever you want to show it to 
 5. Open Chrome or another browser and go to [http://localhost:3000](http://localhost:3000).
 
 To stop the server, click the PowerShell window and press **Ctrl+C**. Next time, repeat these five steps. This address opens the site on the same computer running the server.
+
+### Open TripViews on a phone or tablet
+
+1. Connect the phone/tablet and laptop to the same non-guest Wi-Fi network.
+2. In the project PowerShell window, start the server with `pnpm dev -- --hostname 0.0.0.0` and leave that window open.
+3. On Windows, open Command Prompt and type `ipconfig`. Find the laptop's active Wi-Fi or Ethernet adapter and note its **IPv4 Address**. This can change when the router renews the connection.
+4. On the phone/tablet, open `http://<laptop-IPv4>:3000` (for example, `http://192.168.31.130:3000`). Use the current address shown by `ipconfig`.
+
+Next.js dev resources are allowed for the laptop's current private network addresses automatically. If the phone cannot connect, check that both devices are on the same Wi-Fi, confirm the current IPv4 address, and allow Node.js through Windows Firewall on private networks if Windows asks. This is for local review only; do not expose the development server to the public internet.
 
 ### First-time setup on a new computer
 

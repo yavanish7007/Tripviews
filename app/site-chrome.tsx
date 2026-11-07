@@ -12,6 +12,7 @@ type SiteHeaderProps = {
 export function SiteHeader({ activePage }: SiteHeaderProps) {
   const router = useRouter();
   const [isNavDocked, setIsNavDocked] = useState(false);
+  const [isTouchLayout, setIsTouchLayout] = useState(false);
   const [isScrollSqueezed, setIsScrollSqueezed] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
@@ -22,6 +23,13 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
     setPortalReady(true);
     router.prefetch("/");
     router.prefetch("/destinations");
+
+    const touchLayoutQuery = window.matchMedia("(max-width: 1023px)");
+    const updateTouchLayout = () => {
+      setIsTouchLayout(touchLayoutQuery.matches || navigator.maxTouchPoints > 0);
+    };
+    updateTouchLayout();
+    touchLayoutQuery.addEventListener("change", updateTouchLayout);
 
     const updateDockedState = () => {
       const scrollY = window.scrollY;
@@ -54,6 +62,7 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
     updateDockedState();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
+      touchLayoutQuery.removeEventListener("change", updateTouchLayout);
       window.removeEventListener("scroll", handleScroll);
       if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
       if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
@@ -61,7 +70,7 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
   }, [router]);
 
   const header = (
-    <header className={`site-header${isNavDocked ? " site-header-nav-docked" : ""}`}>
+    <header className={`site-header${isNavDocked ? " site-header-nav-docked" : ""}${isNavDocked && isTouchLayout ? " site-header-touch-docked" : ""}`}>
       <a className="brand" href="/" aria-label="TripViews home">
         <span className="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
@@ -112,22 +121,55 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer" data-scroll-reveal="row">
-      <a className="brand footer-brand" href="/" aria-label="TripViews home">
-        <span className="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <path d="M5 26.5 14.1 12l5.1 7.1 3.5-4.7L31 26.5H5Z" />
-            <path d="m11.1 26.5 6.6-10.1 6.9 10.1" />
-            <circle cx="26.8" cy="9.2" r="2.2" />
-          </svg>
-        </span>
-        <span className="brand-word">trip<span>views</span></span>
-      </a>
-      <p>Find your next view from here.</p>
-      <nav aria-label="Footer navigation">
-        <a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
-      </nav>
-      <span className="footer-note">Made for the way there.</span>
+    <footer className="site-footer site-footer-studio" data-scroll-reveal="row">
+      <div className="site-footer-main">
+        <div className="site-footer-brand-block">
+          <a className="brand footer-brand" href="/" aria-label="TripViews home">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M5 26.5 14.1 12l5.1 7.1 3.5-4.7L31 26.5H5Z" />
+                <path d="m11.1 26.5 6.6-10.1 6.9 10.1" />
+                <circle cx="26.8" cy="9.2" r="2.2" />
+              </svg>
+            </span>
+            <span className="brand-word">trip<span>views</span></span>
+          </a>
+          <p>Find your next view from here.</p>
+          <span className="footer-note">Made for the way there.</span>
+        </div>
+        <nav aria-label="Discover links">
+          <h2>Discover</h2>
+          <a href="/destinations">Explore places</a>
+          <a href="/destinations/kasar">Kasar guide</a>
+          <a href="/destinations/jibhi">Jibhi guide</a>
+        </nav>
+        <nav aria-label="Plan links">
+          <h2>Plan</h2>
+          <a href="/trips">My Trips</a>
+          <a href="/trips/new">Create a trip</a>
+          <a href="/contribute">Contribute a local tip</a>
+        </nav>
+        <div className="site-footer-socials" aria-label="TripViews social profiles">
+          <h2>Find us elsewhere</h2>
+          <p>Our social pages are coming soon.</p>
+          <div className="site-footer-social-list">
+            <span aria-label="Instagram profile coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.5" r=".8"/></svg>Instagram</span>
+            <span aria-label="Facebook profile coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-.9.4-1.5 1.6-1.5H18V3.8c-.8-.1-1.7-.3-2.8-.3-2.9 0-4.8 1.7-4.8 4.9V10H7.5v3h2.9v8"/></svg>Facebook</span>
+            <span aria-label="YouTube profile coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube</span>
+          </div>
+        </div>
+        <nav aria-label="TripViews information">
+          <h2>More</h2>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </div>
+      <div className="site-footer-bottom">
+        <small>© 2026 TripViews · Preview content is illustrative.</small>
+        <small>Thoughtful guides for the way there.</small>
+      </div>
     </footer>
   );
 }

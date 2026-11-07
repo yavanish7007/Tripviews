@@ -10,6 +10,25 @@ The `/account` prototype must warn users not to enter real credentials. Its cont
 
 The current `/account` prototype uses a local non-submitting control flow: native browser validation runs without application code reading credential values; valid fields are cleared and a notice says nothing was sent or saved. Recovery only displays a notice. This is not an authentication mechanism and must not be presented as one.
 
+### Account place showcase and site footer preview
+
+- **Data:** fixed public destination names, regions, short descriptions, four existing local image assets and internal guide links. The social area shows Instagram, Facebook and YouTube as unavailable placeholders until the owner supplies the real profile URLs. It collects no user data.
+- **Roles:** guests and signed-in users may view the same public preview. Owners/admins receive no additional data or action on this screen. No private dashboard or admin resource is present.
+- **Trust boundaries:** content and image paths are bundled with the application; there are no user-controlled URLs, external social redirects, API calls, database reads/writes, or uploads. Place cards link only to existing public guide routes.
+- **Likely abuse:** malformed links or unsafe user content, external redirect abuse, oversized repeated media requests, and motion that can cause discomfort. Controls: fixed local content, fixed internal destinations, no active social links, a finite set of optimized local images, pause control, keyboard focus, and a reduced-motion static layout.
+- **Access matrix:** guest—allow public rails/footer and public guide navigation; owner—same; another user—same, with no access to private records; reviewer/admin—same, with no privileged data or controls.
+- **Rate limits and cost:** none are needed for the static preview because it has no write endpoint or account operation. It adds no paid service; image optimization uses the existing Next.js deployment path.
+- **Focused checks:** verify all four route slugs and image paths, ensure cloned motion cards are absent from the accessibility tree and keyboard order, confirm pause/reduced-motion behavior, and review both theme selectors. TypeScript and diff checks should pass. Remaining risks: actual small-device rendering still needs owner review; real social links and owner-provided banners remain pending.
+
+### User dashboard preview
+
+- **Data:** fixed fictional trip title/progress, three public destination cards, a sample contribution status, bundled images and the static decorative `/public/Avatars/Avatar-1.png` artwork supplied by the owner. No email, Instagram handle, user-specific avatar, user ID, session data or private record is read or stored.
+- **Roles/access today:** this UI-only route is publicly reachable and renders the same clearly labeled sample for guest, owner, another user and reviewer/admin. It provides no privileged/admin view. This is not a real private dashboard.
+- **Trust boundary and abuse:** values and routes are fixed in the server-rendered page; there is no user input, query parameter, external URL, fetch, API, database, storage or mutation. Main risks are sample data being mistaken for account data, and future IDOR/XSS if dynamic fields are added. The persistent preview notice, fixed internal links and escaped React text are controls.
+- **Production allow/deny target:** guest—deny private dashboard; owner—read/update own records only; another user—deny; reviewer/admin—deny by default. Require Supabase Auth session verification on the server and owner-scoped RLS for every exposed table/query. UI route hiding alone is insufficient.
+- **Rate limits/cost:** no write or auth operation exists here, so no rate limit or new paid service is needed for this preview.
+- **Focused checks:** inspect the route for API/network calls, user-controlled identifiers and unsafe HTML; check sample labels and intended internal links; confirm the supplied PNG is decorative and not announced as the signed-in identity; verify the avatar drifts down on scroll and returns on reverse scroll, widget reveals replay, and all motion remains static for reduced motion; review both themes. Run TypeScript and diff checks. Remaining risks: owner-scoped behavior, server denials and RLS cannot be verified until backend work; phone/tablet rendering needs owner review.
+
 ## Product decisions
 
 - Public destination browsing does not require an account.

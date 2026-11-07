@@ -1,0 +1,298 @@
+/* Reversible visual-foundation trial. Remove this import and the html data attribute to roll back. */
+html[data-visual-experiment="premium"] {
+  --twilight: #111315;
+  --twilight-raised: #191c1e;
+  --saffron: #d3a05d;
+  --text-light: #f1f0e9;
+  --region-uttarakhand: #25483b;
+  --region-himachal: #d8e1e3;
+  --region-neutral: #827f76;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --layout-max: 1240px;
+  --layout-gutter: clamp(16px, 4.2vw, 64px);
+  --type-display: clamp(3rem, 6.2vw, 5.6rem);
+  --type-title: clamp(2rem, 3.5vw, 3.5rem);
+  --type-section: clamp(1.75rem, 2.5vw, 2.75rem);
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-control: 999px;
+  --shadow-soft: 0 18px 48px rgba(15, 20, 18, 0.12), inset 0 1px rgba(255,255,255,.24);
+  --shadow-ambient: 0 26px 72px rgba(23, 38, 31, .13), inset 0 1px rgba(255,255,255,.55);
+  --shadow-card: 0 12px 30px rgba(23, 38, 31, .1), inset 0 1px rgba(255,255,255,.34);
+  --shadow-card-hover: 0 24px 48px rgba(18, 32, 25, .2), inset 0 1px rgba(255,255,255,.42);
+  --shadow-control: 0 8px 22px rgba(23, 38, 31, .09), inset 0 1px rgba(255,255,255,.46);
+  --shadow-focus: 0 0 0 4px rgba(171, 119, 54, .2);
+  --focus-ring: #94672f;
+  --motion-duration-ui: 320ms;
+  --motion-duration-surface: 680ms;
+  --motion-duration-entry: 480ms;
+  --hairline-light: rgba(38, 44, 41, .14);
+  --hairline-dark: rgba(235, 238, 235, .14);
+  --motion-ease: cubic-bezier(.16, 1, .3, 1);
+  --font-sans: "DM Sans Variable", Arial, Helvetica, sans-serif;
+  --font-display: "Cormorant Garamond Variable", Georgia, "Times New Roman", serif;
+}
+
+html[data-visual-experiment="premium"] body {
+  line-height: 1.65;
+  background: #e9e9e2;
+  font-family: var(--font-sans);
+}
+html[data-visual-experiment="premium"] body::before { content: none; }
+html[data-visual-experiment="premium"] :is(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+html[data-visual-experiment="premium"] :is(h3, h4, p, button, input, select, textarea) { font-family: var(--font-sans); }
+html[data-visual-experiment="premium"] :is(a, button, input, select, textarea) { transition-timing-function: var(--motion-ease); }
+html[data-visual-experiment="premium"] :is(.section-wrap, .site-footer, .explore-intro, .explore-results, .guide-page, .place-page, .trips-page, .trip-create-page, .trip-builder-page, .shared-trip-page, .account-page) {
+  --section-gutter: var(--layout-gutter);
+}
+html[data-visual-experiment="premium"] .section-wrap,
+html[data-visual-experiment="premium"] .site-footer { width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-max)); }
+
+html[data-visual-experiment="premium"][data-theme="light"] .site-frame {
+  border-color: var(--hairline-light);
+  background: linear-gradient(150deg, #e8e9e2 0%, #dfe2da 62%, #d8ddd6 100%);
+  box-shadow: 0 24px 72px rgba(29, 36, 32, .12), inset 0 1px rgba(255,255,255,.8);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] {
+  --forest: #253a33;
+  --forest-deep: #192720;
+  --sage: #929a93;
+  --sage-pale: #191c1e;
+  --mist: var(--twilight);
+  --stone: #25282a;
+  --teal: #a9c8be;
+  --amber: var(--saffron);
+  --ink: var(--text-light);
+  --muted: #b5b8b2;
+  --glass: rgba(25, 28, 30, .72);
+  --glass-border: var(--hairline-dark);
+  --theme-heading: var(--text-light);
+  --theme-copy: #c8c9c3;
+  --theme-panel: linear-gradient(145deg, #1c2021, #141719);
+  --theme-panel-border: var(--hairline-dark);
+  --shadow-ambient: 0 28px 82px rgba(0, 0, 0, .36), inset 0 1px rgba(255,255,255,.1);
+  --shadow-card: 0 15px 38px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.12);
+  --shadow-card-hover: 0 25px 56px rgba(0, 0, 0, .42), inset 0 1px rgba(255,255,255,.2);
+  --shadow-control: 0 9px 26px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.14);
+  --shadow-focus: 0 0 0 4px rgba(225, 177, 104, .22);
+  --focus-ring: #e1b168;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] body,
+html[data-visual-experiment="premium"][data-theme="dark"] .site-frame {
+  background: linear-gradient(145deg, #16191a 0%, #101213 58%, #141716 100%);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .site-frame {
+  border-color: var(--hairline-dark);
+  box-shadow: 0 24px 72px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
+}
+
+/* Keep forest-colored content readable against dark glass surfaces. */
+html[data-visual-experiment="premium"][data-theme="dark"] .account-story-note .account-story-mark {
+  border-color: rgba(230, 238, 235, .23);
+  background: linear-gradient(145deg, rgba(245,248,247,.09), rgba(19,22,25,.5));
+  box-shadow: inset 0 1px rgba(255,255,255,.12);
+  color: #e1e8e5;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-story-note .account-story-mark svg circle {
+  fill: #e1b168;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] :is(
+  .text-link,
+  .guide-snapshot strong,
+  .place-demo-notice strong,
+  .place-report-card h2,
+  .trip-builder-stats strong,
+  .route-loading-copy,
+  .account-story h1 em
+) {
+  color: #dce9df;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .text-link {
+  border-bottom-color: rgba(220, 233, 223, .42);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .text-link:hover,
+html[data-visual-experiment="premium"][data-theme="dark"] .guide-breadcrumbs a:hover {
+  color: #f1d39b;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .text-link:hover {
+  border-bottom-color: rgba(241, 211, 155, .72);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-page .trip-create-back {
+  color: #e2e8e5;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-page .trip-create-back:hover {
+  color: #f1d39b;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-page .trip-create-back span {
+  border-color: rgba(228, 236, 233, .26);
+  background: linear-gradient(140deg, rgba(53, 58, 63, .9), rgba(21, 24, 27, .88));
+  box-shadow: inset 0 1px rgba(255,255,255,.18);
+  color: #e8eeeb;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-page .account-submit {
+  border-color: rgba(238, 243, 241, .62);
+  background: linear-gradient(135deg, #e9edeb, #c4cbca);
+  color: #202426;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-page .account-submit:hover {
+  background: linear-gradient(135deg, #f3f5f4, #d5dbda);
+  color: #171a1c;
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .account-page .account-submit span {
+  border: 1px solid rgba(241, 245, 244, .28);
+  background: linear-gradient(145deg, #343a3f, #191c20);
+  color: #f2f4f3;
+}
+
+/* Region character stays in small details so destination photography remains the focus. */
+html[data-visual-experiment="premium"] .destination-card.kasar,
+html[data-visual-experiment="premium"] .destination-card.munsyari { --region-accent: var(--region-uttarakhand); }
+html[data-visual-experiment="premium"] .destination-card.jibhi,
+html[data-visual-experiment="premium"] .destination-card.sojha { --region-accent: var(--region-himachal); }
+html[data-visual-experiment="premium"] .destination-card-copy { border-color: color-mix(in srgb, var(--region-accent, var(--region-neutral)) 34%, transparent); }
+
+/* One quiet grain, shared hairlines, and restrained card sheen. */
+html[data-visual-experiment="premium"] .site-frame::after {
+  position: absolute;
+  z-index: 120;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  content: "";
+  opacity: .045;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+html[data-visual-experiment="premium"] :is(.hero, .destination-card, .search-form, .explore-controls, .guide-hero, .guide-info-card, .guide-local-panel, .guide-practical-band, .place-hero, .place-fact-card, .place-community-card, .trips-intro, .trip-create-form, .trip-builder-itinerary, .account-layout, .account-card, .field-notes-form, .how-it-works, .step-card) {
+  border-color: color-mix(in srgb, var(--ink) 13%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] :is(.hero, .destination-card-copy, .search-form, .explore-controls, .explore-filters, .guide-snapshot, .guide-info-card, .guide-local-panel, .guide-practical-band, .place-fact-card, .place-access-card, .place-action-card, .place-community-card, .place-creator-card, .trip-preview-card, .trip-create-form, .trip-builder-itinerary, .account-card, .field-notes-form, .how-it-works, .step-card) {
+  border-color: var(--hairline-dark);
+}
+html[data-visual-experiment="premium"] :is(.hero::before, .hero-glass::after, .hero-note::after, .search-form::after, .destination-card-copy::after, .guide-info-card::after, .guide-local-panel::after, .guide-practical-band::after, .place-fact-card::after, .place-community-card::after, .step-card::after) {
+  opacity: .26;
+  filter: blur(4px);
+  animation-duration: 16s;
+}
+
+html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] {
+  opacity: 0;
+  translate: none;
+  rotate: none;
+  scale: 1;
+  transform-style: preserve-3d;
+  transition: none;
+  will-change: transform, opacity;
+}
+html[data-visual-experiment="premium"] .destination-card,
+html[data-visual-experiment="premium"] :is(.step-card, .guide-info-card, .place-fact-card, .trip-preview-card) {
+  transition-timing-function: var(--motion-ease);
+}
+
+@media (max-width: 760px) {
+  html[data-visual-experiment="premium"] .site-frame::after { opacity: .025; }
+  html[data-visual-experiment="premium"] :is(.section-wrap, .site-footer) { width: calc(100% - 32px); }
+}
+
+/* Studio polish: distinct elevation tiers keep the page from reading as one repeated card preset. */
+html[data-visual-experiment="premium"] :is(.hero, .guide-hero, .place-hero, .how-it-works, .field-notes-card, .account-layout, .trips-intro, .trip-builder-summary) {
+  box-shadow: var(--shadow-ambient);
+}
+html[data-visual-experiment="premium"] :is(.destination-card, .step-card, .guide-gallery-card, .guide-info-card, .guide-info-card-link, .place-fact-card, .place-access-card, .place-action-card, .place-community-card, .trip-preview-card, .trip-day-card, .trip-builder-day-panel, .shared-trip-day) {
+  box-shadow: var(--shadow-card);
+}
+html[data-visual-experiment="premium"] :is(.destination-card, .step-card, .guide-gallery-card, .guide-info-card-link, .place-fact-card, .place-access-card, .place-action-card, .place-community-card, .trip-preview-card, .trip-day-card, .trip-builder-day-panel, .shared-trip-day):hover {
+  box-shadow: var(--shadow-card-hover);
+}
+html[data-visual-experiment="premium"] :is(.search-form, .explore-controls, .explore-filters, .budget-form, .budget-options, .account-mode-switch, .trip-transport-toggle) {
+  box-shadow: var(--shadow-control);
+}
+html[data-visual-experiment="premium"] .button { border-radius: var(--radius-control); }
+
+/* A compact entry rhythm for newly rendered pages; scroll reveals remain responsible for later sections. */
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(-n+8) {
+  animation: studio-page-arrive var(--motion-duration-entry) var(--motion-ease) both;
+}
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(2) { animation-delay: 60ms; }
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(3) { animation-delay: 120ms; }
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(4) { animation-delay: 180ms; }
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(5) { animation-delay: 240ms; }
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(6) { animation-delay: 300ms; }
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(7) { animation-delay: 360ms; }
+html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(8) { animation-delay: 420ms; }
+@keyframes studio-page-arrive {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Shared timing and keyboard states for links, controls, and navigation. */
+html[data-visual-experiment="premium"] :is(a, button, input, select, textarea, summary, [role="button"], [role="tab"]) {
+  transition-timing-function: var(--motion-ease);
+}
+html[data-visual-experiment="premium"] :is(a, button, input, select, textarea, summary, [role="button"], [role="tab"]) {
+  transition-duration: var(--motion-duration-ui);
+}
+html[data-visual-experiment="premium"] :is(.destination-card, .guide-gallery-card, .guide-info-card-link, .place-hero, .step-card, .trip-preview-card, .trip-day-card) {
+  transition-duration: var(--motion-duration-surface);
+}
+html[data-visual-experiment="premium"] :is(a[href], button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: var(--shadow-focus);
+}
+html[data-visual-experiment="premium"] :is(a[href], button:not(:disabled), summary, [role="button"]) { cursor: pointer; }
+html[data-visual-experiment="premium"] button:disabled { cursor: not-allowed; }
+html[data-visual-experiment="premium"] a[href]:not(.destination-card, .guide-gallery-card, .guide-info-card-link, .brand, .button, .main-nav a, .main-nav-account):hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-visual-experiment="premium"] button:not(:disabled):hover { filter: brightness(1.035); }
+  html[data-visual-experiment="premium"] button:not(:disabled):active { filter: brightness(.96); }
+  html[data-visual-experiment="premium"] .main-nav a:hover:not([aria-current="page"]) { color: var(--teal); }
+  html[data-visual-experiment="premium"] .sliding-capsule-option:hover:not([aria-pressed="true"]) { color: var(--teal); }
+}
+/* Preserve the requested thank-you moment while drawing its decorative burst in TripViews' palette. */
+html[data-visual-experiment="premium"] .field-note-celebration-icon { font-size: 0; }
+html[data-visual-experiment="premium"] .field-note-celebration-icon::after {
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(145deg, #f4d89d, #d6a656);
+  clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 34%);
+  content: "";
+}
+html[data-visual-experiment="premium"] .field-note-confetti span { width: 6px; height: 12px; border-radius: 2px; background: #e6c17d; color: transparent; font-size: 0; }
+html[data-visual-experiment="premium"] .field-note-confetti span:nth-child(2n) { width: 5px; height: 5px; border-radius: 50%; background: #b7d3c5; }
+html[data-visual-experiment="premium"] .field-note-confetti span:nth-child(3n) { width: 4px; height: 14px; background: #f1e9d7; }
+html[data-visual-experiment="premium"] .field-note-confetti span:nth-child(4),
+html[data-visual-experiment="premium"] .field-note-confetti span:nth-child(6) { background: #e5b168; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-experiment="premium"] main > :not([data-scroll-reveal]):nth-child(-n+8) { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-experiment="premium"] *,
+  html[data-visual-experiment="premium"] *::before,
+  html[data-visual-experiment="premium"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] { opacity: 1; transform: none; }
+}

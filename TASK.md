@@ -4,8 +4,8 @@
 
 ## Immediate next steps
 
-1. Review the `/account` sign-in/create-account prototype and provide feedback; do not start another screen until approved.
-2. Continue one screen at a time with the private `/dashboard`, creator flows, reviewer tools, and separate `/admin` super-admin dashboard.
+1. Ask the owner how they want to use the 13 avatar assets added to `public/Avatars`; only `Avatar-1.png` is currently used as decorative dashboard artwork. Do not integrate the others until directed.
+2. Continue one screen at a time with the next planned creator flow, reviewer tools, and the separate `/admin` super-admin dashboard, stopping after each screen for review.
 3. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 4. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 5. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
@@ -24,15 +24,15 @@
   - [x] Create Trip non-saving preview at `/trips/new`; owner considers it good enough to proceed on 2026-10-22. Layout is provisional; owner will provide a visual reference before a future revision.
 - [x] Trip builder demo at `/trips/example-kasar`; fixed illustrative data and page-local edits only, including a bus/train vs own-vehicle budget selector. Owner approved 2026-10-22; no persistence or auth.
 - [x] Shared trip preview at `/share/example-kasar`; owner approved. Read-only sample, prototype sign-in gate and copy explanation only; no real tokens or backend access.
-- [ ] Review the `/account` sign-in/create-account prototype; no auth is connected. Wait for owner approval before starting the next screen.
-- [ ] Immersive private user dashboard `/dashboard`; show only the authenticated user's own saved places, trips, and creator status after authorization is implemented.
+- [x] Review the updated `/account` screen; owner approved 2026-11-08. No auth is connected.
+- [x] Review the `/dashboard` sample-only user dashboard prototype; owner accepted the visual version for now on 2026-11-08. Production dashboard must show only the authenticated user's own records after authorization is implemented.
 - [ ] Separate super-admin dashboard `/admin`; server-verified super-admin role only, no self-grant, audit sensitive actions, deny guests/users/reviewers by default.
 - [ ] Include super-admin place/destination content management: structured add/edit/publish/unpublish flow so routine guide additions do not require code edits. Match the current destination/place guide fields and repeatable sections, including hero/gallery image references, captions, credits and permissions; use the research template for factual source/verification fields. Keep drafts private and published records public. Decide approved static image selection separately because visitor photo uploads are excluded from v1.
 - [ ] My Trips real features: private saved-trip list, create/continue planning, per-trip illustrative budget calculator, PDF export, and revocable share-link management. Requires Supabase Auth and server/database access controls before persistence.
 - [x] Trip builder visual demo with editable day-by-day itinerary and illustrative budget; real persistence remains pending.
 - [ ] Sign-in-gated, read-only shared trip; recipient can add an editable personal copy; owner can revoke link.
-- [ ] Review `/account` sign-in/create-account prototype; no auth is connected.
-- [ ] Private user dashboard.
+- [x] Review updated `/account` sign-in/create-account screen; owner approved 2026-11-08. No auth is connected.
+- [x] Review sample-only `/dashboard` prototype; visual version accepted for now 2026-11-08. Production private user dashboard still requires backend authorization.
 - [ ] Separate super-admin dashboard with server-verified role assignment and audited privileged actions.
 - [ ] Design a private “Suggest a place” request flow and a super-admin review queue. Decide guest/sign-in eligibility, minimal fields, retention/deletion, spam controls and allow/deny checks before implementation.
 - [ ] Instagram Story/device-share entry point for the same share link; no direct Instagram API integration planned.
@@ -63,5 +63,8 @@
 Bookings, direct messages, public comments, social feed, user photo/video uploads in the first release, unlimited video/4K, AI planning, native mobile apps, and unverified live weather or route-risk claims. Revisit creator media uploads after v1; planned cost savings are intended for ads and marketing.
 
 ## Decisions required from owner
+
+- [ ] Review the reversible sitewide studio-polish pass: page-entry reveal, tiered shadows, shared interaction timing and focus treatment.
+- [ ] Review the reversible premium visual-foundation trial in the browser and decide whether to keep, revise, or roll it back before treating its palette and typography as the shared design system.
 
 See `MEMORY.md` section **Open decisions**. Do not infer a decision from the presence of a placeholder or a technology listed as proposed in README.

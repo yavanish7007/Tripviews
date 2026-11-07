@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type Theme = "light" | "dark";
 
@@ -17,23 +18,23 @@ function isTheme(value: string | null): value is Theme {
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
+  const [portalReady, setPortalReady] = useState(false);
 
   useEffect(() => {
+    setPortalReady(true);
     const root = document.documentElement;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const applySystemTheme = () => {
+    const applyDefaultTheme = () => {
       let savedTheme: string | null = null;
       try {
         savedTheme = localStorage.getItem("tripviews-theme");
       } catch {
-        // System preference remains available when browser storage is blocked.
+        // Dark remains the default when browser storage is blocked.
       }
       if (isTheme(savedTheme)) return;
-      const systemTheme = media.matches ? "dark" : "light";
-      root.dataset.theme = systemTheme;
-      root.dataset.themeSource = "system";
-      syncThemeColor(systemTheme);
-      setTheme(systemTheme);
+      root.dataset.theme = "dark";
+      root.dataset.themeSource = "default";
+      syncThemeColor("dark");
+      setTheme("dark");
     };
     const handleStorage = (event: StorageEvent) => {
       if (event.key !== "tripviews-theme") return;
@@ -43,16 +44,14 @@ export default function ThemeToggle() {
         syncThemeColor(event.newValue);
         setTheme(event.newValue);
       } else {
-        applySystemTheme();
+        applyDefaultTheme();
       }
     };
 
     setTheme(root.dataset.theme === "dark" ? "dark" : "light");
     syncThemeColor(root.dataset.theme === "dark" ? "dark" : "light");
-    media.addEventListener("change", applySystemTheme);
     window.addEventListener("storage", handleStorage);
     return () => {
-      media.removeEventListener("change", applySystemTheme);
       window.removeEventListener("storage", handleStorage);
     };
   }, []);
@@ -75,17 +74,18 @@ export default function ThemeToggle() {
     const transitionDocument = document as Document & {
       startViewTransition?: (callback: () => void) => unknown;
     };
-    if (
-      transitionDocument.startViewTransition &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      transitionDocument.startViewTransition(apply);
-    } else {
-      apply();
+    if (transitionDocument.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      try {
+        transitionDocument.startViewTransition(apply);
+        return;
+      } catch {
+        // Apply immediately if a browser exposes but cannot start view transitions.
+      }
     }
+    apply();
   };
 
-  return (
+  const button = (
     <button
       className="theme-toggle"
       type="button"
@@ -105,4 +105,6 @@ export default function ThemeToggle() {
       <span className="sr-only">Switch color theme</span>
     </button>
   );
+
+  return portalReady ? createPortal(button, document.body) : null;
 }
