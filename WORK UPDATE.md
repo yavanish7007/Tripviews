@@ -236,3 +236,24 @@ The current Home page is a visual prototype. It does not implement authenticatio
 
 - User and super-admin dashboards backed by Supabase Auth, server-side authorization, least-privilege grants and RLS; remaining UI screens and review gates; secure sharing and creator workflows; verified place content; feature-specific rate limits and security checks; deployment and India-specific privacy/legal owner review.
 - The daily code and documentation changes are committed on `main` and will be pushed to the configured GitHub remote in this closeout. The other 12 unused avatar images remain local until the owner decides how to use them.
+
+## 2026-11-09
+
+### Completed
+
+- Added local-only avatar selection and profile editing to the user dashboard, with the supplied avatar set and responsive profile presentation.
+- Added sample dashboard activity widgets, a place suggestion form with itinerary notes, and an illustrative status path: Sent → In review → Accepted → Available on site. Real status changes are reserved for the super-admin dashboard.
+- Replaced the active attachment picker with a locked “Coming soon” card for screenshots, PDF and Word files. No files can be selected, uploaded or stored. The suggestion form also remains a local preview and does not send details to the super-admin yet.
+- Replaced the saved shelf presentation with a moving “Recently visited” sample strip, pause control and reduced-motion behavior; clarified that browsing history is not tracked.
+- Refined avatar and moving-card insets and updated README, TASK, MEMORY, DESIGN, feature, database/API and security notes.
+
+### Focused checks and security
+
+- `npm run typecheck` passes; `git diff --check` passes.
+- The dashboard uses fictional data and local component state. No uploads, API, database, authentication or admin status updates are active.
+- The attachment area is locked pending private storage, server-side file validation, Supabase Auth/RLS and owner/admin access rules. No paid service was added.
+
+### Review gate and next session
+
+- **Dashboard is not accepted yet:** the owner reports that the phone layout still has issues. Fix the mobile dashboard first, then recheck tablet and desktop before moving to another screen.
+- User and super-admin dashboard data, private suggestions, status updates, uploads, authentication, storage and RLS remain backend work. Review India-specific privacy/retention questions before collecting real suggestions or files.

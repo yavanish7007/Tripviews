@@ -1,11 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 type AccountMode = "signin" | "create";
 
+const avatarOptions = Array.from({ length: 13 }, (_, index) => ({
+  id: index + 1,
+  src: `/Avatars/thumbs/avatar-${index + 1}.webp`,
+  label: `Avatar ${index + 1}`,
+}));
+
 export default function AccountForm() {
   const [mode, setMode] = useState<AccountMode>("signin");
+  const [selectedAvatar, setSelectedAvatar] = useState(1);
   const [notice, setNotice] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const fieldsRef = useRef<HTMLDivElement>(null);
@@ -39,6 +47,39 @@ export default function AccountForm() {
         <button type="button" role="tab" aria-selected={mode === "signin"} onClick={() => switchMode("signin")}>Sign in</button>
         <button type="button" role="tab" aria-selected={mode === "create"} onClick={() => switchMode("create")}>Create account</button>
       </div>
+
+      {mode === "create" && (
+        <section className="account-avatar-picker" aria-labelledby="account-avatar-heading">
+          <div className="account-avatar-preview">
+            <Image
+              src={avatarOptions[selectedAvatar - 1].src}
+              alt={`${avatarOptions[selectedAvatar - 1].label} profile preview`}
+              width={72}
+              height={72}
+              sizes="72px"
+            />
+            <div>
+              <h3 id="account-avatar-heading">Choose your avatar</h3>
+              <p>Your profile, your way.</p>
+            </div>
+          </div>
+          <div className="account-avatar-options" role="group" aria-label="Available profile avatars">
+            {avatarOptions.map((avatar) => (
+              <button
+                className="account-avatar-option"
+                key={avatar.id}
+                type="button"
+                aria-label={`Choose ${avatar.label}`}
+                aria-pressed={selectedAvatar === avatar.id}
+                onClick={() => setSelectedAvatar(avatar.id)}
+              >
+                <Image src={avatar.src} alt="" width={44} height={44} sizes="44px" />
+              </button>
+            ))}
+          </div>
+          <p className="account-avatar-note">Preview only. Your choice stays on this screen and isn’t saved.</p>
+        </section>
+      )}
 
       <div className="account-fields" ref={fieldsRef}>
         <label className="account-field">Email address<input type="email" name="email" autoComplete="off" inputMode="email" placeholder="you@example.com" required aria-label="Email address (preview only)" /></label>

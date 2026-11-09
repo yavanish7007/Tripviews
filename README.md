@@ -4,7 +4,7 @@
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** UI-first sequencing is approved: prototype the planned screens using clearly labeled demo content, then move into backend integration. Home, Explore, Destination guides, Place detail, My Trips, Trip builder, shared trip preview, the updated `/account` screen, and the `/dashboard` visual prototype have been accepted for now. The dashboard follows the owner's glass reference, includes `Avatar-1.png` as decorative art and uses fixed sample content only. The owner added 13 avatar assets; intended use for the remaining assets is an open discussion for the next work session. Create Trip has a provisional non-saving preview; the owner will provide a reference before its layout is revisited. Authentication, database persistence and media storage are not connected.
+> **Project status:** UI-first sequencing is approved: prototype the planned screens using clearly labeled demo content, then move into backend integration. Home, Explore, Destination guides, Place detail, My Trips, Trip builder, shared trip preview, and the `/account` base screen have been accepted for now. `/dashboard` has a sample profile with 13 local avatar choices, editable preview fields, sample metrics, place suggestions with itinerary notes, a locked “Coming soon” attachment area, a sample status timeline, and a moving recently-visited strip. Suggestions are preview-only and never sent or saved. The owner reports that phone layout still needs work; fix that first next session before moving to another screen. No account, admin workflow, database or storage is connected.
 
 ## Who it is for
 
@@ -22,7 +22,7 @@ Build TripViews in this order. The owner reviews and approves each foundation be
 1. Map every MVP page, its sections, and how users move between pages. **Owner-approved.**
 2. Lock one shared design system: colors, typography, spacing, layout rules, and reusable components. **Visual direction approved; keep using shared tokens and components rather than introducing page-specific styles.**
 3. Define the shared TripViews data shapes before data-backed features. **Present them for owner review before implementation.** Use domain entities such as destinations, places, trips/itineraries, creator contributions, and media rather than store-specific product/order entities.
-4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, Destination guides, Place detail, My Trips, Trip builder, shared trip preview, updated `/account`, and the current sample-only `/dashboard` visual prototype have been reviewed and accepted for now. Before the next screen, ask the owner how to use the 13 supplied avatar assets. The core Trip/TripDay/TripItem shape proposal is owner-approved; other domain shapes remain pending. Create Trip is provisionally accepted to proceed, with a reference needed before its layout is revisited. Do not connect persistence until Supabase Auth, server authorization and RLS are implemented and reviewed.
+4. Build one screen at a time, following the approved map and design system. Stop after each screen and wait for owner review before beginning the next. Home, Explore destinations, Destination guides, Place detail, My Trips, Trip builder, shared trip preview, the `/account` base screen and the `/dashboard` base visual prototype have been reviewed and accepted for now. Avatar-choice updates on `/account` and `/dashboard` await review. The core Trip/TripDay/TripItem shape proposal is owner-approved; other domain shapes remain pending. Create Trip is provisionally accepted to proceed, with a reference needed before its layout is revisited. Do not connect persistence until Supabase Auth, server authorization and RLS are implemented and reviewed.
 
 ## MVP page map — owner-approved
 
@@ -39,12 +39,12 @@ This is a proposed information architecture, not a screen design. Routes are ill
 | 5a | Create Trip `/trips/new` | Trip title; primary destination; optional departure city and dates; day-wise route from/to and free-text stops for route detours, viewpoints, cafés/restaurants, must-visit places/temples or other; optional visit time; non-saving preview until authenticated persistence is implemented | My Trips, Trip builder |
 | 6 | Trip builder `/trips/[tripId]` | Trip name/destination; day-by-day itinerary; add/reorder places; notes; rough budget summary with bus/train or own-vehicle travel choice; directions links; share controls | Place details, destination guide, shared trip |
 | 7 | Shared trip `/share/[token]` | Sign-in gate; read-only trip overview; day-by-day plan; included place details; rough budget; directions links; creator/content credits; add a copy to My Trips | Destination guide, place details, editable personal trip copy |
-| 8 | Sign in / create account `/account` | Sign in/login and create-account modes; recovery; optional Instagram username in profile setup; opposite-direction public destination preview rails; return to the action the user started | User dashboard, save places/trips, submit contribution |
-| 9 | User dashboard `/dashboard` | Private profile and account controls; saved places; personal trips and draft status; contribution status; shortcuts to continue planning | My Trips, trip builder, saved place, My Contributions, account settings |
+| 8 | Sign in / create account `/account` | Sign in/login and create-account modes; recovery; optional Instagram username in profile setup; choose one of 13 bundled avatar previews; opposite-direction public destination preview rails; return to the action the user started | User dashboard, save places/trips, submit contribution |
+| 9 | User dashboard `/dashboard` | Private profile and account controls; choose/change avatar; saved places and trip ideas; compact activity widgets; suggest a place with a day-wise itinerary and optional itinerary attachments; view super-admin-managed suggestion status | My Trips, trip builder, saved place, My Contributions, account settings, private place-suggestion review |
 | 10 | Submit contribution `/contribute` | Select destination; submit a place or practical tip as text; attribution; submission confirmation | Account, destination guide, My Contributions |
 | 11 | My Contributions `/creator/submissions` | Submission list; pending/approved/changes-needed status; reviewer feedback | Edit/resubmit contribution, published destination/place where approved |
 | 12 | Private review queue `/admin/review` | Pending creator submissions and reports; submission/media preview; attribution and rights details; approve, request changes, reject, or hide content | My Contributions, published destination/place, report flow |
-| 13 | Super-admin dashboard `/admin` | Restricted operational overview; add and manage destination/place guide records through a structured admin form; account/role and reviewer management; moderation and abuse metrics; private queue of suggested places; audited administrative actions | Place and destination guides, review queue, place suggestions, account administration, operational settings |
+| 13 | Super-admin dashboard `/admin` | Restricted operational overview; add and manage destination/place guide records through a structured admin form; account/role and reviewer management; moderation and abuse metrics; private queue of suggested places and itinerary attachments; update suggestion status; audited administrative actions | Place and destination guides, review queue, place suggestions, account administration, operational settings |
 | 14 | About, Contact, Privacy, Terms | Purpose and contact route; privacy, terms, content rights and reporting details | Footer links and relevant report/contribution flows |
 
 ### Proposed page connections
@@ -111,6 +111,7 @@ The first version is a responsive website that works well on phones, tablets, an
 - Arrange saved places by day, add notes, and share a read-only trip plan.
 - Report information that is incorrect, unsafe, or no longer current.
 - Suggest a place that is not covered yet; the request is private and appears in the super-admin review area.
+- Include a rough day-wise itinerary and optional screenshot, PDF or Word document with a place suggestion; view its progress from sent through available on site. This is a planned private workflow, not connected to uploads or a database yet.
 
 ### Creator contributions
 
@@ -125,6 +126,8 @@ User photo/video upload is excluded from the first release to avoid storage, mod
 - Let travelers request a guide for a place that is not on TripViews yet.
 - Keep suggestions private; only the super-admin can review them. A suggestion is a request, not a promise that the place will be added.
 - Before building, decide whether guests can submit, the minimum fields to collect, retention/deletion, and spam controls. Never expose submissions in public APIs or to ordinary users/reviewers by default.
+- Planned dashboard fields: place name, region/nearest town, itinerary notes, and optional screenshot/PDF/DOC/DOCX attachments. Only the super-admin changes the owner-visible status (`sent`, `in_review`, `accepted`, `available_on_site`); status transitions and publication are server-verified and audited. Final guest eligibility, limits and retention remain owner decisions before backend work.
+- The current UI preview may select up to three local files of up to 8 MB each from the JPEG/PNG/WebP/PDF/DOC/DOCX allowlist, but it does not upload, store or transmit them. These client limits improve the preview only and are not security controls for a future endpoint.
 
 ### Super-admin place management
 

@@ -4,13 +4,13 @@
 
 ## Immediate next steps
 
-1. Ask the owner how they want to use the 13 avatar assets added to `public/Avatars`; only `Avatar-1.png` is currently used as decorative dashboard artwork. Do not integrate the others until directed.
-2. Continue one screen at a time with the next planned creator flow, reviewer tools, and the separate `/admin` super-admin dashboard, stopping after each screen for review.
+1. Fix the remaining `/dashboard` phone layout issues first. Review the portrait/profile separation and recently-visited moving cards against the owner's phone view; verify desktop, tablet and phone, then stop for review.
+2. After the dashboard is approved, continue one screen at a time with `/account` phone/tablet review, creator flows, reviewer tools and the separate `/admin` super-admin dashboard.
 3. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 4. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 5. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
-6. Continue documenting the data shapes, access matrix and threat model as each screen is designed; complete feature-specific security review before any data-backed implementation.
-7. For each proposed feature, decide and document its destination page/account surface and required roles. Explicitly discuss super-admin access when needed and check whether other roles need related controls; do not assume placement.
+6. Continue documenting data shapes, access matrices and threat models; complete feature-specific security review before any data-backed implementation.
+7. For each proposed feature, decide and document its page/account surface and required roles. Explicitly discuss super-admin access and related controls for other roles.
 
 ## MVP screen queue
 
@@ -32,9 +32,13 @@
 - [x] Trip builder visual demo with editable day-by-day itinerary and illustrative budget; real persistence remains pending.
 - [ ] Sign-in-gated, read-only shared trip; recipient can add an editable personal copy; owner can revoke link.
 - [x] Review updated `/account` sign-in/create-account screen; owner approved 2026-11-08. No auth is connected.
+- [ ] Review `/account` create-account avatar selection and live profile preview; 13 bundled choices, no upload or persistence. Owner direction recorded 2026-11-09.
+- [ ] Review revised `/dashboard`: sample profile and 13 local avatar choices; local-only profile edits; Instagram bar; sample metrics; place suggestion with itinerary; locked attachment “Coming soon” card; sample status timeline; moving recently-visited strip. Phone layout is still reported broken and is the next priority; recheck DMT before acceptance.
+- [ ] Dashboard follow-up review: sample metrics, place-suggestion form with day-wise itinerary, locked “Coming soon” attachment widget, example status tracker, and pauseable animated recently-visited sample strip. Mobile portrait is contained separately from profile details; card rail and sample-history note have clear insets. Nothing submits or persists; super-admin status updates and secure private uploads remain backend work. Check desktop/mobile/tablet.
+- [ ] After dashboard approval, review responsive `/account` sign-in/create-account layouts on phone and tablet.
 - [x] Review sample-only `/dashboard` prototype; visual version accepted for now 2026-11-08. Production private user dashboard still requires backend authorization.
 - [ ] Separate super-admin dashboard with server-verified role assignment and audited privileged actions.
-- [ ] Design a private “Suggest a place” request flow and a super-admin review queue. Decide guest/sign-in eligibility, minimal fields, retention/deletion, spam controls and allow/deny checks before implementation.
+- [ ] Build the private “Suggest a place” request and super-admin review/status queue after dashboard review. Status flow: sent → in review → accepted → available on site; only server-verified super-admin can change status. Decide guest/sign-in eligibility, quotas/file limits, retention/deletion, content scanning, spam controls and allow/deny checks before any backend/storage implementation.
 - [ ] Instagram Story/device-share entry point for the same share link; no direct Instagram API integration planned.
 - [ ] Contribution submission.
 - [ ] Creator submission status.

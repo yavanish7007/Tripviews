@@ -28,6 +28,10 @@
 | Submit/edit contribution | Authenticated creator | Server validates state, ownership, rights confirmation and quota; keep private. |
 | Upload authorization/finalization | Authenticated creator; server-mediated | Type/size/quota checks, randomized scoped paths, short-lived capability, actual-file validation and private quarantine. |
 | Review/moderate | Reviewer role only | Server and DB authorization, allowed state transitions, audit records and safe media preview. |
+| Submit place suggestion | Planned authenticated owner; final guest policy undecided | Bounded place/region/itinerary input, session-derived owner, spam limits, private-by-default response and idempotency/rate controls. |
+| Upload suggestion attachment | Planned authenticated owner; server-mediated | Private quarantine only; allowlist and actual content validation, size/count/combined quota, randomized owner-scoped keys, storage RLS, no public URLs. Supported candidate types: JPEG/PNG/WebP, PDF, DOC/DOCX. |
+| Read suggestion status | Suggestion owner only; authorized super-admin queue | Owner-scoped query and RLS; never accept owner ID from client. Return only the owner's status and safe review note. |
+| Update suggestion status | Super-admin only | Server-verified role and DB policy, constrained state transition, audit actor/time, no client-controlled publication. `available_on_site` follows a separately authorized guide publish action. |
 | Submit report | Guest or authenticated user per final decision | Bounded input, abuse rate limit, avoid exposing reporter details, safe content handling. |
 
 Names, HTTP methods, schemas and route locations are undecided. Do not create an endpoint just because it appears in this plan.

@@ -42,6 +42,15 @@ This proposal supports the My Trips creation flow, a day-by-day builder, an illu
 | `TripItem` | `id`, `tripDayId`, `placeId` (optional), `label` (free-text place name), `category` (`route`, `viewpoint`, `cafe`, `must-visit`, `other`), `plannedTime` (optional local time), `position`, `privateNote` (optional) | Revised to support owner-requested custom route stops, cafés, viewpoints and temples beyond the finite public catalog. Validate text length and category on server; preserve itinerary order. Reordering/removing items must verify ownership through the parent trip. This is a proposal revision, not a migration. |
 | `TripBudgetEstimate` (computed view, not stored initially) | `originCity`, destination, dates/duration, traveler count, transport choice, line-item estimates, total, per-person estimate, disclaimer | Estimate is illustrative and calculated from reviewed local rates. No booking, payment or live quote. Persist only if the owner approves a future snapshot/audit need. |
 
+## Proposed place suggestion shapes — owner direction recorded 2026-11-09; not approved schema
+
+| Shape | Proposed fields | Notes |
+|---|---|---|
+| `PlaceSuggestion` | `id`, `ownerUserId`, `placeName`, `regionOrNearestTown`, `itineraryText`, `status` (`sent`, `in_review`, `accepted`, `available_on_site`), `createdAt`, `updatedAt`, `reviewedBy` (nullable), `reviewNote` (private, nullable) | Private to the owner and authorized super-admin/reviewer queue. Status is server-managed, not client-editable. `available_on_site` means the linked guide is published; it should not itself publish a guide. |
+| `SuggestionAttachment` | `id`, `suggestionId`, `ownerUserId`, `privateStorageKey`, `originalName` (display-only, bounded), `detectedType`, `sizeBytes`, `checksum`, `reviewState`, `createdAt`, `retentionUntil` | Optional JPEG/PNG/WebP screenshot, PDF, DOC or DOCX. Binary stays in private quarantine until checked. Never store a client-selected storage path as authority. Owner and authorized reviewer access only. |
+
+The current `/dashboard` form is an unsent preview. It selects at most three files of up to 8 MB each for local display; it reads no file content and makes no request. The file extension and size checks are UX only. Guest eligibility, server limits/quotas, retention, malware/content-disarm policy, reviewer scope and deletion flow must be reviewed before migrations or storage setup.
+
 Suggested first creation flow: signed-out user selects Create a trip and is sent to sign-in with the action preserved; signed-in user creates a private draft with a title and optional destination/origin/dates, then continues into the builder. Trip content is private until the owner explicitly shares a limited read-only projection. A recipient must authenticate to view the projection; “Add to My Trips” copies approved fields into a new trip owned by that recipient. The original remains unchanged.
 
 ### Proposed trip access matrix

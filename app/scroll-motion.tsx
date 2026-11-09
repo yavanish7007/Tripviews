@@ -38,6 +38,7 @@ export default function ScrollMotion() {
       const parallaxTargets = new Set<HTMLElement>();
       let observer: MutationObserver | undefined;
       let motionInitialized = false;
+      let activationRequested = false;
       let activationTimer = 0;
       let mutationTimer = 0;
       let refreshFrame = 0;
@@ -75,6 +76,10 @@ export default function ScrollMotion() {
 
       const addWithin = (node: Node) => {
         if (!(node instanceof HTMLElement) || !node.isConnected) return;
+        if (window.location.pathname === "/dashboard" && document.documentElement.dataset.dashboardHydrated !== "true") {
+          pendingAddedNodes.add(node);
+          return;
+        }
         if (node.matches("[data-scroll-reveal]")) addReveal(node);
         node.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach(addReveal);
         if (node.matches("[data-scroll-parallax]")) parallaxTargets.add(node);
@@ -89,6 +94,11 @@ export default function ScrollMotion() {
       const activateScrollEffects = () => {
         activationTimer = 0;
         if (motionInitialized || reducedMotion.matches) return;
+        if (window.location.pathname === "/dashboard" && document.documentElement.dataset.dashboardHydrated !== "true") {
+          activationRequested = true;
+          return;
+        }
+        activationRequested = false;
         motionInitialized = true;
         document.documentElement.classList.add("scroll-motion-ready");
         document.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach(addReveal);
@@ -100,6 +110,10 @@ export default function ScrollMotion() {
           if (pendingAddedNodes.size) {
             if (mutationTimer) window.clearTimeout(mutationTimer);
             mutationTimer = window.setTimeout(() => {
+              if (window.location.pathname === "/dashboard" && document.documentElement.dataset.dashboardHydrated !== "true") {
+                mutationTimer = 0;
+                return;
+              }
               pendingAddedNodes.forEach(addWithin);
               pendingAddedNodes.clear();
               mutationTimer = 0;
@@ -109,6 +123,18 @@ export default function ScrollMotion() {
         observer.observe(document.body, { childList: true, subtree: true });
         ScrollTrigger.refresh();
       };
+      const onDashboardHydrated = () => {
+        if (window.location.pathname !== "/dashboard") return;
+        if (!motionInitialized && activationRequested) {
+          activationTimer = window.setTimeout(activateScrollEffects, 0);
+          return;
+        }
+        if (motionInitialized && pendingAddedNodes.size) {
+          pendingAddedNodes.forEach(addWithin);
+          pendingAddedNodes.clear();
+        }
+      };
+      document.addEventListener("tripviews:dashboard-hydrated", onDashboardHydrated);
       const onFirstScroll = () => {
         window.removeEventListener("scroll", onFirstScroll);
         activationTimer = window.setTimeout(activateScrollEffects, 260);
@@ -129,7 +155,7 @@ export default function ScrollMotion() {
           if (bounds.bottom < 0 || bounds.top > viewportHeight) return;
           const centerOffset = (bounds.top + bounds.height / 2 - viewportHeight / 2) / viewportHeight;
           const offset = Math.max(-10, Math.min(10, centerOffset * -18));
-          const intensity = element.dataset.scrollParallax === "deep" ? 10 : 1;
+          const intensity = element.dataset.scrollParallax === "deep" ? 4.2 : 1;
           element.style.setProperty("--scroll-parallax", `${(offset * intensity).toFixed(2)}px`);
         });
       };
@@ -148,6 +174,7 @@ export default function ScrollMotion() {
       cleanupMotion = () => {
         if (version === setupVersion) setupVersion += 1;
         observer?.disconnect();
+        document.removeEventListener("tripviews:dashboard-hydrated", onDashboardHydrated);
         window.removeEventListener("scroll", onFirstScroll);
         window.removeEventListener("resize", onResize);
         window.removeEventListener("load", onResize);
