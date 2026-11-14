@@ -86,10 +86,13 @@ export default function UserDashboardPage() {
   };
 
   useEffect(() => {
-    document.documentElement.dataset.dashboardHydrated = "true";
-    document.dispatchEvent(new Event("tripviews:dashboard-hydrated"));
+    const hydratedPath = window.location.pathname;
+    document.documentElement.dataset.motionHydratedPath = hydratedPath;
+    document.dispatchEvent(new CustomEvent("tripviews:page-hydrated", { detail: { pathname: hydratedPath } }));
     return () => {
-      delete document.documentElement.dataset.dashboardHydrated;
+      if (document.documentElement.dataset.motionHydratedPath === window.location.pathname) {
+        delete document.documentElement.dataset.motionHydratedPath;
+      }
     };
   }, []);
 

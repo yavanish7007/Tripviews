@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MotionHydrationSignal from "../motion-hydration-signal";
 
 type ExampleTrip = {
   title: string;
@@ -103,6 +104,7 @@ export default function MyTripsPage() {
         <span className="trips-next-mark" aria-hidden="true">↗</span>
         <div><p className="eyebrow">The next step</p><h2>Make a plan that feels like yours.</h2><p>Start with the basics, then shape each day around the places you want to see. Private saving will follow when sign-in is ready.</p><Link className="trips-builder-demo-link" href="/trips/example-kasar">Explore a sample itinerary <span aria-hidden="true">↗</span></Link></div>
       </section>
+      <MotionHydrationSignal />
     </main>
   );
 }

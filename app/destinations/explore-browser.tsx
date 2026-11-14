@@ -3,6 +3,9 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import SlidingCapsule, { type CapsuleOption } from "../sliding-capsule";
+import MotionHydrationSignal from "../motion-hydration-signal";
+import CurvedCardsBackground from "./curved-cards-background";
+import { DESTINATIONS } from "./destination-data";
 
 const filters = ["All", "Popular", "Offbeat", "Uttarakhand", "Himachal"] as const;
 type Filter = (typeof filters)[number];
@@ -18,53 +21,6 @@ function scrollToSearchResults() {
   requestAnimationFrame(() => target.scrollIntoView({ behavior, block: firstResult ? "center" : "start" }));
 }
 
-const destinations = [
-  {
-    slug: "kasar",
-    name: "Kasar",
-    region: "Kumaon · Uttarakhand",
-    summary: "A quieter mountain pause, with orchard air and long views across the ridgelines.",
-    image: "/images/kasar.jpg",
-    tags: ["Popular", "Offbeat", "Uttarakhand"],
-    snapshot: "Ridge walks · Orchard stays",
-    budget: "₹1,500–2,500 / person / day",
-    tone: "kasar",
-  },
-  {
-    slug: "munsyari",
-    name: "Munsyari",
-    region: "Kumaon · Uttarakhand",
-    summary: "A high-mountain base for broad Himalayan panoramas and unhurried days outdoors.",
-    image: "/images/munsyari.jpg",
-    tags: ["Offbeat", "Uttarakhand"],
-    snapshot: "Big views · Day walks",
-    budget: "₹1,800–3,000 / person / day",
-    tone: "munsyari",
-  },
-  {
-    slug: "jibhi",
-    name: "Jibhi",
-    region: "Kullu · Himachal Pradesh",
-    summary: "A forest-and-river setting for slow mornings, winding lanes, and time outside.",
-    image: "/images/jibhi.jpg",
-    tags: ["Popular", "Himachal"],
-    snapshot: "River pauses · Cedar walks",
-    budget: "₹1,500–2,800 / person / day",
-    tone: "jibhi",
-  },
-  {
-    slug: "sojha",
-    name: "Sojha",
-    region: "Kullu · Himachal Pradesh",
-    summary: "A small hillside escape surrounded by forest, open slopes, and mountain air.",
-    image: "/images/sojha.jpg",
-    tags: ["Offbeat", "Himachal"],
-    snapshot: "Forest lanes · Quiet stays",
-    budget: "₹1,400–2,600 / person / day",
-    tone: "sojha",
-  },
-];
-
 export default function ExploreBrowser({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery.slice(0, 60));
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
@@ -72,7 +28,7 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
   const visibleDestinations = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    return destinations.filter((destination) => {
+    return DESTINATIONS.filter((destination) => {
       const searchableText = `${destination.name} ${destination.region} ${destination.summary} ${destination.tags.join(" ")}`.toLowerCase();
       const matchesQuery = searchableText.includes(normalizedQuery);
       const matchesFilter = activeFilter === "All" || destination.tags.includes(activeFilter);
@@ -87,7 +43,9 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
 
   return (
     <main className="explore-page">
-      <section className="explore-intro" aria-labelledby="explore-title" data-scroll-reveal="depth">
+      <div className="explore-stage">
+          <CurvedCardsBackground images={DESTINATIONS.map((destination) => destination.image)} />
+      <section className="explore-intro" aria-labelledby="explore-title" data-scroll-reveal="depth" data-explore-intro>
         <div>
           <p className="eyebrow">A little further out</p>
           <h1 id="explore-title">Find a place<br /><em>for your next view.</em></h1>
@@ -122,6 +80,7 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
           label="Filter destinations"
         />
       </section>
+      </div>
 
       <section className="explore-results" id="explore-results" aria-labelledby="results-title">
         <div className="explore-results-heading" data-scroll-reveal="row">
@@ -137,7 +96,7 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
             {visibleDestinations.map((destination) => (
               <a className={`destination-card explore-card ${destination.tone}`} data-scroll-reveal="card" href={`/destinations/${destination.slug}`} key={destination.slug}>
                 <Image className="destination-photo" data-scroll-parallax src={destination.image} alt="" fill sizes="(max-width: 720px) 90vw, (max-width: 1080px) 44vw, 42vw" quality={75} />
-                <span className="destination-index">0{destinations.findIndex((item) => item.slug === destination.slug) + 1} / 04</span>
+                <span className="destination-index">{String(DESTINATIONS.findIndex((item) => item.slug === destination.slug) + 1).padStart(2, "0")} / {String(DESTINATIONS.length).padStart(2, "0")}</span>
                 <span className="explore-card-content">
                   <span className="explore-card-region">{destination.region}</span>
                   <strong>{destination.name}</strong>
@@ -168,6 +127,7 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
         </span>
         <div><strong>Good details take local knowledge.</strong><p>Access, stays, and cost notes will be checked and updated as each guide is completed.</p></div>
       </section>
+      <MotionHydrationSignal />
     </main>
   );
 }

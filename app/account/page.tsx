@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AccountForm from "./account-form";
 import AccountPlaceRails from "./place-rails";
+import MotionHydrationSignal from "../motion-hydration-signal";
 
 export default function AccountPage() {
   return (
@@ -28,6 +29,7 @@ export default function AccountPage() {
         <AccountPlaceRails />
       </section>
       <p className="account-prototype-note">UI preview only · Do not enter real credentials. Nothing is sent or saved.</p>
+      <MotionHydrationSignal />
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import MotionHydrationSignal from "../../motion-hydration-signal";
 
 type DemoPlace = {
   slug: string;
@@ -190,6 +191,7 @@ export default async function PlaceDetailPage({ params }: { params: Promise<{ sl
         <div><p className="eyebrow">Keep exploring</p><h2 id="place-next-title">There’s more to find<br />around {place.destinationName}.</h2><p>Continue with the destination guide or browse the other demo destinations.</p></div>
         <div className="place-next-links"><Link className="button" href={`/destinations/${place.destinationSlug}`}>Back to {place.destinationName} <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/destinations">Explore all places <span aria-hidden="true">→</span></Link></div>
       </section>
+      <MotionHydrationSignal />
     </main>
   );
 }

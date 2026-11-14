@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import TripBuilderDemo from "./trip-builder-demo";
+import MotionHydrationSignal from "../../motion-hydration-signal";
 
 export default async function TripBuilderPage({ params }: { params: Promise<{ tripId: string }> }) {
   const { tripId } = await params;
@@ -18,6 +19,7 @@ export default async function TripBuilderPage({ params }: { params: Promise<{ tr
         <span aria-hidden="true">✳</span><p><strong>Example itinerary · not a saved trip</strong><br />This is shared demo content. Changes stay in this browser session and disappear when you leave.</p>
       </div>
       <TripBuilderDemo />
+      <MotionHydrationSignal />
     </main>
   );
 }

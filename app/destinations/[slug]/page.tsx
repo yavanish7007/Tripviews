@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BudgetCalculator from "./budget-calculator";
+import MotionHydrationSignal from "../../motion-hydration-signal";
 import type { BudgetDestinationSlug } from "./budget-rates";
 
 type GuideSection = { title: string; description: string; slug?: string };
@@ -331,6 +332,7 @@ export default async function DestinationGuidePage({ params }: { params: Promise
         <div><p className="eyebrow">Keep exploring</p><h2 id="guide-next-title">The best plans leave<br />room for a little wonder.</h2><p>Trip building and saving are coming later. For now, browse the first collection of demo destinations.</p></div>
         <Link className="button guide-explore-button" href="/destinations">Explore destinations <span aria-hidden="true">↗</span></Link>
       </section>
+      <MotionHydrationSignal />
     </main>
   );
 }

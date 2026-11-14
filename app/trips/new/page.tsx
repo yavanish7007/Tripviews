@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CreateTripForm from "./create-trip-form";
+import MotionHydrationSignal from "../../motion-hydration-signal";
 
 export default function NewTripPage() {
   return (
@@ -11,6 +12,7 @@ export default function NewTripPage() {
         <p>Give your trip a name, then shape each day with route stops, viewpoints, cafés and places you don’t want to miss.</p>
       </header>
       <CreateTripForm />
+      <MotionHydrationSignal />
     </main>
   );
 }

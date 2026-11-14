@@ -190,13 +190,12 @@ html[data-visual-experiment="premium"] :is(.hero::before, .hero-glass::after, .h
 }
 
 html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] {
-  opacity: 0;
-  translate: none;
-  rotate: none;
-  scale: 1;
+  opacity: 1;
+  translate: 0 var(--reveal-y, 0px) var(--reveal-z, 0px);
+  rotate: var(--reveal-axis, 1 0 0) var(--reveal-angle, 0deg);
+  scale: var(--reveal-scale, 1);
   transform-style: preserve-3d;
   transition: none;
-  will-change: transform, opacity;
 }
 html[data-visual-experiment="premium"] .destination-card,
 html[data-visual-experiment="premium"] :is(.step-card, .guide-info-card, .place-fact-card, .trip-preview-card) {
@@ -294,5 +293,24 @@ html[data-visual-experiment="premium"] .field-note-confetti span:nth-child(6) { 
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] { opacity: 1; transform: none; }
+  html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] { opacity: 1; transform: none; translate: none; rotate: none; scale: 1; }
+}
+
+/* The Home hero gallery owns these final surfaces after the shared studio layer. */
+html[data-visual-experiment="premium"] .hero {
+  border-color: var(--glass-border);
+  background: color-mix(in srgb, var(--mist) 90%, var(--glass));
+  box-shadow: 0 24px 68px color-mix(in srgb, var(--ink) 12%, transparent), inset 0 1px color-mix(in srgb, var(--white) 45%, transparent);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .hero {
+  border-color: var(--glass-border);
+  background: color-mix(in srgb, var(--mist) 90%, var(--glass));
+  box-shadow: 0 24px 68px color-mix(in srgb, var(--ink) 40%, transparent), inset 0 1px color-mix(in srgb, var(--white) 12%, transparent);
+}
+html[data-visual-experiment="premium"][data-theme="dark"] .hero .search-form button,
+html[data-visual-experiment="premium"][data-theme="dark"] .hero .glass-orbit {
+  border: 1px solid var(--glass-border);
+  background: color-mix(in srgb, var(--glass) 88%, var(--mist));
+  color: var(--theme-heading);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--white) 18%, transparent);
 }

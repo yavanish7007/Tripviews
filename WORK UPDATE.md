@@ -257,3 +257,151 @@ The current Home page is a visual prototype. It does not implement authenticatio
 
 - **Dashboard is not accepted yet:** the owner reports that the phone layout still has issues. Fix the mobile dashboard first, then recheck tablet and desktop before moving to another screen.
 - User and super-admin dashboard data, private suggestions, status updates, uploads, authentication, storage and RLS remain backend work. Review India-specific privacy/retention questions before collecting real suggestions or files.
+
+## 2026-11-14
+
+### Completed
+
+- Saved the owner-provided Super Admin dashboard screenshot and recorded its layout in `docs/references/super-admin-dashboard.png` and `docs/references/super-admin-dashboard.md`.
+- Began the owner-approved MotionSites-inspired scroll treatment on the Home page only: staggered heading letters and a restrained scroll-linked hero photo drift/fade into the hero surface. Existing copy, search, links, routes and data are unchanged.
+- Removed the extra call on GSAP context callbacks after the owner reported `context.add(...) is not a function`; in the installed version, `context.add(callback)` already executes the callback. Removed Lenis wheel interpolation on fine-pointer desktop to avoid extra scroll lag; touch-device behavior is retained.
+- Reduced the effect on touch-sized screens and kept reduced-motion behavior static. No new package, service, API or stored data was added.
+- Updated the feature security notes, project memory, task order and AI handoff record.
+
+### Checks and review gate
+
+- `git diff --check` passes (Git reports existing LF-to-CRLF conversion notices).
+- No application tests or browser/device visual review were run. The Home motion trial is awaiting owner review; do not extend it to other pages until approved.
+- Next planned new screen remains `/admin`, before `/admin/review`; present its adapted scope/layout for approval using the saved reference.
+- No commit or push was requested or performed.
+
+### Explore Vertex-inspired visual experiment — 2026-11-14
+
+- Adapted the supplied Vertex design prompt to TripViews as a restrained scene wash and scroll-driven 3D fan-in for the four existing destination cards on `/destinations` only.
+- Preserved destination copy, imagery, routes, search, filters and their behavior. Added no API, account data, storage, external service, or paid dependency.
+- Reduced motion intensity on touch/small screens and kept the scene static for `prefers-reduced-motion`.
+- The fixed canvas, 37-card carousel, fake browser preview and e-commerce content from the pasted prompt were not carried over.
+- **Review gate:** owner review on desktop, tablet, phone, light/dark themes, search/filter updates and reduced-motion behavior. Keep the experiment on Explore until approved.
+- **Checks:** `pnpm typecheck` and `git diff --check` passed; no application tests or device visual review run.
+- **Changed files:** `app/destinations/explore-browser.tsx`, `app/scroll-motion.tsx`, `app/globals.css`, `README.md`, `TASK.md`, `MEMORY.md`, `FEATURES DEVELOPMENT.md`, `WORK UPDATE.md`, `AI HANDOFF LOG.md`.
+- **GitHub:** no commit or push requested/performed.
+
+### Explore visibility follow-up — 2026-11-14
+
+- The owner's first screenshot ended above the destination cards, so it could not show the scroll-linked card motion. The initial intro wash was also too faint.
+- Increased the dark/light scene wash contrast and made the card fan-in and opacity change more noticeable; the trigger starts as cards enter the viewport.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. No visual/device review run.
+- Ask the owner to scroll past the search/filter controls to the destination cards. Keep changes scoped to Explore pending review.
+
+### Explore entry reveal follow-up — 2026-11-14
+
+- The owner waited at the top of `/destinations`; the prior motion was scroll-triggered, so it did not run while idle.
+- Added a short staggered reveal for the existing intro content and a scene wash on page entry. The destination-card fan-in remains tied to scrolling into the results.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. The page and four destination cards are present in Chrome; no visual animation/device check was performed.
+
+### Explore curved-card-row correction — 2026-11-14
+
+- The owner clarified that the target is a curved, perspective card row like the Vertex reference; the prior two-column card grid and subtle background did not satisfy it.
+- Reworked the real four destination cards into a curved 3D row on desktop, a lighter two-column curve on tablet, and a horizontally swipeable row on phone. Added a dark scene panel behind the row. Search, filters, links and destination content remain unchanged.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass; visual review is pending.
+
+### Explore opening-scene correction — 2026-11-14
+
+- The owner clarified the composition: the curved destination photo row must sit behind the opening headline, note and search/filter controls and animate in sequence as Explore opens. The previous result-grid curve was the wrong placement.
+- Added four decorative background photos to the opening stage and a sequential, perspective entry animation. Restored the regular clickable destination cards below; their links and search/filter behavior are unchanged.
+- Kept the scene responsive and theme-aware, with a static reduced-motion version.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass; visual review pending.
+
+### Explore carousel refinement — 2026-11-14
+
+- Replaced the previous four-photo backdrop with a reusable rotating 3D cylinder of the existing destination photos, behind the existing Explore hero content and controls.
+- Added a center-out load reveal followed by a slow 78-second continuous drift; it pauses when the carousel is offscreen or the tab is hidden. Desktop/tablet/mobile show 10/7/5 cards, with theme-token overlays and a reduced-motion static arc.
+- Removed the prior tinted hero band so the photo carousel is the only added background treatment. Existing copy, search, filters, routes, data, and result cards remain unchanged.
+- **Security:** visual-only public local assets; no roles, APIs, storage/database access, uploads, added services or dependencies. Decorative markup is hidden from assistive technology and does not receive pointer events.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass; owner visual review pending across DMT, themes and reduced-motion.
+
+### Explore carousel depth and brightness correction — 2026-11-14
+
+- Fixed the apparent fade: dimness was attached to a card's original angle, so as the ring rotated those dim cards moved into the front. Cards now remain fully opaque; normalized current angles control position, scale, subtle center blur and edge shadow without accumulating values.
+- Reversed the cylinder depth so its center recedes and its sides come forward, with side cards yawing inward. Removed the broad theme wash; only the headline and glass controls use local theme-token scrims/surfaces, keeping destination photos vivid in light mode.
+- Kept the endless 78-second loop, its entrance, offscreen/tab pause, reduced-motion static fallback, and 11/7/5 responsive card counts. Explore content, layout, copy, search, filters, links, routes and result cards are unchanged.
+- **Security:** unchanged visual-only use of public local images; no user data or server/database/storage actions.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass; visual review on DMT and both themes remains with the owner.
+
+### Explore carousel curve direction restored — 2026-11-14
+
+- Restored the outward/convex depth by changing only the card radii for desktop, tablet and mobile. The center now comes forward and the sides recede again.
+- Kept constant opacity, normalized-angle depth cues, vivid light-mode images, readable theme glass, and all existing page behavior/content.
+- **Security:** visual-only; no data, permissions, APIs, storage, or costs changed.
+- **Checks:** not run for this CSS-only direction adjustment; owner visual review pending.
+
+### Explore carousel spacing and scene sizing — 2026-11-14
+
+- Re-spaced the outward arc to stop destination cards colliding. Reduced card dimensions and the carousel's vertical footprint; widened the curved depth so center cards remain prominent while edge cards recede.
+- Kept the hero content, search, filters, destination results, routes, and copy unchanged. The carousel remains decorative and theme-aware, with constant opacity and its existing motion/accessibility behavior.
+- **Security:** visual-only; no data, permissions, APIs, storage, or costs changed.
+- **Checks:** formatting diff check only; owner visual review pending.
+
+### Removed Explore headline oval — 2026-11-14
+
+- Removed the radial oval scrim behind the Explore headline after owner review. Carousel, glass controls, page content, and layout remain unchanged.
+- **Checks:** formatting diff check only.
+
+### Explore card sizing and shared scroll reveal — 2026-11-14
+
+- Reduced the Explore destination cards to 310px on desktop, 300px on tablet and 265px on phone.
+- Extended the existing 3D scroll reveal from Home to marked and unmarked content panels across routes. Home hero/headline and Explore carousel motions remain page-specific. Desktop reveal progress now follows native scroll without added settling delay; touch/tablet use the existing lower-intensity values and reduced-motion still disables effects.
+- No copy, data, routes, search/filter behavior or security boundary changed; no new dependency or service.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Owner DMT visual review pending.
+
+## 2026-11-14 — Home hero gallery iteration
+
+### Completed for review
+
+- Updated only the Home hero with an inward-curved, 3D ring of the four supplied destination images; visible card counts are 9 desktop, 7 tablet and 3 phone.
+- Preserved all Home copy, search behavior, routes, navigation, theme toggle, footer and sections below the hero.
+- Added a staggered entrance followed by 78-second drift, fine-pointer desktop tilt, hover/focus lift with drift pause, pause when hidden/offscreen, liquid-glass theme surfaces and reduced-motion fallback.
+- Kept it visual-only: no new API, database, storage, upload, authentication, dependency, paid service or user-data access.
+
+### Checks and review gate
+
+- `pnpm typecheck` and `git diff --check` pass. The diff check reports only line-ending warnings. Chrome inspection timed out while connecting, so desktop/tablet/phone, both themes, reduced motion and long-run drift still need review.
+- Stop for owner review of the Home hero before starting the separate below-hero scroll-linked effect task.
+
+### Home curved gallery refresh/overlap fix — 2026-11-14
+
+- Kept at least 82% of the card arc during scroll flattening. The prior 90% collapse brought neighboring cards into the same screen position, causing the messy overlap shown in the screenshots.
+- Visibility now follows each card's normalized facing angle before flattening, and initial markup hides cards outside the front arc. This prevents reverse-facing cards from flashing on refresh or when returning to the top.
+- **Security/data scope:** visual-only local asset and viewport motion; no user data, APIs, routes, forms, auth, database, storage or uploads changed.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass; only Git line-ending notices remain. Desktop/tablet/phone visual review is still required.
+- Made the desktop ring a multiple of the four destination images and assigned images by signed angular position, keeping their order consistent across the loop seam.
+- Removed the Home-only 40° visibility cutoff and moved drift onto the ring transform, matching Explore’s full-ring motion. Front-facing cards remain interactive; backs are hidden. Typecheck and diff check pass; visual review is still needed.
+
+### Home carousel continuity and shared destination list — 2026-11-14
+
+- Removed the hover/focus pause that made the Home loop appear to stop. It continues while visible and pauses when the page is offscreen or the browser tab is hidden.
+- Added a shared static destination list for Home cards, the Home hero carousel, and Explore cards. Add a destination once there to update the name/image/description/tag preview across those surfaces; the carousel chooses a ring size divisible by the number of destinations for a clean image sequence at desktop, tablet and phone sizes.
+- **Security/data scope:** authored static public preview content only; no user data, APIs, database, storage, uploads, auth or role checks changed. This does not replace the planned Super Admin editor. A complete new destination still needs its guide and budget-rate entries.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Visual review remains needed.
+
+### Next
+
+- Owner reviews the Home hero on desktop, tablet and phone; then give feedback on this screen only.
+- After approval, begin the separately planned below-hero scroll-linked depth treatment.
+
+## 2026-11-14 — Home scroll-linked 3D depth
+
+- Added reversible scroll-linked depth to the Home hero gallery and the five requested sections below it. The arc gradually flattens, shifts back/up and scales down; the hero copy moves at a slower rate.
+- Added replayable section depth and staggered, viewport-distance tilt on the four “Places to begin” cards. Tablet and mobile use reduced depth; phone card tilt is disabled.
+- Used a passive scroll listener and one RAF loop to ease CSS custom properties; no React state updates per scroll. Existing content, navigation, routes, theme toggle, search and footer remain unchanged.
+- Visual-only: reads static DOM geometry; no new data, roles, requests, API/database/storage, auth, uploads, dependencies, paid services or rate-limit requirements.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Desktop/tablet/mobile, both themes, reduced motion and anchor jumps could not be visually verified in the browser during this pass.
+- **Review:** awaiting owner review before further Home changes.
+- **GitHub:** not committed or pushed.
+
+### Home hero positioning and motion performance follow-up
+
+- Raised the destination card arc so it appears higher behind the hero copy/search composition on initial load; adjusted tablet and phone stage positions as well.
+- Replaced the per-card 78-second drift updates with one parent-ring transform and limited `will-change` to that ring. Scroll progress now tracks each animation frame directly to avoid a delayed, lagging feel; reveal blur is much lighter and the entrance animation clears its temporary transforms after settling.
+- Fixed the visible-card accessibility test to use normalized angles during rotation.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Live DMT visual/performance review remains pending.

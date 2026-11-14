@@ -15,6 +15,11 @@ These rules capture project decisions and collaboration expectations. `AGENTS.md
 9. Do not invent product decisions. Record open questions for the owner.
 10. For each feature, discuss and document which product surfaces and roles need it before implementation. If a feature requires a super-admin view or action, explicitly review and document its purpose, data, permissions and access boundaries; consider whether related controls are also needed for travelers, creators, reviewers or other roles. Do not assume every feature belongs in the super-admin account.
 
+## Cross-tool workflow
+
+- When work is shared across Codex and Antigravity, read and append to `AI HANDOFF LOG.md`. Record the date, tool, exact model name as displayed, reason, files, checks, review gate, commit/push state and next step. Chat history is not shared project state.
+- Do not let two tools edit the same local checkout concurrently. Prefer sequential work; use an isolated Git worktree/branch for intentional parallel work and merge it after review.
+
 ## Security rules
 
 - Use Supabase Auth if/when authentication is implemented, as previously decided.
