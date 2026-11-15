@@ -4,11 +4,12 @@
 
 ## Immediate next steps
 
-1. Review the Home hero's inward-curved gallery with the newly added scroll-linked depth on desktop, tablet and phone, in both themes and with reduced motion.
-2. Owner reviews this Home motion pass before any further Home visual work or expansion of the effects.
-3. After the motion review, the next planned screen is the Super Admin dashboard `/admin`, before `/admin/review`. Its image and layout notes are saved in `docs/references/super-admin-dashboard.png` and `docs/references/super-admin-dashboard.md`. Present the adapted scope/layout and unresolved navigation details for approval before building it.
-4. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
-5. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
+1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
+2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
+3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
+4. Review the borderless Home hero, its top/bottom edge blend, and inward-curved gallery with scroll-linked depth on desktop, tablet and phone, in both themes, and confirm reduced motion.
+5. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
+6. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
 7. Continue documenting data shapes, access matrices and threat models; complete feature-specific security review before any data-backed implementation.
 8. For each proposed feature, decide and document its page/account surface and required roles. Explicitly discuss super-admin access and related controls for other roles.
@@ -16,7 +17,9 @@
 ## MVP screen queue
 
 - [x] Home responsive visual prototype; reviewed in conversation.
-- [ ] Review the current Home hero gallery and scroll-linked depth pass on DMT, both themes and reduced motion.
+- [ ] Review `/admin` overview demo on DMT and both themes. It contains only static sample data, does not save or perform administrative actions, and is not protected.
+- [ ] After `/admin` approval, build and review `/admin/review` as a separate screen.
+- [ ] Review the borderless Home hero edge blend, gallery and scroll-linked depth pass on DMT, both themes and reduced motion.
 - [x] Home Instagram field-notes preview; non-saving, with optional preview, consent-gated submit, celebratory confirmation, and clear/reset.
 - [x] Explore responsive visual prototype, static search and multi-tag filters; reviewed in conversation.
 - [x] Destination guide template exists for the four initial destinations; later owner-directed iterations led to the approved Place detail plan.
@@ -28,8 +31,8 @@
 - [x] Shared trip preview at `/share/example-kasar`; owner approved. Read-only sample, prototype sign-in gate and copy explanation only; no real tokens or backend access.
 - [x] Review the updated `/account` screen; owner approved 2026-11-08. Current mobile view, including avatar choice, approved 2026-11-14. No auth is connected.
 - [x] Review the `/dashboard` sample-only user dashboard prototype; owner accepted the visual version for now on 2026-11-08. Current mobile view, including profile and footer layout, approved 2026-11-14. Production dashboard must show only the authenticated user's own records after authorization is implemented.
-- [ ] Super Admin dashboard `/admin` (next screen, before `/admin/review`): owner-focused, desktop-first and responsive; left admin-section dock and a right capsule/icon dock whose labels are available on hover, keyboard focus and touch; configurable widget layout; illustrative operational statistics; structured guide/page content management; review/status operations. Wait for the owner's prototype before UI design. Current version remains a static demo with no real data or admin actions.
-- [ ] Security plan for `/admin`: guests, ordinary users and creators denied; reviewers limited to explicitly assigned review tasks; only server-verified super-admin gets separately granted admin capabilities. No client role trust or self-grant; future actions require server checks, RLS, least privilege and audit events.
+- [x] Build the `/admin` overview visual prototype: owner-focused desktop workspace with responsive left/right docks, sample operational metrics, catalog preview, activity and review widgets. Static sample content only; widget customization, structured guide editing and review actions remain future screens/features.
+- [x] Document `/admin` security scope: guest/user/creator deny, reviewers only assigned review tasks, explicit server-verified super-admin grants, no client role trust or self-grant. Real admin access/actions still require server checks, RLS, least privilege and audit events.
 - [ ] Include super-admin place/destination content management: structured add/edit/publish/unpublish flow so routine guide additions do not require code edits. Match the current destination/place guide fields and repeatable sections, including hero/gallery image references, captions, credits and permissions; use the research template for factual source/verification fields. Keep drafts private and published records public. Decide approved static image selection separately because visitor photo uploads are excluded from v1.
 - [ ] My Trips real features: private saved-trip list, create/continue planning, per-trip illustrative budget calculator, PDF export, and revocable share-link management. Requires Supabase Auth and server/database access controls before persistence.
 - [x] Trip builder visual demo with editable day-by-day itinerary and illustrative budget; real persistence remains pending.
@@ -40,7 +43,7 @@
 - [x] Dashboard mobile follow-up review: owner approved the profile/avatar layout, widget stacking, recent-views rail and footer on 2026-11-14.
 - [x] Review responsive `/account` sign-in/create-account mobile view; owner approved 2026-11-14.
 - [x] Review sample-only `/dashboard` prototype; visual version accepted for now 2026-11-08. Production private user dashboard still requires backend authorization.
-- [ ] Complete the Super Admin scope, data shapes and access matrix in `FEATURES DEVELOPMENT.md` before any backend/admin functionality is connected.
+- [x] Complete the initial Super Admin scope and access matrix in `FEATURES DEVELOPMENT.md`; detailed backend data shapes and security implementation remain pending before any real data/admin functionality is connected.
 - [ ] Build the private reviewer queue `/admin/review` after `/admin` has been built and reviewed. The queue handles creator submissions and reports with reviewer-assignment limits; only server-verified, appropriately assigned reviewers can perform allowed review actions. The separate Super Admin screen handles wider administration.
 - [ ] Build the private “Suggest a place” request and super-admin review/status operations. Status flow: sent → in review → accepted → available on site; only server-verified super-admin can change status. Decide guest/sign-in eligibility, quotas/file limits, retention/deletion, content scanning, spam controls and allow/deny checks before any backend/storage implementation.
 - [ ] Instagram Story/device-share entry point for the same share link; no direct Instagram API integration planned.
@@ -75,7 +78,7 @@ Bookings, direct messages, public comments, social feed, user photo/video upload
 
 - [ ] Review the reversible sitewide studio-polish pass: page-entry reveal, tiered shadows, shared interaction timing and focus treatment.
 - [ ] Review the reversible premium visual-foundation trial in the browser and decide whether to keep, revise, or roll it back before treating its palette and typography as the shared design system.
-- [ ] Review the sitewide scroll-depth motion trial on desktop, tablet and phone. It gives marked sections and otherwise-unmarked main-page panels a restrained 3D reveal that tracks both scroll directions, with reduced depth on touch-sized screens and reduced-motion support. Decide whether to keep, tune, or revert after device review.
-- [ ] Review the Home curved gallery after the continuous-loop fix: it rotates the full ring without a hover/focus pause or hard edge cutoff, and pauses only offscreen or when the tab is hidden. Check initial load, scroll down/up, refresh, desktop/tablet/phone and reduced motion.
+- [ ] Review the shared sitewide scroll-depth motion on desktop, tablet and phone after the performance fix. It keeps native desktop scrolling, uses a single frame-batched read-then-write driver with untransformed geometry, and avoids scroll-time blur; Home retains its dedicated gallery motion. Confirm depth is visible and reversible on each page and reduced motion remains static.
+- [ ] Review the decorative Home curved gallery: cards are non-clickable, non-focusable and have no hover lift; the ring moves continuously without interaction pauses or a hard edge cutoff, and pauses only offscreen or when the tab is hidden. Check initial load, scroll down/up, refresh, desktop/tablet/phone and reduced motion.
 
 See `MEMORY.md` section **Open decisions**. Do not infer a decision from the presence of a placeholder or a technology listed as proposed in README.

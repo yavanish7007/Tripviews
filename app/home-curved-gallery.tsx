@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
 import type { CSSProperties } from "react";
 import { DESTINATIONS } from "./destinations/destination-data";
 
@@ -34,25 +33,6 @@ const slots = angleSlots(ringCounts.desktop);
 
 export default function HomeCurvedGallery() {
   const sign = HOME_GALLERY.curveDirection === "inward" ? 1 : -1;
-  useEffect(() => {
-    const stage = document.querySelector<HTMLElement>("[data-home-gallery]");
-    if (!stage) return;
-    const updateAccess = () => {
-      const mobile = window.matchMedia("(max-width: 680px)").matches;
-      const key = mobile ? "mobileAngle"
-        : window.matchMedia("(max-width: 1024px)").matches ? "tabletAngle" : "desktopAngle";
-      stage.querySelectorAll<HTMLAnchorElement>("[data-home-gallery-card]").forEach((card) => {
-        const angle = Math.abs(Number(card.dataset[key] || 0));
-        const accessible = angle <= 88;
-        card.tabIndex = accessible ? 0 : -1;
-        if (accessible) card.removeAttribute("aria-hidden");
-        else card.setAttribute("aria-hidden", "true");
-      });
-    };
-    updateAccess();
-    window.addEventListener("resize", updateAccess, { passive: true });
-    return () => window.removeEventListener("resize", updateAccess);
-  }, []);
   return (
     <div
       className="home-gallery-stage"
@@ -64,7 +44,7 @@ export default function HomeCurvedGallery() {
       data-desktop-count={ringCounts.desktop}
       data-tablet-count={ringCounts.tablet}
       data-mobile-count={ringCounts.mobile}
-      aria-label="Featured mountain destinations"
+      aria-hidden="true"
       style={{ "--gallery-radius": `${HOME_GALLERY.radius.desktop}px`, "--gallery-perspective": `${HOME_GALLERY.perspective}px` } as CSSProperties}
     >
       <div className="home-gallery-ring" data-home-gallery-ring style={{ "--gallery-group-depth": `${sign * HOME_GALLERY.radius.desktop * 0.8}px` } as CSSProperties}>
@@ -77,7 +57,7 @@ export default function HomeCurvedGallery() {
           const mobileAngle = slot * (360 / ringCounts.mobile) * sign;
           const isCenter = index === 0;
           return (
-            <a
+            <div
               className="home-gallery-card"
               data-home-gallery-card
               data-desktop-angle={desktopAngle}
@@ -86,10 +66,6 @@ export default function HomeCurvedGallery() {
               data-tablet-hidden={index >= ringCounts.tablet ? "true" : undefined}
               data-mobile-hidden={index >= ringCounts.mobile ? "true" : undefined}
               data-home-center={isCenter ? "true" : undefined}
-              href={`/destinations/${place.slug}`}
-              aria-label={`${place.name}: ${place.descriptor}`}
-              aria-hidden={Math.abs(desktopAngle) > 88}
-              tabIndex={Math.abs(desktopAngle) <= 88 ? 0 : -1}
               key={`${place.slug}-${index}`}
               style={{
                 "--initial-angle": `${desktopAngle}deg`,
@@ -108,7 +84,7 @@ export default function HomeCurvedGallery() {
                   <span className="home-gallery-arrow" aria-hidden="true">↗</span>
                 </span>
               </span>
-            </a>
+            </div>
           );
         })}
       </div>

@@ -190,7 +190,7 @@ html[data-visual-experiment="premium"] :is(.hero::before, .hero-glass::after, .h
 }
 
 html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] {
-  opacity: 1;
+  opacity: var(--reveal-opacity, 1);
   translate: 0 var(--reveal-y, 0px) var(--reveal-z, 0px);
   rotate: var(--reveal-axis, 1 0 0) var(--reveal-angle, 0deg);
   scale: var(--reveal-scale, 1);
@@ -296,16 +296,18 @@ html[data-visual-experiment="premium"] .field-note-confetti span:nth-child(6) { 
   html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] { opacity: 1; transform: none; translate: none; rotate: none; scale: 1; }
 }
 
-/* The Home hero gallery owns these final surfaces after the shared studio layer. */
+/* Keep Home's gallery on the page canvas after the shared studio layer. */
 html[data-visual-experiment="premium"] .hero {
-  border-color: var(--glass-border);
-  background: color-mix(in srgb, var(--mist) 90%, var(--glass));
-  box-shadow: 0 24px 68px color-mix(in srgb, var(--ink) 12%, transparent), inset 0 1px color-mix(in srgb, var(--white) 45%, transparent);
+  border: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 html[data-visual-experiment="premium"][data-theme="dark"] .hero {
-  border-color: var(--glass-border);
-  background: color-mix(in srgb, var(--mist) 90%, var(--glass));
-  box-shadow: 0 24px 68px color-mix(in srgb, var(--ink) 40%, transparent), inset 0 1px color-mix(in srgb, var(--white) 12%, transparent);
+  border: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 html[data-visual-experiment="premium"][data-theme="dark"] .hero .search-form button,
 html[data-visual-experiment="premium"][data-theme="dark"] .hero .glass-orbit {

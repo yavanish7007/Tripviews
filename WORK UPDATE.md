@@ -384,10 +384,40 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - **Security/data scope:** authored static public preview content only; no user data, APIs, database, storage, uploads, auth or role checks changed. This does not replace the planned Super Admin editor. A complete new destination still needs its guide and budget-rate entries.
 - **Checks:** `pnpm typecheck` and `git diff --check` pass. Visual review remains needed.
 
+### Home gallery made decorative — 2026-11-15
+
+- Removed navigation and keyboard focus from the Home gallery cards, matching Explore's non-interactive moving background. Disabled card hover lift and pointer interaction so cursor contact cannot interrupt or alter the carousel.
+- The ring still pauses while offscreen or when the browser tab is hidden, and reduced-motion remains static. Destination preview content and all other Home links/cards are unchanged.
+- **Security/data scope:** static public display only; no user data, API, database, storage or authentication behavior.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass.
+- **Review:** Home visual check on desktop/tablet/phone remains needed.
+
 ### Next
 
 - Owner reviews the Home hero on desktop, tablet and phone; then give feedback on this screen only.
 - After approval, begin the separately planned below-hero scroll-linked depth treatment.
+
+### Home motion performance follow-up — 2026-11-15
+
+- Replaced per-element scrub triggers with one shared, frame-batched reveal driver across pages. It reads untransformed section/card positions before writing styles, preventing layout thrash and transform feedback that could stall progress. Non-Home top-level sections now receive depth reveals; Home keeps its custom section and gallery motion.
+- Removed section blur during scroll and the 240ms image-parallax translation transition that made photos trail the user's scroll. Depth reverses with scroll position. Mobile/tablet retain reduced depth and reduced-motion stays static.
+- **Security/data scope:** static viewport/DOM motion only; no user data, API, storage, auth or uploads.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser scroll/performance review remains pending.
+- **Review:** inspect Home, Explore, dashboard, account, contribute and admin scroll down/up on desktop, tablet and phone before further motion work.
+
+### Home hero connected canvas — 2026-11-15
+
+- Removed the enclosing panel look from the Home hero: no outer fill, border, rounded container or shadow. The stage now blends into the shared page canvas; search and gallery cards keep their individual surfaces.
+- Kept hero content, search behavior, navigation, gallery motion, and responsive heights in place.
+- **Security/data scope:** visual-only; no data, routes, permissions or services changed.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser review across desktop/tablet/phone and both themes is pending.
+- **GitHub:** not committed or pushed.
+
+### Home hero shadow edge cleanup — 2026-11-15
+
+- Removed the later premium-theme overrides that restored the Home hero's shadow and surface fill after the borderless canvas change. Top and bottom now blend into the page in both themes.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass; browser visual review pending.
+- **GitHub:** not committed or pushed.
 
 ## 2026-11-14 — Home scroll-linked 3D depth
 
@@ -405,3 +435,28 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - Replaced the per-card 78-second drift updates with one parent-ring transform and limited `will-change` to that ring. Scroll progress now tracks each animation frame directly to avoid a delayed, lagging feel; reveal blur is much lighter and the entrance animation clears its temporary transforms after settling.
 - Fixed the visible-card accessibility test to use normalized angles during rotation.
 - **Checks:** `pnpm typecheck` and `git diff --check` pass. Live DMT visual/performance review remains pending.
+
+### Super Admin overview prototype — 2026-11-15
+
+- Built `/admin` from the saved dashboard reference with a desktop-first widget layout, left section rail, right quick dock, sample metrics/chart, review queue, destination catalog, activity list and access preview. Added responsive layouts for tablet and phone and retained both existing themes.
+- Data/roles/security: static fictional examples only. No authentication or authorization is connected; no live accounts, APIs, database/storage, mutations, review decisions or writes. Admin access controls, RLS, audit logging, rate limits and production metric definitions remain before backend work.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser/device visual review remains with the owner.
+- **Review gate:** review `/admin` only; wait for approval before `/admin/review`.
+- **GitHub:** not committed or pushed.
+
+### Super Admin liquid-glass and user search follow-up — 2026-11-15
+
+- Removed the enclosing dashboard frame so `/admin` rests on the same open page canvas as Home. Reworked both navigation rails into separate floating liquid-glass docks; blur, saturation, highlights, hover lift and subtle entrance motion now match the site’s core material language. Desktop docks float at the sides; touch layouts return them to labeled in-flow bars to avoid obstructing content or the site’s bottom navigation.
+- Added a local-only sample profile directory: search name/email/Instagram handle and see the count of sample profiles that include an Instagram username. Every record is fictional; nothing is fetched or persisted.
+- `pnpm typecheck` and `git diff --check` pass. Browser/device visual review is pending.
+
+### Admin dock sizing and footer alignment follow-up — 2026-11-15
+
+- Traced the full-height rails and visible dashboard frame to admin overrides being placed earlier in the stylesheet than the original admin component styles, allowing later rules to restore the frame and grid stretch. Moved the override block to the end of the stylesheet so it wins consistently.
+- Replaced viewport-fixed docks with short, sticky side docks sized to their menu contents. Kept them in-flow on touch layouts. Aligned the admin canvas and its local footer note with the site footer and reduced the gap between them. Corrected the user search accessible label so it is screen-reader-only.
+- `pnpm typecheck` and `git diff --check` pass. Browser confirmation remains pending.
+
+### Admin background panel removal — 2026-11-15
+
+- Removed the remaining dark-mode background and ambient shadow from the admin workspace container. The page canvas now matches the seamless Home canvas; individual glass widgets and floating docks retain their own surfaces.
+- `pnpm typecheck` and `git diff --check` pass. Browser visual confirmation is pending.

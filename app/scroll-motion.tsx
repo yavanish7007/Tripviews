@@ -2,6 +2,24 @@
 
 import { useEffect } from "react";
 
+type RevealMotionTarget = {
+  element: HTMLElement;
+  kind: string;
+  lastState: string;
+};
+
+function getUntransformedLayoutBox(element: HTMLElement) {
+  let top = 0;
+  let current: HTMLElement | null = element;
+  while (current) {
+    top += current.offsetTop;
+    current = current.offsetParent instanceof HTMLElement ? current.offsetParent : null;
+  }
+  top -= window.scrollY;
+  const height = element.offsetHeight;
+  return { top, bottom: top + height, height };
+}
+
 function installHomeScrollDepth(
   hero: HTMLElement,
   gallery: HTMLElement,
@@ -11,7 +29,6 @@ function installHomeScrollDepth(
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-home-depth-section]"));
   const destinationSection = sections.find((section) => section.id === "destinations");
   const revealCards = destinationSection?.querySelectorAll<HTMLElement>(".destination-card");
-  const progress = new Map(sections.map((section) => [section, 1]));
   const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
   const phone = window.matchMedia("(max-width: 680px)");
   const tablet = window.matchMedia("(min-width: 681px) and (max-width: 1024px)");
@@ -21,14 +38,16 @@ function installHomeScrollDepth(
   let disposed = false;
   let focusedSection: HTMLElement | null = null;
 
+  // offsetTop/offsetHeight stay in layout space while the animation transforms
+  // the elements. Measuring transformed client rects here fed motion back into
+  // its own progress and could make the depth effect hesitate or barely move.
   const setSection = (section: HTMLElement, value: number) => {
     const factor = phone.matches ? 0.5 : tablet.matches ? 0.55 : 1;
     section.style.setProperty("--home-depth-opacity", (0.18 + value * 0.82).toFixed(3));
-    section.style.setProperty("--home-depth-y", `${((1 - value) * 40 * factor).toFixed(2)}px`);
-    section.style.setProperty("--home-depth-z", `${((value - 1) * 80 * factor).toFixed(2)}px`);
-    section.style.setProperty("--home-depth-rotate", `${((1 - value) * (phone.matches ? 6 : tablet.matches ? 6.6 : 12)).toFixed(2)}deg`);
-    const blur = (1 - value) * (phone.matches ? 0.35 : tablet.matches ? 0.65 : 1);
-    section.style.setProperty("--home-depth-filter", value > 0.995 || blur < 0.08 ? "none" : `blur(${blur.toFixed(2)}px)`);
+    const y = ((1 - value) * 40 * factor).toFixed(2);
+    const z = ((value - 1) * (phone.matches ? 40 : tablet.matches ? 44 : 80)).toFixed(2);
+    const angle = ((1 - value) * (phone.matches ? 6 : tablet.matches ? 6.6 : 12)).toFixed(2);
+    section.style.setProperty("--home-depth-transform", `perspective(1400px) translate3d(0, ${y}px, ${z}px) rotateX(${angle}deg)`);
   };
 
   const measure = () => {
@@ -39,29 +58,32 @@ function installHomeScrollDepth(
     const currentHero = Number(gallery.style.getPropertyValue("--hero-progress"));
     const nextHero = heroTarget;
     const heroChanged = !initialized || Math.abs(heroTarget - currentHero) > 0.001;
-    hero.style.setProperty("--home-copy-y", `${(-10 * nextHero).toFixed(2)}px`);
-    gallery.style.setProperty("--hero-progress", nextHero.toFixed(4));
-    ring.style.setProperty("--gallery-scroll-z", `${(-48 * nextHero).toFixed(2)}px`);
-    ring.style.setProperty("--gallery-scroll-y", `${(-24 * nextHero).toFixed(2)}px`);
-    ring.style.setProperty("--gallery-scroll-scale", (1 - nextHero * 0.055).toFixed(4));
 
-    sections.forEach((section) => {
-      const bounds = section.getBoundingClientRect();
+    // Read every layout box before writing styles. Interleaving these reads and
+    // writes forced desktop layout recalculation once per section/card on scroll.
+    const sectionTargets = sections.map((section) => {
+      const bounds = getUntransformedLayoutBox(section);
       const target = section === focusedSection || (section.id && anchoredId === section.id)
         ? 1
         : Math.min(
           clamp((viewport * 0.9 - bounds.top) / (viewport * 0.65)),
           clamp((bounds.bottom + viewport * 0.5) / (viewport * 0.5)),
         );
-      const current = target;
-      progress.set(section, current);
-      setSection(section, current);
+      return { section, target };
     });
+    const cardTargets = revealCards ? Array.from(revealCards, (card) => ({ card, bounds: getUntransformedLayoutBox(card) })) : [];
 
-    revealCards?.forEach((card, index) => {
-      const sectionProgress = destinationSection ? progress.get(destinationSection) ?? 0 : 1;
-      const staggerProgress = clamp((sectionProgress - index * 0.045) / 0.55);
-      const bounds = card.getBoundingClientRect();
+    hero.style.setProperty("--home-copy-y", `${(-10 * nextHero).toFixed(2)}px`);
+    gallery.style.setProperty("--hero-progress", nextHero.toFixed(4));
+    ring.style.setProperty("--gallery-scroll-z", `${(-48 * nextHero).toFixed(2)}px`);
+    ring.style.setProperty("--gallery-scroll-y", `${(-24 * nextHero).toFixed(2)}px`);
+    ring.style.setProperty("--gallery-scroll-scale", (1 - nextHero * 0.055).toFixed(4));
+
+    sectionTargets.forEach(({ section, target }) => setSection(section, target));
+    const destinationProgress = sectionTargets.find(({ section }) => section === destinationSection)?.target ?? 1;
+
+    cardTargets.forEach(({ card, bounds }, index) => {
+      const staggerProgress = clamp((destinationProgress - index * 0.045) / 0.55);
       const onScreen = bounds.bottom > -viewport * 0.25 && bounds.top < viewport * 1.25;
       const tiltLimit = phone.matches ? 0 : tablet.matches ? 3 : 6;
       const distance = (bounds.top + bounds.height / 2 - viewport / 2) / (viewport / 2);
@@ -111,7 +133,7 @@ function installHomeScrollDepth(
     document.documentElement.classList.remove("home-depth-ready");
     gallery.style.removeProperty("--hero-progress");
     ["--gallery-scroll-z", "--gallery-scroll-y", "--gallery-scroll-scale"].forEach((name) => ring.style.removeProperty(name));
-    sections.forEach((section) => ["--home-depth-opacity", "--home-depth-y", "--home-depth-z", "--home-depth-rotate", "--home-depth-filter"].forEach((name) => section.style.removeProperty(name)));
+    sections.forEach((section) => ["--home-depth-opacity", "--home-depth-transform"].forEach((name) => section.style.removeProperty(name)));
     revealCards?.forEach((card) => ["--home-card-opacity", "--home-card-y", "--home-card-tilt"].forEach((name) => card.style.removeProperty(name)));
     hero.style.removeProperty("--home-copy-y");
   };
@@ -166,6 +188,7 @@ export default function ScrollMotion() {
 
       const context = gsap.context(() => {}, document.body);
       const animated = new WeakSet<HTMLElement>();
+      const revealTargets = new Map<HTMLElement, RevealMotionTarget>();
       const homeHeadingsAnimated = new WeakSet<HTMLElement>();
       const homeStoriesAnimated = new WeakSet<HTMLElement>();
       const homeGalleriesAnimated = new WeakSet<HTMLElement>();
@@ -180,51 +203,69 @@ export default function ScrollMotion() {
       let activationTimer = 0;
       let mutationFrame = 0;
       let refreshFrame = 0;
+      let revealFrame = 0;
+
+      const updateRevealTargets = () => {
+        revealFrame = 0;
+        const viewport = window.innerHeight || 1;
+        const phone = window.matchMedia("(max-width: 680px)").matches;
+        const tablet = window.matchMedia("(min-width: 681px) and (max-width: 1024px)").matches || (touchInput && window.innerWidth > 680);
+        const snapshots: Array<{ target: RevealMotionTarget; top: number }> = [];
+
+        // Read untransformed layout coordinates for all targets before writing any styles.
+        revealTargets.forEach((target) => {
+          if (!target.element.isConnected) {
+            revealTargets.delete(target.element);
+            return;
+          }
+          snapshots.push({ target, top: getUntransformedLayoutBox(target.element).top });
+        });
+
+        snapshots.forEach(({ target, top }) => {
+          const { kind, element } = target;
+          const depth = kind === "depth";
+          const row = kind === "row";
+          const progress = Math.max(0, Math.min(1, (viewport * 0.92 - top) / (viewport * 0.34)));
+          const y = phone ? (depth ? 34 : row ? 22 : 27) : tablet ? (depth ? 48 : row ? 30 : 35) : (depth ? 50 : row ? 30 : 36);
+          const z = phone ? (depth ? -24 : -14) : tablet ? (depth ? -42 : -25) : (depth ? -42 : -24);
+          const angle = phone ? (depth ? 2.4 : 1.2) : tablet ? (depth ? 4 : 2) : (depth ? 3.8 : kind === "card" ? 2.2 : 1.8);
+          const scale = phone ? (depth ? 0.985 : 0.99) : tablet ? (depth ? 0.965 : row ? 0.985 : 0.975) : (depth ? 0.98 : row ? 0.99 : 0.985);
+          const state = [
+            progress.toFixed(3),
+            ((1 - progress) * y).toFixed(1),
+            ((progress - 1) * z).toFixed(1),
+            ((1 - progress) * angle).toFixed(2),
+            (scale + (1 - scale) * progress).toFixed(3),
+          ].join("|");
+          if (state === target.lastState) return;
+          target.lastState = state;
+          const [opacity, translateY, translateZ, rotate, scaleValue] = state.split("|");
+          element.style.setProperty("--reveal-opacity", opacity);
+          element.style.setProperty("--reveal-y", `${translateY}px`);
+          element.style.setProperty("--reveal-z", `${translateZ}px`);
+          element.style.setProperty("--reveal-angle", `${rotate}deg`);
+          element.style.setProperty("--reveal-scale", scaleValue);
+        });
+      };
+      const scheduleRevealUpdate = () => {
+        if (!revealFrame) revealFrame = window.requestAnimationFrame(updateRevealTargets);
+      };
+      window.addEventListener("scroll", scheduleRevealUpdate, { passive: true });
+      window.addEventListener("resize", scheduleRevealUpdate, { passive: true });
 
       const addReveal = (element: HTMLElement) => {
         // Home sections use one shared, replayable CSS-variable motion driver below.
         if (window.location.pathname === "/" && element.closest("[data-home-depth-section]")) return;
         if (animated.has(element)) return;
         animated.add(element);
-        const kind = element.dataset.scrollReveal;
-        const isPhone = window.matchMedia("(max-width: 680px)").matches;
-        const isTablet = window.matchMedia("(min-width: 681px) and (max-width: 1024px)").matches || (touchInput && window.innerWidth > 680);
-        const depth = kind === "depth";
-        const row = kind === "row";
-        const y = isPhone ? (depth ? 34 : row ? 22 : 27) : isTablet ? (depth ? 48 : row ? 30 : 35) : (depth ? 50 : row ? 30 : 36);
-        const z = isPhone ? (depth ? -24 : -14) : isTablet ? (depth ? -42 : -25) : (depth ? -42 : -24);
-        const angle = isPhone ? (depth ? 2.4 : 1.2) : isTablet ? (depth ? 4 : 2) : (depth ? 3.8 : kind === "card" ? 2.2 : 1.8);
-        const scale = isPhone ? (depth ? 0.985 : 0.99) : isTablet ? (depth ? 0.965 : row ? 0.985 : 0.975) : (depth ? 0.98 : row ? 0.99 : 0.985);
+        const kind = element.dataset.scrollReveal || "depth";
         const side = kind === "card" && element.parentElement
           ? (Array.prototype.indexOf.call(element.parentElement.children, element) % 2 === 0 ? -1 : 1)
           : 1;
         const axis = kind === "card" ? `0 ${side} 0` : "1 0 0";
-
-        context.add(() => {
-          gsap.fromTo(element, {
-            autoAlpha: 0,
-            "--reveal-y": `${y}px`,
-            "--reveal-z": `${z}px`,
-            "--reveal-angle": `${angle}deg`,
-            "--reveal-axis": axis,
-            "--reveal-scale": `${scale}`,
-          }, {
-            autoAlpha: 1,
-            "--reveal-y": "0px",
-            "--reveal-z": "0px",
-            "--reveal-angle": "0deg",
-            "--reveal-scale": "1",
-            duration: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 92%",
-              end: "top 58%",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          });
-        });
+        element.style.setProperty("--reveal-axis", axis);
+        revealTargets.set(element, { element, kind, lastState: "" });
+        scheduleRevealUpdate();
       };
 
       const addUnmarkedPagePanels = () => {
@@ -234,7 +275,13 @@ export default function ScrollMotion() {
               if (!(child instanceof HTMLElement) || child.dataset.scrollReveal) return;
               const semanticPanel = child.matches("section, article, header");
               const hasMarkedDescendant = Boolean(child.querySelector("[data-scroll-reveal]"));
-              if ((directMainChild || semanticPanel) && !hasMarkedDescendant) {
+              if (directMainChild && window.location.pathname !== "/") {
+                child.dataset.scrollReveal = semanticPanel ? "depth" : "row";
+                addReveal(child);
+                visit(child);
+                return;
+              }
+              if (semanticPanel && !hasMarkedDescendant) {
                 child.dataset.scrollReveal = semanticPanel ? "depth" : "row";
                 addReveal(child);
                 return;
@@ -305,10 +352,6 @@ export default function ScrollMotion() {
                   const facingAngle = normalizeAngle(visibleAngles[index] * (1 - scrollProgress * 0.18) + drift.rotation);
                   const facingViewer = Math.abs(facingAngle) <= 88;
                   card.classList.toggle("is-front-facing", facingViewer);
-                  card.style.pointerEvents = facingViewer ? "auto" : "none";
-                  if (card.tabIndex !== (facingViewer ? 0 : -1)) card.tabIndex = facingViewer ? 0 : -1;
-                  if (facingViewer && card.hasAttribute("aria-hidden")) card.removeAttribute("aria-hidden");
-                  else if (!facingViewer && !card.hasAttribute("aria-hidden")) card.setAttribute("aria-hidden", "true");
                 });
               };
               const updateCards = () => {
@@ -417,9 +460,6 @@ export default function ScrollMotion() {
                 ring.style.removeProperty("--gallery-tilt-y");
                 ring.style.removeProperty("--gallery-drift");
                 cards.forEach((card) => {
-                  card.tabIndex = 0;
-                  card.removeAttribute("aria-hidden");
-                  card.style.removeProperty("pointer-events");
                   card.style.removeProperty("--current-angle");
                   card.style.removeProperty("--current-depth");
                   card.style.removeProperty("--card-scale");
@@ -648,12 +688,16 @@ export default function ScrollMotion() {
         document.removeEventListener("tripviews:page-hydrated", onPageHydrated);
         window.removeEventListener("resize", onResize);
         window.removeEventListener("load", onResize);
+        window.removeEventListener("scroll", scheduleRevealUpdate);
+        window.removeEventListener("resize", scheduleRevealUpdate);
         if (activationTimer) window.clearTimeout(activationTimer);
         if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
         if (mutationFrame) window.cancelAnimationFrame(mutationFrame);
         pendingAddedNodes.clear();
         pageEffectCleanups.splice(0).forEach((cleanup) => cleanup());
         if (parallaxFrame) window.cancelAnimationFrame(parallaxFrame);
+        if (revealFrame) window.cancelAnimationFrame(revealFrame);
+        revealTargets.clear();
         if (lenis) {
           lenis.off("scroll", updateScrollTrigger);
           lenis.off("scroll", requestParallaxUpdate);

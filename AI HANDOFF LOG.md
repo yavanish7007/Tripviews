@@ -337,7 +337,6 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Checks:** `pnpm typecheck` and `git diff --check` pass.
 - **Review:** waiting for owner visual review.
 - **GitHub:** not committed or pushed.
-- **Next handoff:** review the Explore hero carousel in desktop, tablet and phone layouts, both themes, and reduced-motion settings. Do not start another screen until this review is complete.
 
 ### 2026-11-14 — Explore inward-arc and brightness fix
 
@@ -408,3 +407,88 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser/device review, including a long-running loop check, remains for the owner.
 - **Review gate:** review Home on desktop, tablet and phone; do not begin another screen from this change.
 - **GitHub:** included in the requested closeout push.
+### 2026-11-15 — Home destination cards made non-interactive
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** the owner clarified that the Home carousel cards should only move, like Explore's carousel, without card clicking or hover behavior.
+- **Files changed:** `app/home-curved-gallery.tsx`, `app/scroll-motion.tsx`, `app/globals.css`, `README.md`, `TASK.md`, `MEMORY.md`, `FEATURES DEVELOPMENT.md`, `WORK UPDATE.md`, and this log.
+- **Behavior/security impact:** decorative ring is now hidden from assistive technology and does not accept pointer or keyboard interaction. Other Home navigation and destination cards are unchanged. No private data, APIs, database, storage, auth, uploads, service or dependency added.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser and device review remains with the owner.
+- **Review gate:** inspect Home only on desktop, tablet, phone and reduced-motion.
+- **GitHub:** pending owner closeout request.
+### 2026-11-15 — Home scroll depth and desktop performance fix
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner reported rigid/laggy scrolling and clarified that the 3D scroll motion should work on every page, not only Home.
+- **Files changed:** `app/scroll-motion.tsx`, `app/globals.css`, `app/premium-visual-experiment.css`, `README.md`, `TASK.md`, `MEMORY.md`, `FEATURES DEVELOPMENT.md`, `WORK UPDATE.md`, and this log.
+- **Behavior/security impact:** motion-only. Replaced per-element reveal triggers with one frame-batched driver for all marked page reveals; it reads untransformed layout positions before writes to prevent layout thrash and transform feedback. Added depth reveal to top-level non-Home sections and connected the premium theme opacity to reveal progress; retained Home's custom motion. Removed scroll-time blur and image parallax transition lag. Existing routes, links, content, filters, forms and data stay unchanged. No data trust boundary, API, database, storage, auth, upload, dependency or paid service changed.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser/device performance and visible up/down 3D motion need owner confirmation across pages.
+- **Review gate:** owner reviews Home, Explore, dashboard, account, contribute and admin on desktop, tablet, phone and reduced motion; keep next-page work paused until then.
+- **GitHub:** not committed or pushed yet.
+
+### 2026-11-15 — Home hero panel removed
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner requested removing the Home hero's enclosing container so the page and 3D gallery feel visually connected.
+- **Files changed:** `app/globals.css`, `DESIGN.md`, `README.md`, `TASK.md`, `MEMORY.md`, `FEATURES DEVELOPMENT.md`, `WORK UPDATE.md`, and this log.
+- **Behavior/security impact:** visual-only. Removed the hero panel's fill, border, radius and shadow in both themes; retained search/control/card surfaces, hero content and motion behavior. No data, roles, routes, API, database, storage, auth, upload, dependency or paid service changed.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Visual DMT review remains pending.
+- **Review gate:** owner reviews the Home composition before further Home changes.
+- **GitHub:** not committed or pushed.
+
+### 2026-11-15 — Home hero shadow edge cleanup
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner reported visible top and bottom shadow bands after removing the Home hero container.
+- **Files changed:** `app/premium-visual-experiment.css`, `TASK.md`, `FEATURES DEVELOPMENT.md`, `WORK UPDATE.md`, and this log.
+- **Behavior/security impact:** visual-only. The final premium-layer rules had restored the hero fill and ambient shadow; removed these in light and dark themes. Content, behavior, motion, data and routes are unchanged. No security boundary, service or dependency changed.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser visual confirmation pending.
+- **Review gate:** inspect Home hero top/bottom blending in both themes across DMT.
+- **GitHub:** not committed or pushed.
+- **Next handoff:** verify the top and bottom of the Home hero blend into the page in dark and light mode across desktop, tablet and phone.
+
+### 2026-11-15 — Super Admin overview prototype
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner requested the Super Admin dashboard discussed earlier and supplied a visual reference.
+- **Files changed for this screen:** `app/admin/page.tsx`, `app/globals.css`, `README.md`, `TASK.md`, `MEMORY.md`, `FEATURES DEVELOPMENT.md`, `WORK UPDATE.md`, and this log.
+- **Behavior/security impact:** visual-only overview with static fictional aggregate figures and existing public destination guide links. No authentication/authorization, live records, APIs, database/storage, admin mutations, review decisions, secrets or dependencies added. The route remains unprotected and is not suitable for production admin data. Future role verification, least-privilege access, RLS, audit events, safe input handling, pagination and rate limits are documented as prerequisites.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser/device visual review remains pending.
+- **Review state:** awaiting owner review of `/admin`; do not build `/admin/review` until approved.
+- **GitHub:** not committed or pushed.
+- **Next handoff:** owner reviews the overview on desktop, tablet and phone in light and dark themes; then request changes or approval.
+
+### 2026-11-15 — Super Admin glass and profile-search refinement
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner requested the open Home-style canvas, floating Mac-like liquid-glass side docks, richer motion/material, and a way to search names and count profiles that provided Instagram usernames; owner clarified liquid glass is a core theme.
+- **Files changed:** `app/admin/page.tsx`, `app/admin/admin-user-directory.tsx`, `app/globals.css`, `DESIGN.md`, `README.md`, `FEATURES DEVELOPMENT.md`, `MEMORY.md`, `WORK UPDATE.md`, and this log.
+- **Behavior/security impact:** added a client-side filter over a bundled list of fictional sample profiles only. It shows sample names, example email-like values and sample Instagram handles, and a computed sample count. No user record query, network call, mutation, persistence, authentication or authorization was added; `/admin` remains unprotected and not production-ready. Dock and widget motion is decorative and reduced-motion aware.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser/device visual review remains pending.
+- **Review state:** awaiting owner review of this `/admin` refinement. Continue to pause `/admin/review` until approval.
+- **GitHub:** not committed or pushed.
+- **Next handoff:** inspect the open canvas, glass blur/transparency, floating docks, profile search/count, phone/tablet layout and reduced-motion appearance in the browser.
+
+### 2026-11-15 — Admin dock and footer polish
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner reported unwanted frame lines, side capsules stretching too tall, and a disconnected footer in the `/admin` screenshot.
+- **Files changed:** `app/globals.css`, `app/admin/admin-user-directory.tsx`, `WORK UPDATE.md`, and this log.
+- **Finding/fix:** the admin CSS refinement block was earlier in `globals.css` than the original admin rules, so those later rules overrode its borderless canvas and dock layout. Moved the refinement rules to the end; changed desktop docks to intrinsic-height sticky rails and retained in-flow labeled bars on touch layouts. Tightened the admin-to-site-footer spacing and aligned widths. Fixed the search label to use the existing screen-reader-only class.
+- **Behavior/security impact:** visual/layout and accessibility-label correction only; local sample search/data unchanged. No auth, real data or admin action added.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser/device visual review remains pending.
+- **Review state:** awaiting owner review of the corrected `/admin` screen.
+- **GitHub:** not committed or pushed.
+- **Next handoff:** refresh `/admin` and review the compact docks, open canvas and footer connection at desktop, tablet and phone.
+
+### 2026-11-15 — Admin canvas background cleanup
+
+- **Tool/model:** Codex desktop; model label unavailable.
+- **Why:** owner shared a screenshot of a dark rectangular panel and shadow behind the Admin dashboard and asked for a seamless Home-style canvas.
+- **Files changed:** `app/globals.css`, `WORK UPDATE.md`, and this log.
+- **Finding/fix:** a more-specific dark-theme workspace rule still restored its background and shadow after the borderless base rule. Added a matching dark-theme override to make the workspace transparent and shadowless while keeping widget/dock glass surfaces intact.
+- **Behavior/security impact:** visual-only. No routes, content, data, permissions, actions or services changed.
+- **Checks:** `pnpm typecheck` and `git diff --check` pass. Browser visual review remains pending.
+- **Review state:** awaiting owner confirmation of the Admin background blend.
+- **GitHub:** not committed or pushed.
+- **Next handoff:** refresh `/admin` in dark and light mode and verify the container blends into the page while widget/dock glass remains visible.
