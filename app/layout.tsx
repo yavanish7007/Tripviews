@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import SiteShell from "./site-shell";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/cormorant-garamond";
-import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./premium-visual-experiment.css";
 

@@ -2,6 +2,27 @@
 
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 
+## 2026-11-17 — Responsive, image and scroll-performance pass
+
+### Completed
+
+- Replaced the shared per-scroll reveal scan with `IntersectionObserver` entry/exit updates, so sections animate only when they enter or leave view.
+- Removed per-frame writes across Home's 32-card ring; the hero still scrubs its group depth while the ring drift is a single CSS transform animation that pauses offscreen and in hidden tabs.
+- Removed unused Lenis runtime setup/styles to restore native scroll input, disabled the full-page animated blur and fractal-noise layers, and removed heavy blur from each repeated gallery caption.
+- Synced the saved dark/light preference when the route changes so the theme toggle remains aligned with the current page.
+- Enlarged Home destination cards on phones, raised the gallery, hid the two decorative pills that collided with the bottom dock, and reduced the extra footer reserve from 114px to 72px.
+- Requested the first 12 transformed Home gallery images eagerly. Checked that the four destination filenames and other image references map to existing files; destination JPEG signatures are valid.
+
+### Checks and review
+
+- `pnpm typecheck` passed; `git diff --check` passed. The local `pnpm build` stalled at “Creating an optimized production build” (the same local behavior noted previously) and was stopped; a browser could not connect to the local preview, so direct desktop/tablet/phone visual review and image-network verification remain open.
+- No content, routes, search, filters, or data were changed. No user data or new service is involved.
+- GitHub changes are pending; no push has been made in this handoff yet.
+
+### Next handoff
+
+- Review the updated protected Vercel build on desktop and phone; verify the eager gallery images load, theme survives route navigation, and native scrolling feels smooth. Then address any image URLs shown as failed in the browser network panel.
+
 ## 2026-11-17 — Vercel setup
 
 ### Completed

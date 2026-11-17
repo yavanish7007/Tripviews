@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 
 type Theme = "light" | "dark";
 
@@ -12,49 +13,52 @@ function syncThemeColor(theme: Theme) {
   });
 }
 
-function isTheme(value: string | null): value is Theme {
+function isTheme(value: string | null | undefined): value is Theme {
   return value === "light" || value === "dark";
 }
 
 export default function ThemeToggle() {
+  const pathname = usePathname();
   const [theme, setTheme] = useState<Theme>("light");
   const [portalReady, setPortalReady] = useState(false);
 
   useEffect(() => {
     setPortalReady(true);
     const root = document.documentElement;
-    const applyDefaultTheme = () => {
+    const syncSavedTheme = () => {
       let savedTheme: string | null = null;
       try {
         savedTheme = localStorage.getItem("tripviews-theme");
       } catch {
-        // Dark remains the default when browser storage is blocked.
+        // Keep the already-applied theme for this visit if storage is blocked.
       }
-      if (isTheme(savedTheme)) return;
-      root.dataset.theme = "dark";
-      root.dataset.themeSource = "default";
-      syncThemeColor("dark");
-      setTheme("dark");
+      const currentTheme = root.dataset.theme;
+      const currentWasChosen = root.dataset.themeSource === "user" && isTheme(currentTheme);
+      const nextTheme = isTheme(savedTheme) ? savedTheme : currentWasChosen ? currentTheme : "dark";
+      root.dataset.theme = nextTheme;
+      root.dataset.themeSource = isTheme(savedTheme) || currentWasChosen ? "user" : "default";
+      syncThemeColor(nextTheme);
+      setTheme(nextTheme);
     };
     const handleStorage = (event: StorageEvent) => {
       if (event.key !== "tripviews-theme") return;
-      if (isTheme(event.newValue)) {
-        root.dataset.theme = event.newValue;
+      const storedTheme = event.newValue;
+      if (storedTheme === "light" || storedTheme === "dark") {
+        root.dataset.theme = storedTheme;
         root.dataset.themeSource = "user";
-        syncThemeColor(event.newValue);
-        setTheme(event.newValue);
+        syncThemeColor(storedTheme);
+        setTheme(storedTheme);
       } else {
-        applyDefaultTheme();
+        syncSavedTheme();
       }
     };
 
-    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
-    syncThemeColor(root.dataset.theme === "dark" ? "dark" : "light");
+    syncSavedTheme();
     window.addEventListener("storage", handleStorage);
     return () => {
       window.removeEventListener("storage", handleStorage);
     };
-  }, []);
+  }, [pathname]);
 
   const toggleTheme = () => {
     const root = document.documentElement;

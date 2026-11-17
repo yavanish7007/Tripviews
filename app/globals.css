@@ -3327,7 +3327,8 @@ html[data-theme="dark"] .curved-card-face { box-shadow: 0 18px 42px color-mix(in
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: translateZ(calc(var(--gallery-group-depth) + var(--gallery-scroll-z, 0px))) translateY(var(--gallery-scroll-y, 0px)) scale(var(--gallery-scroll-scale, 1)) rotateX(var(--gallery-tilt-x, 0deg)) rotateY(calc(var(--gallery-tilt-y, 0deg) + var(--gallery-drift, 0deg)));
+  transform: translateZ(calc(var(--gallery-group-depth) + var(--gallery-scroll-z, 0px))) translateY(var(--gallery-scroll-y, 0px)) scale(var(--gallery-scroll-scale, 1)) rotateX(var(--gallery-tilt-x, 0deg)) rotateY(var(--gallery-tilt-y, 0deg));
+  rotate: 0 1 0 var(--gallery-drift, 0deg);
   pointer-events: none;
 }
 .home-gallery-card {
@@ -3360,6 +3361,12 @@ html[data-theme="dark"] .curved-card-face { box-shadow: 0 18px 42px color-mix(in
 .home-gallery-face > img { object-fit: cover; filter: blur(var(--card-blur, 0px)); }
 .home-gallery-face::after { z-index: 1; }
 .home-gallery-stage.is-drifting .home-gallery-card.is-front-facing { will-change: transform; }
+.curved-cards-background.is-drifting .curved-cards-ring { animation: explore-gallery-drift 78s linear infinite; }
+.curved-cards-background.is-drift-paused .curved-cards-ring { animation-play-state: paused; }
+@keyframes explore-gallery-drift { to { rotate: 0 1 0 360deg; } }
+.home-gallery-stage.is-drifting .home-gallery-ring { animation: home-gallery-drift var(--gallery-drift-duration, 78s) linear infinite; }
+.home-gallery-stage.is-drift-paused .home-gallery-ring { animation-play-state: paused; }
+@keyframes home-gallery-drift { to { rotate: 0 1 0 360deg; } }
 .home-gallery-index { position: absolute; z-index: 2; top: 15px; right: 15px; color: var(--white); font-size: 10px; letter-spacing: .13em; text-shadow: 0 1px 8px color-mix(in srgb, var(--ink) 60%, transparent); }
 .home-gallery-caption {
   position: absolute;
@@ -3468,9 +3475,36 @@ html[data-theme="dark"] .home-gallery-face { box-shadow: 0 22px 48px color-mix(i
   .hero .scroll-cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .home-gallery-stage .home-gallery-ring { animation: none !important; rotate: none !important; }
   .home-gallery-face::after { animation: none; opacity: .28; }
   .home-gallery-face,
   .home-gallery-card { will-change: auto; }
+}
+
+/* Keep the page canvas inexpensive to composite; local scenes own their perspective. */
+body::before { content: none; animation: none; }
+html.scroll-motion-ready .site-frame { perspective: none; perspective-origin: initial; transform-style: flat; }
+.home-gallery-face > img { filter: none; }
+.home-gallery-caption { backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.scroll-motion-ready [data-scroll-reveal] {
+  transition: opacity .38s ease-out, translate .48s cubic-bezier(.16,1,.3,1), rotate .48s cubic-bezier(.16,1,.3,1), scale .48s cubic-bezier(.16,1,.3,1);
+  will-change: auto;
+}
+@media (max-width: 680px) {
+  .hero { height: 790px; min-height: 790px; }
+  .home-gallery-stage { inset: 39% 0 44px; }
+  .home-gallery-card { top: 40%; width: clamp(124px, 35vw, 148px); height: clamp(208px, 60vw, 248px); }
+  .home-gallery-caption { right: 7px; bottom: 7px; left: 7px; grid-template-columns: minmax(0,1fr) 28px; padding: 9px 8px; }
+  .home-gallery-caption strong { font-size: 20px; }
+  .home-gallery-caption > span:not(.home-gallery-arrow) { font-size: 9px; }
+  .home-gallery-arrow { width: 28px; height: 28px; }
+  .hero-glass.hero-glass-top, .hero .hero-note { display: none; }
+}
+@media (max-width: 760px) {
+  .site-footer-studio { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curved-cards-ring { animation: none !important; rotate: none !important; }
 }
 
 /* Super Admin overview — a sample-only, responsive workspace adapted from the owner's dashboard reference. */

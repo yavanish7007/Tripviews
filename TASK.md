@@ -4,6 +4,7 @@
 
 ## Immediate next steps
 
+0. Review the 2026-11-17 performance and responsive pass on the protected Vercel deployment: check Home gallery photos on desktop and phone, the larger mobile cards, hidden bottom hero pills, footer clearance, route-persistent theme, and scroll smoothness. The local browser preview was unreachable in this session, so the visual review is still open.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.

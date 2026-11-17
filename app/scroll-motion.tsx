@@ -20,11 +20,14 @@ function getUntransformedLayoutBox(element: HTMLElement) {
   return { top, bottom: top + height, height };
 }
 
+function normalizeAngle(angle: number) {
+  return ((angle + 180) % 360 + 360) % 360 - 180;
+}
+
 function installHomeScrollDepth(
   hero: HTMLElement,
   gallery: HTMLElement,
   ring: HTMLElement,
-  updateGallery: () => void,
 ) {
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-home-depth-section]"));
   const destinationSection = sections.find((section) => section.id === "destinations");
@@ -55,9 +58,7 @@ function installHomeScrollDepth(
     const viewport = window.innerHeight || 1;
     const heroBounds = hero.getBoundingClientRect();
     const heroTarget = clamp(-heroBounds.top / Math.max(heroBounds.height, 1));
-    const currentHero = Number(gallery.style.getPropertyValue("--hero-progress"));
     const nextHero = heroTarget;
-    const heroChanged = !initialized || Math.abs(heroTarget - currentHero) > 0.001;
 
     // Read every layout box before writing styles. Interleaving these reads and
     // writes forced desktop layout recalculation once per section/card on scroll.
@@ -97,7 +98,6 @@ function installHomeScrollDepth(
       initialized = true;
       document.documentElement.classList.add("home-depth-ready");
     }
-    if (heroChanged) updateGallery();
   };
 
   const schedule = () => {
@@ -164,8 +164,7 @@ export default function ScrollMotion() {
       document.documentElement.classList.remove("scroll-motion-ready");
       if (disposed || reducedMotion.matches) return;
 
-      const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
-        import("lenis"),
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
       ]);
@@ -174,18 +173,6 @@ export default function ScrollMotion() {
       gsap.registerPlugin(ScrollTrigger);
       gsap.defaults({ ease: "power3.out" });
       const touchInput = window.matchMedia("(pointer: coarse)").matches;
-      // Keep native wheel scrolling on desktop; Lenis' wheel interpolation was adding noticeable input lag.
-      const lenis = touchInput ? new Lenis({ lerp: 0.2, smoothWheel: true, syncTouch: false, autoRaf: false }) : null;
-      const tickLenis = (time: number) => {
-        if (lenis) lenis.raf(time * 1000);
-      };
-      const updateScrollTrigger = () => ScrollTrigger.update();
-      if (lenis) {
-        lenis.on("scroll", updateScrollTrigger);
-        gsap.ticker.add(tickLenis);
-        gsap.ticker.lagSmoothing(0);
-      }
-
       const context = gsap.context(() => {}, document.body);
       const animated = new WeakSet<HTMLElement>();
       const revealTargets = new Map<HTMLElement, RevealMotionTarget>();
@@ -203,41 +190,26 @@ export default function ScrollMotion() {
       let activationTimer = 0;
       let mutationFrame = 0;
       let refreshFrame = 0;
-      let revealFrame = 0;
-
-      const updateRevealTargets = () => {
-        revealFrame = 0;
-        const viewport = window.innerHeight || 1;
+      const revealObserver = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver((entries) => {
         const phone = window.matchMedia("(max-width: 680px)").matches;
         const tablet = window.matchMedia("(min-width: 681px) and (max-width: 1024px)").matches || (touchInput && window.innerWidth > 680);
-        const snapshots: Array<{ target: RevealMotionTarget; top: number }> = [];
-
-        // Read untransformed layout coordinates for all targets before writing any styles.
-        revealTargets.forEach((target) => {
-          if (!target.element.isConnected) {
-            revealTargets.delete(target.element);
-            return;
-          }
-          snapshots.push({ target, top: getUntransformedLayoutBox(target.element).top });
-        });
-
-        snapshots.forEach(({ target, top }) => {
-          const { kind, element } = target;
-          const depth = kind === "depth";
-          const row = kind === "row";
-          const progress = Math.max(0, Math.min(1, (viewport * 0.92 - top) / (viewport * 0.34)));
-          const y = phone ? (depth ? 34 : row ? 22 : 27) : tablet ? (depth ? 48 : row ? 30 : 35) : (depth ? 50 : row ? 30 : 36);
-          const z = phone ? (depth ? -24 : -14) : tablet ? (depth ? -42 : -25) : (depth ? -42 : -24);
-          const angle = phone ? (depth ? 2.4 : 1.2) : tablet ? (depth ? 4 : 2) : (depth ? 3.8 : kind === "card" ? 2.2 : 1.8);
-          const scale = phone ? (depth ? 0.985 : 0.99) : tablet ? (depth ? 0.965 : row ? 0.985 : 0.975) : (depth ? 0.98 : row ? 0.99 : 0.985);
+        entries.forEach((entry) => {
+          const element = entry.target as HTMLElement;
+          const target = revealTargets.get(element);
+          if (!target) return;
+          const progress = entry.isIntersecting ? 1 : 0;
+          const depth = target.kind === "depth";
+          const y = phone ? (depth ? 24 : 16) : tablet ? (depth ? 32 : 20) : (depth ? 36 : 22);
+          const z = phone ? (depth ? -12 : -8) : tablet ? (depth ? -22 : -12) : (depth ? -28 : -16);
+          const angle = phone ? (depth ? 1.6 : 0.8) : tablet ? (depth ? 2.4 : 1.2) : (depth ? 3 : target.kind === "card" ? 1.8 : 1.2);
           const state = [
-            progress.toFixed(3),
+            (0.2 + progress * 0.8).toFixed(2),
             ((1 - progress) * y).toFixed(1),
             ((progress - 1) * z).toFixed(1),
             ((1 - progress) * angle).toFixed(2),
-            (scale + (1 - scale) * progress).toFixed(3),
+            (0.99 + progress * 0.01).toFixed(3),
           ].join("|");
-          if (state === target.lastState) return;
+          if (target.lastState === state) return;
           target.lastState = state;
           const [opacity, translateY, translateZ, rotate, scaleValue] = state.split("|");
           element.style.setProperty("--reveal-opacity", opacity);
@@ -246,12 +218,7 @@ export default function ScrollMotion() {
           element.style.setProperty("--reveal-angle", `${rotate}deg`);
           element.style.setProperty("--reveal-scale", scaleValue);
         });
-      };
-      const scheduleRevealUpdate = () => {
-        if (!revealFrame) revealFrame = window.requestAnimationFrame(updateRevealTargets);
-      };
-      window.addEventListener("scroll", scheduleRevealUpdate, { passive: true });
-      window.addEventListener("resize", scheduleRevealUpdate, { passive: true });
+      }, { threshold: 0.02, rootMargin: "0px 0px -8% 0px" });
 
       const addReveal = (element: HTMLElement) => {
         // Home sections use one shared, replayable CSS-variable motion driver below.
@@ -265,7 +232,19 @@ export default function ScrollMotion() {
         const axis = kind === "card" ? `0 ${side} 0` : "1 0 0";
         element.style.setProperty("--reveal-axis", axis);
         revealTargets.set(element, { element, kind, lastState: "" });
-        scheduleRevealUpdate();
+        element.style.setProperty("--reveal-opacity", "0.2");
+        element.style.setProperty("--reveal-y", kind === "depth" ? "36px" : "22px");
+        element.style.setProperty("--reveal-z", kind === "depth" ? "-28px" : "-16px");
+        element.style.setProperty("--reveal-angle", kind === "depth" ? "3deg" : "1.2deg");
+        element.style.setProperty("--reveal-scale", "0.99");
+        if (revealObserver) revealObserver.observe(element);
+        else {
+          element.style.setProperty("--reveal-opacity", "1");
+          element.style.setProperty("--reveal-y", "0px");
+          element.style.setProperty("--reveal-z", "0px");
+          element.style.setProperty("--reveal-angle", "0deg");
+          element.style.setProperty("--reveal-scale", "1");
+        }
       };
 
       const addUnmarkedPagePanels = () => {
@@ -333,47 +312,37 @@ export default function ScrollMotion() {
               homeGalleriesAnimated.add(gallery);
               const cards = Array.from(gallery.querySelectorAll<HTMLElement>("[data-home-gallery-card]"));
               const faces = cards.map((card) => card.querySelector<HTMLElement>("[data-home-gallery-face]")).filter((face): face is HTMLElement => Boolean(face));
-              const driftSeconds = Number(gallery.dataset.driftSeconds || 78);
               const angleDataKey = () => window.matchMedia("(max-width: 680px)").matches ? "mobileAngle"
                 : window.matchMedia("(max-width: 1024px)").matches ? "tabletAngle" : "desktopAngle";
               const angles = () => {
                 const key = angleDataKey();
                 return cards.map((card) => Number(card.dataset[key] || 0));
               };
-              const normalizeAngle = (angle: number) => ((angle + 180) % 360 + 360) % 360 - 180;
-              const drift = { rotation: 0 };
               let visible = false;
               let entered = false;
-              let driftTween: gsap.core.Tween | undefined;
               const updateCardAccess = () => {
                 const visibleAngles = angles();
                 const scrollProgress = Number(gallery.style.getPropertyValue("--hero-progress")) || 0;
                 cards.forEach((card, index) => {
-                  const facingAngle = normalizeAngle(visibleAngles[index] * (1 - scrollProgress * 0.18) + drift.rotation);
+                  const facingAngle = visibleAngles[index] * (1 - scrollProgress * 0.18);
                   const facingViewer = Math.abs(facingAngle) <= 88;
                   card.classList.toggle("is-front-facing", facingViewer);
                 });
               };
               const updateCards = () => {
                 const visibleAngles = angles();
-                const scrollProgress = Number(gallery.style.getPropertyValue("--hero-progress")) || 0;
                 cards.forEach((card, index) => {
-                  const angle = normalizeAngle(visibleAngles[index] * (1 - scrollProgress * 0.18));
+                  const angle = normalizeAngle(visibleAngles[index]);
                   const edge = Math.min(Math.abs(angle) / 88, 1);
                   card.style.setProperty("--current-angle", `${angle}deg`);
                   card.style.setProperty("--card-scale", (1 - edge * 0.2).toFixed(3));
                 });
-                ring.style.setProperty("--gallery-drift", `${drift.rotation}deg`);
-                updateCardAccess();
-              };
-              const updateDriftPosition = () => {
-                ring.style.setProperty("--gallery-drift", `${drift.rotation}deg`);
                 updateCardAccess();
               };
               const updateDrift = () => {
                 const active = entered && visible && !document.hidden;
-                gallery.classList.toggle("is-drifting", active);
-                driftTween?.paused(!active);
+                gallery.classList.toggle("is-drifting", entered);
+                gallery.classList.toggle("is-drift-paused", !active);
               };
               const visibilityChange = () => updateDrift();
               const observer = typeof IntersectionObserver === "undefined" ? undefined : new IntersectionObserver((entries) => {
@@ -403,7 +372,7 @@ export default function ScrollMotion() {
               }
 
               updateCards();
-              pageEffectCleanups.push(installHomeScrollDepth(story, gallery, ring, updateCards));
+              pageEffectCleanups.push(installHomeScrollDepth(story, gallery, ring));
               let cardEntrance: gsap.core.Tween | undefined;
               const intro = story?.querySelectorAll<HTMLElement>(".hero-eyebrow, #hero-title, .hero-description, .search-form, .hero-footnote");
               const startCardEntrance = () => {
@@ -421,14 +390,6 @@ export default function ScrollMotion() {
                   clearProps: "opacity,transform",
                   onComplete: () => {
                     entered = true;
-                    driftTween = gsap.to(drift, {
-                      rotation: 360,
-                      duration: driftSeconds,
-                      repeat: -1,
-                      ease: "none",
-                      paused: true,
-                      onUpdate: updateDriftPosition,
-                    });
                     updateDrift();
                   },
                 });
@@ -454,11 +415,10 @@ export default function ScrollMotion() {
                 }
                 introEntrance?.kill();
                 cardEntrance?.kill();
-                driftTween?.kill();
                 gallery.classList.remove("is-drifting");
+                gallery.classList.remove("is-drift-paused");
                 ring.style.removeProperty("--gallery-tilt-x");
                 ring.style.removeProperty("--gallery-tilt-y");
-                ring.style.removeProperty("--gallery-drift");
                 cards.forEach((card) => {
                   card.style.removeProperty("--current-angle");
                   card.style.removeProperty("--current-depth");
@@ -489,16 +449,14 @@ export default function ScrollMotion() {
             const cards = Array.from(carousel.querySelectorAll<HTMLElement>("[data-curved-card]"));
             let inView = false;
             let entranceComplete = false;
-            let driftTween: gsap.core.Tween | undefined;
-            const drift = { rotation: 0 };
             const angleAttribute = () => window.matchMedia("(max-width: 680px)").matches ? "mobileAngle"
               : window.matchMedia("(max-width: 980px)").matches ? "tabletAngle" : "desktopAngle";
-            const updateCardDepth = (rotation: number) => {
+            const updateCardDepth = () => {
               const attribute = angleAttribute();
-              const blurMaximum = compactMotion ? 0.24 : 0.48;
+              const blurMaximum = compactMotion ? 0.12 : 0.2;
               cards.forEach((card) => {
                 const baseAngle = Number(card.dataset[attribute] ?? 0);
-                const angle = ((baseAngle + rotation + 180) % 360 + 360) % 360 - 180;
+                const angle = ((baseAngle + 180) % 360 + 360) % 360 - 180;
                 const edge = Math.min(Math.abs(angle) / 80, 1);
                 card.style.setProperty("--current-angle", `${angle}deg`);
                 card.style.setProperty("--card-scale", (1 - edge * 0.22).toFixed(3));
@@ -507,7 +465,8 @@ export default function ScrollMotion() {
               });
             };
             const updateDrift = () => {
-              driftTween?.paused(!entranceComplete || !inView || document.hidden);
+              carousel.classList.toggle("is-drifting", entranceComplete);
+              carousel.classList.toggle("is-drift-paused", !entranceComplete || !inView || document.hidden);
             };
             const onVisibilityChange = () => updateDrift();
             document.addEventListener("visibilitychange", onVisibilityChange);
@@ -521,13 +480,14 @@ export default function ScrollMotion() {
               carouselObserver?.disconnect();
               document.removeEventListener("visibilitychange", onVisibilityChange);
               window.removeEventListener("resize", updateResponsiveCards);
-              driftTween?.kill();
+              carousel.classList.remove("is-drifting");
+              carousel.classList.remove("is-drift-paused");
               ring.classList.remove("is-entered");
-              updateCardDepth(0);
+              updateCardDepth();
             });
             updateDrift();
 
-            const updateResponsiveCards = () => updateCardDepth(drift.rotation);
+            const updateResponsiveCards = () => updateCardDepth();
             window.addEventListener("resize", updateResponsiveCards, { passive: true });
             updateResponsiveCards();
 
@@ -547,14 +507,6 @@ export default function ScrollMotion() {
               onComplete: () => {
                 entranceComplete = true;
                 ring.classList.add("is-entered");
-                driftTween = gsap.to(drift, {
-                  rotation: 360,
-                  duration: 78,
-                  ease: "none",
-                  repeat: -1,
-                  paused: true,
-                  onUpdate: () => updateCardDepth(drift.rotation),
-                });
                 updateDrift();
               },
             });
@@ -673,8 +625,7 @@ export default function ScrollMotion() {
         if (parallaxFrame) return;
         parallaxFrame = window.requestAnimationFrame(updateParallax);
       };
-      if (lenis) lenis.on("scroll", requestParallaxUpdate);
-      else window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
+      window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
       const onResize = () => {
         requestParallaxUpdate();
         ScrollTrigger.refresh();
@@ -688,24 +639,18 @@ export default function ScrollMotion() {
         document.removeEventListener("tripviews:page-hydrated", onPageHydrated);
         window.removeEventListener("resize", onResize);
         window.removeEventListener("load", onResize);
-        window.removeEventListener("scroll", scheduleRevealUpdate);
-        window.removeEventListener("resize", scheduleRevealUpdate);
         if (activationTimer) window.clearTimeout(activationTimer);
         if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
         if (mutationFrame) window.cancelAnimationFrame(mutationFrame);
         pendingAddedNodes.clear();
         pageEffectCleanups.splice(0).forEach((cleanup) => cleanup());
         if (parallaxFrame) window.cancelAnimationFrame(parallaxFrame);
-        if (revealFrame) window.cancelAnimationFrame(revealFrame);
+        revealObserver?.disconnect();
+        revealTargets.forEach(({ element }) => {
+          ["--reveal-opacity", "--reveal-y", "--reveal-z", "--reveal-angle", "--reveal-scale", "--reveal-axis"].forEach((name) => element.style.removeProperty(name));
+        });
         revealTargets.clear();
-        if (lenis) {
-          lenis.off("scroll", updateScrollTrigger);
-          lenis.off("scroll", requestParallaxUpdate);
-          gsap.ticker.remove(tickLenis);
-          lenis.destroy();
-        } else {
-          window.removeEventListener("scroll", requestParallaxUpdate);
-        }
+        window.removeEventListener("scroll", requestParallaxUpdate);
         context.revert();
         ScrollTrigger.refresh();
         document.documentElement.classList.remove("scroll-motion-ready");

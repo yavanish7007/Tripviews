@@ -195,7 +195,7 @@ html[data-visual-experiment="premium"].scroll-motion-ready [data-scroll-reveal] 
   rotate: var(--reveal-axis, 1 0 0) var(--reveal-angle, 0deg);
   scale: var(--reveal-scale, 1);
   transform-style: preserve-3d;
-  transition: none;
+  transition: opacity .38s ease-out, translate .48s cubic-bezier(.16,1,.3,1), rotate .48s cubic-bezier(.16,1,.3,1), scale .48s cubic-bezier(.16,1,.3,1);
 }
 html[data-visual-experiment="premium"] .destination-card,
 html[data-visual-experiment="premium"] :is(.step-card, .guide-info-card, .place-fact-card, .trip-preview-card) {
@@ -316,3 +316,6 @@ html[data-visual-experiment="premium"][data-theme="dark"] .hero .glass-orbit {
   color: var(--theme-heading);
   box-shadow: inset 0 1px color-mix(in srgb, var(--white) 18%, transparent);
 }
+
+/* Avoid painting an expensive full-page noise texture on every long page. */
+html[data-visual-experiment="premium"] .site-frame::after { content: none; display: none; }

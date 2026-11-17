@@ -45,7 +45,7 @@ export default function HomeCurvedGallery() {
       data-tablet-count={ringCounts.tablet}
       data-mobile-count={ringCounts.mobile}
       aria-hidden="true"
-      style={{ "--gallery-radius": `${HOME_GALLERY.radius.desktop}px`, "--gallery-perspective": `${HOME_GALLERY.perspective}px` } as CSSProperties}
+      style={{ "--gallery-radius": `${HOME_GALLERY.radius.desktop}px`, "--gallery-perspective": `${HOME_GALLERY.perspective}px`, "--gallery-drift-duration": `${HOME_GALLERY.driftSeconds}s` } as CSSProperties}
     >
       <div className="home-gallery-ring" data-home-gallery-ring style={{ "--gallery-group-depth": `${sign * HOME_GALLERY.radius.desktop * 0.8}px` } as CSSProperties}>
         {slots.map((slot, index) => {
@@ -76,7 +76,7 @@ export default function HomeCurvedGallery() {
               } as CSSProperties}
             >
               <span className="home-gallery-face" data-home-gallery-face>
-                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 34vw, (max-width: 1024px) 22vw, 16vw" quality={72} preload={isCenter} />
+                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={72} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
                 <span className="home-gallery-index">{String(placeIndex + 1).padStart(2, "0")} / {String(DESTINATIONS.length).padStart(2, "0")}</span>
                 <span className="home-gallery-caption">
                   <strong>{place.name}</strong>
