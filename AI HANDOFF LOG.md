@@ -513,7 +513,7 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Findings:** initial CLI Preview attempt was blocked by Vercel's first-deployment Production-target rule; owner approved that protected bootstrap. Both Vercel MCP and CLI Git connection attempts then failed with “You need to add a Login Connection to your GitHub account first.” GitHub namespace list is empty. Vercel docs say add GitHub under account Settings → Authentication. `pnpm typecheck` passed; `pnpm build` stalled at optimized build creation and was stopped; no remote build succeeded.
 - **Trust/security:** preview data is static/demo-only; no real user data, backend or uploads. All deployment URLs are protected by Vercel Authentication. Hobby is for personal/non-commercial use only. A public launch remains out of scope until real authentication, authorization and RLS exist.
 - **Review state:** waiting for owner to add GitHub Login Connection, then continue repo link and protected deployment. No marketing or public access.
-- **GitHub:** pending this work session's docs/config commit and push.
+- **GitHub:** committed and pushed to `origin/main` in `9958120` (`docs: record protected Vercel setup`).
 - **Next handoff:** owner adds GitHub Login Connection at [Vercel Authentication settings](https://vercel.com/account/settings/authentication); then verify repository access, connect the existing repo without exposing secrets, and retry the owner-approved protected initial Production-target deploy.
 
 ### 2026-11-17 — Vercel deployment readiness check
