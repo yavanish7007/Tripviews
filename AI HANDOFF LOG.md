@@ -525,7 +525,7 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Checks:** Vercel build compiled successfully in 7.6s; cloud TypeScript pass in 6.2s; `pnpm typecheck` pass; protected URL fetch returned HTTP 200. Earlier local `pnpm build` stalled and was stopped; remote build succeeded.
 - **Security/cost:** no real user accounts, backend data or uploads are connected; `/admin` contains demo data. A temporary Vercel share link was created for the requested private testers, expires 2026-11-18 1:49 PM per Vercel, and is intentionally excluded from Git. Hobby restriction remains personal/non-commercial use only.
 - **Review state:** ready for owner/friend visual testing through the temporary access link. GitHub `main` is the production branch, so its future pushes create protected Production-target deployments; other branches create protected previews.
-- **GitHub:** status update pending documentation commit/push.
+- **GitHub:** deployment handoff pushed to `origin/main` in `aa2d1ac` (`docs: record protected Vercel test deployment`); working tree clean. The push triggers the configured protected deployment for `main`.
 - **Next handoff:** owner reviews the protected site on desktop, tablet and phone; share the temporary access link only with intended testers. Keep application auth/authorization/RLS as prerequisites for any public production launch.
 
 ### 2026-11-17 — Vercel deployment readiness check
