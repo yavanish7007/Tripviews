@@ -2,6 +2,25 @@
 
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 
+## 2026-11-17 — Vercel setup
+
+### Completed
+
+- Installed and verified Vercel CLI 65.17.0 globally.
+- Installed Vercel's official coding-agent plugin for Codex.
+- Added the official Vercel MCP server (`https://mcp.vercel.com`) to Codex and completed OAuth; `codex mcp list` now shows `OAuth`.
+- Signed the Vercel CLI into the owner's personal account; `vercel whoami` verified the login.
+- Updated the deployment direction to Vercel for the initial prototype.
+
+### Waiting on owner
+
+- The connected MCP tools are not exposed in this chat session, so complete the guide's read-only documentation/team checks after they become available. No project has been linked or deployed.
+- Verify the installed Next.js deployment compatibility and current Vercel plan terms for the intended use before creating a project or deploying.
+
+### Checks and GitHub
+
+- Verified CLI version and MCP registration. No code or app project settings were changed; no test/build was run. GitHub status not checked and no push was made.
+
 ## 2026-10-15
 
 ### Completed

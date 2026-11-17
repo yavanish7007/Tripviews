@@ -61,7 +61,7 @@
 - [ ] Supabase Auth, PostgreSQL schema, least-privilege grants and RLS.
 - [Later phase] If user photo/video uploads are reintroduced after v1, implement private creator-media storage, server-side validation, quotas, moderation and EXIF policy before enabling them.
 - [ ] Rate limits and abuse handling for auth, saving, sharing, reports and uploads.
-- [ ] Production hosting decision and deployment prototype.
+- [~] Vercel selected for the initial deployment prototype; verify installed Next.js compatibility, current plan terms and MCP read-only checks before linking or deploying the project.
 - [ ] Source and verify destination information and budget rates; current numbers are illustrative.
 - [ ] Map owner-provided gallery photos to the 8 gallery frames per destination.
 - [ ] Decide distance-based pricing and multi-person/per-person estimate behavior.

@@ -245,7 +245,7 @@ flowchart LR
 
 ## Proposed technology
 
-These are the approved technology directions for the low-cost web-first product. The exact deployment configuration will be confirmed with a small prototype before launch.
+These are the approved technology directions for the low-cost web-first product. Vercel is selected for the initial deployment prototype; the app has not been linked or deployed, and plan eligibility/cost and compatibility with the installed Next.js version still need confirmation before launch.
 
 | Area | Technology | Purpose |
 |---|---|---|
@@ -253,12 +253,12 @@ These are the approved technology directions for the low-cost web-first product.
 | Styling | Tailwind CSS and accessible UI components | Consistent layouts for phone, tablet, and desktop |
 | Source control | Git and GitHub | Code history, backup, and collaboration |
 | Database and accounts | Supabase Auth and PostgreSQL | User accounts, places, trips, saved ideas, submissions, and review records |
-| Web hosting | Cloudflare Workers | Run and deploy the website |
+| Web hosting | Vercel (initial prototype) | Run and deploy the website |
 | Photo/video storage | Private Cloudflare R2 bucket | Store approved creator media separately from app data |
 | Directions | Coordinates and links to an external map app | Help travelers navigate without an embedded map service in the first version |
 | Mobile path | Responsive web app, then PWA | Make the website comfortable to use on mobile; evaluate native apps after web validation |
 
-The Next.js deployment route on Cloudflare will be checked in a prototype. Keep media behind a storage layer so the provider can be changed later if needed.
+The Vercel deployment route will be checked in a prototype. The Vercel CLI is installed globally and signed into the owner's personal account; its official agent plugin and MCP server are configured and OAuth-authenticated for Codex. The authenticated MCP tools are not exposed in the current chat session yet, so documentation/team-read checks remain pending until they are available. No Vercel project has been linked and nothing has been deployed. Confirm the current plan terms before public/commercial use. Keep media behind a storage layer so the provider can be changed later if needed.
 
 ## High-level architecture
 

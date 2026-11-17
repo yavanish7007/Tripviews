@@ -492,3 +492,14 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Review state:** awaiting owner confirmation of the Admin background blend.
 - **GitHub:** not committed or pushed.
 - **Next handoff:** refresh `/admin` in dark and light mode and verify the container blends into the page while widget/dock glass remains visible.
+
+### 2026-11-17 — Vercel account tooling setup
+
+- **Tool/model:** Codex desktop; model label not available in this session.
+- **Why:** owner asked to set up Vercel by following `https://vercel.com/get-started.md`, and chose a personal email for the Vercel account.
+- **Changed files:** `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log. Global environment: installed Vercel CLI 65.17.0, installed the official Vercel coding-agent plugin for Codex, and registered the official `https://mcp.vercel.com` MCP server in Codex settings.
+- **Behavior/security impact:** no project linked, no deployment created, and no app code/runtime config changed. CLI is signed in to the owner's personal account; MCP OAuth is complete. Optional setup targets for absent editors failed without affecting Codex plugin installation.
+- **Checks:** verified `vercel --version` is 65.17.0; `vercel whoami` verifies the account login; `codex mcp list` shows Vercel enabled with OAuth. The current chat does not expose Vercel MCP tools yet, so its documentation/team-read checks remain pending. No app tests/build run.
+- **Review state:** setup authentication is complete. Do not link or deploy until MCP read-only checks, Next.js compatibility and plan terms are reviewed.
+- **GitHub:** status not checked; not committed or pushed.
+- **Next handoff:** when Vercel MCP tools are exposed in a new/refreshed Codex session, verify documentation search and team listing, then inspect installed Next.js deployment compatibility and current Vercel plan terms before linking the TripViews project.
