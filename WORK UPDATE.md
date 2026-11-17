@@ -21,6 +21,14 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 
 - Verified CLI version and MCP registration. No code or app project settings were changed; no test/build was run. GitHub status not checked and no push was made.
 
+### Deployment follow-up
+
+- Created Vercel project `tripviews` in the owner's Hobby team and enabled Vercel Authentication on all deployment URLs before any deployment.
+- Linked the local folder; Vercel generated an ignored local `.env.local` OIDC token file and added `.vercel`/`.env*` to `.gitignore`. The token file is not tracked or printed.
+- `pnpm typecheck` passed. `pnpm build` did not complete; it stalled at “Creating an optimized production build.”
+- Both GitHub linking attempts failed because Vercel requires a GitHub Login Connection first. Vercel's project API shows zero deployments. The initial preview attempt was stopped because Vercel requires a first Production-target deployment; the owner then approved that protected initial target for private testing, but no deployment has succeeded yet.
+- **Owner action:** in Vercel, open **Account Settings → Authentication → Add New → GitHub**, authorize the account, then tell Codex. After that, connect the repository and retry the protected initial deployment. Hobby must remain personal/non-commercial; public launch needs secure authentication/authorization/RLS.
+
 ## 2026-10-15
 
 ### Completed

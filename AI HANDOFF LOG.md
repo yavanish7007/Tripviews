@@ -504,6 +504,18 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **GitHub:** committed and pushed to `origin/main` in commit `9723923` (`docs: record Vercel setup`).
 - **Next handoff:** when Vercel MCP tools are exposed in a new/refreshed Codex session, verify documentation search and team listing, then inspect installed Next.js deployment compatibility and current Vercel plan terms before linking the TripViews project.
 
+### 2026-11-17 — Protected Vercel project and GitHub connection blocker
+
+- **Tool/model:** Codex desktop; model label not available in this session; Vercel MCP and CLI 65.17.0.
+- **Why:** owner approved deploying to Vercel for private building/testing and later clarified a protected initial Production-target deployment is acceptable.
+- **Files changed:** `.gitignore`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log. `.env.local` contains an automatically generated local Vercel OIDC token and is ignored; do not read, print, or commit it.
+- **Vercel project:** `tripviews`, ID `prj_qnDlvufptMqtkOF177ufRgbyiYET`, owner team `team_Nkk3Ye7rk1mXtHv85POdsgbk`. Vercel Authentication protection is enabled for all deployment URLs. No deployment exists.
+- **Findings:** initial CLI Preview attempt was blocked by Vercel's first-deployment Production-target rule; owner approved that protected bootstrap. Both Vercel MCP and CLI Git connection attempts then failed with “You need to add a Login Connection to your GitHub account first.” GitHub namespace list is empty. Vercel docs say add GitHub under account Settings → Authentication. `pnpm typecheck` passed; `pnpm build` stalled at optimized build creation and was stopped; no remote build succeeded.
+- **Trust/security:** preview data is static/demo-only; no real user data, backend or uploads. All deployment URLs are protected by Vercel Authentication. Hobby is for personal/non-commercial use only. A public launch remains out of scope until real authentication, authorization and RLS exist.
+- **Review state:** waiting for owner to add GitHub Login Connection, then continue repo link and protected deployment. No marketing or public access.
+- **GitHub:** pending this work session's docs/config commit and push.
+- **Next handoff:** owner adds GitHub Login Connection at [Vercel Authentication settings](https://vercel.com/account/settings/authentication); then verify repository access, connect the existing repo without exposing secrets, and retry the owner-approved protected initial Production-target deploy.
+
 ### 2026-11-17 — Vercel deployment readiness check
 
 - **Tool/model:** Codex desktop; model label not available in this session. Vercel MCP read-only tools.

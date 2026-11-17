@@ -61,7 +61,7 @@
 - [ ] Supabase Auth, PostgreSQL schema, least-privilege grants and RLS.
 - [Later phase] If user photo/video uploads are reintroduced after v1, implement private creator-media storage, server-side validation, quotas, moderation and EXIF policy before enabling them.
 - [ ] Rate limits and abuse handling for auth, saving, sharing, reports and uploads.
-- [~] Vercel selected for the initial preview; decide whether Hobby's personal/non-commercial terms fit the project, protect demo-only `/admin`, then link the repo and validate a preview. Production waits for secure authentication, authorization and RLS.
+- [~] Vercel project is created and protected. Owner must add GitHub Login Connection under Vercel Account Settings → Authentication; then connect `yavanish7007/Tripviews` and retry the owner-approved protected initial Production-target deployment for private testing. Keep Hobby use personal/non-commercial; real public launch waits for auth, authorization and RLS.
 - [ ] Source and verify destination information and budget rates; current numbers are illustrative.
 - [ ] Map owner-provided gallery photos to the 8 gallery frames per destination.
 - [ ] Decide distance-based pricing and multi-person/per-person estimate behavior.
