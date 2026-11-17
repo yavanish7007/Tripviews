@@ -501,5 +501,5 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Behavior/security impact:** no project linked, no deployment created, and no app code/runtime config changed. CLI is signed in to the owner's personal account; MCP OAuth is complete. Optional setup targets for absent editors failed without affecting Codex plugin installation.
 - **Checks:** verified `vercel --version` is 65.17.0; `vercel whoami` verifies the account login; `codex mcp list` shows Vercel enabled with OAuth. The current chat does not expose Vercel MCP tools yet, so its documentation/team-read checks remain pending. No app tests/build run.
 - **Review state:** setup authentication is complete. Do not link or deploy until MCP read-only checks, Next.js compatibility and plan terms are reviewed.
-- **GitHub:** status not checked; not committed or pushed.
+- **GitHub:** committed and pushed to `origin/main` in commit `9723923` (`docs: record Vercel setup`).
 - **Next handoff:** when Vercel MCP tools are exposed in a new/refreshed Codex session, verify documentation search and team listing, then inspect installed Next.js deployment compatibility and current Vercel plan terms before linking the TripViews project.
