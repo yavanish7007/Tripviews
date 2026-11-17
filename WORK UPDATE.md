@@ -26,8 +26,10 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 - Created Vercel project `tripviews` in the owner's Hobby team and enabled Vercel Authentication on all deployment URLs before any deployment.
 - Linked the local folder; Vercel generated an ignored local `.env.local` OIDC token file and added `.vercel`/`.env*` to `.gitignore`. The token file is not tracked or printed.
 - `pnpm typecheck` passed. `pnpm build` did not complete; it stalled at “Creating an optimized production build.”
-- Both GitHub linking attempts failed because Vercel requires a GitHub Login Connection first. Vercel's project API shows zero deployments. The initial preview attempt was stopped because Vercel requires a first Production-target deployment; the owner then approved that protected initial target for private testing, but no deployment has succeeded yet.
-- **Owner action:** in Vercel, open **Account Settings → Authentication → Add New → GitHub**, authorize the account, then tell Codex. After that, connect the repository and retry the protected initial deployment. Hobby must remain personal/non-commercial; public launch needs secure authentication/authorization/RLS.
+- The owner connected the GitHub repository; Vercel then linked `yavanish7007/Tripviews` to the existing project. `main` is configured as the production branch.
+- The protected initial deployment is READY at `https://tripviews.vercel.app/` (deployment `dpl_25FuKF5qB56VAbmc9zLR248dCErg`). Vercel marks its target Production because it was the project's first deployment; Vercel Authentication protects all deployment URLs. HTTP 200 verified through Vercel's protected fetch.
+- Cloud build compiled successfully in 7.6s and TypeScript completed in 6.2s. The earlier local build stall did not reproduce on Vercel. Local `pnpm typecheck` passed.
+- Share link was generated for private testing and expires 2026-11-18 at 1:49 PM (time zone as shown by Vercel). Keep it out of Git and share only with intended testers. Hobby use must remain personal/non-commercial; no public launch until application auth/authorization/RLS.
 
 ## 2026-10-15
 

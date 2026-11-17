@@ -516,6 +516,18 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **GitHub:** committed and pushed to `origin/main` in `9958120` (`docs: record protected Vercel setup`).
 - **Next handoff:** owner adds GitHub Login Connection at [Vercel Authentication settings](https://vercel.com/account/settings/authentication); then verify repository access, connect the existing repo without exposing secrets, and retry the owner-approved protected initial Production-target deploy.
 
+### 2026-11-17 — Protected Vercel test deployment ready
+
+- **Tool/model:** Codex desktop; model label not available in this session; Vercel MCP and CLI 65.17.0.
+- **Why:** owner supplied a screenshot showing the GitHub repository connected and approved a protected deployment for private testing.
+- **Files changed:** `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log. No app code changed in this deployment handoff.
+- **Deployment:** repository `yavanish7007/Tripviews`, branch `main`, project `tripviews` (`prj_qnDlvufptMqtkOF177ufRgbyiYET`), deployment `dpl_25FuKF5qB56VAbmc9zLR248dCErg`, URL `https://tripviews.vercel.app/`. Vercel reports `READY`, HTTP 200, and Vercel Authentication enabled for `all_except_custom_domains`. The initial target is Production as required for a first deployment; this is a protected private test, not a public launch.
+- **Checks:** Vercel build compiled successfully in 7.6s; cloud TypeScript pass in 6.2s; `pnpm typecheck` pass; protected URL fetch returned HTTP 200. Earlier local `pnpm build` stalled and was stopped; remote build succeeded.
+- **Security/cost:** no real user accounts, backend data or uploads are connected; `/admin` contains demo data. A temporary Vercel share link was created for the requested private testers, expires 2026-11-18 1:49 PM per Vercel, and is intentionally excluded from Git. Hobby restriction remains personal/non-commercial use only.
+- **Review state:** ready for owner/friend visual testing through the temporary access link. GitHub `main` is the production branch, so its future pushes create protected Production-target deployments; other branches create protected previews.
+- **GitHub:** status update pending documentation commit/push.
+- **Next handoff:** owner reviews the protected site on desktop, tablet and phone; share the temporary access link only with intended testers. Keep application auth/authorization/RLS as prerequisites for any public production launch.
+
 ### 2026-11-17 — Vercel deployment readiness check
 
 - **Tool/model:** Codex desktop; model label not available in this session. Vercel MCP read-only tools.
