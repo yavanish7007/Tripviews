@@ -7,9 +7,9 @@ import { DESTINATIONS } from "./destinations/destination-data";
 // Keep the curve tunable in one place; the direction changes angle and depth together.
 const HOME_GALLERY = {
   curveDirection: "inward" as "inward" | "outward",
-  radius: { desktop: 930, tablet: 490, mobile: 255 },
+  radius: { desktop: 1240, tablet: 650, mobile: 320 },
   perspective: 1400,
-  minimumRingCount: { desktop: 32, tablet: 28, mobile: 12 },
+  minimumRingCount: { desktop: 16, tablet: 12, mobile: 8 },
   driftSeconds: 78,
 };
 
@@ -45,9 +45,9 @@ export default function HomeCurvedGallery() {
       data-tablet-count={ringCounts.tablet}
       data-mobile-count={ringCounts.mobile}
       aria-hidden="true"
-      style={{ "--gallery-radius": `${HOME_GALLERY.radius.desktop}px`, "--gallery-perspective": `${HOME_GALLERY.perspective}px`, "--gallery-drift-duration": `${HOME_GALLERY.driftSeconds}s` } as CSSProperties}
+      style={{ "--gallery-drift-duration": `${HOME_GALLERY.driftSeconds}s` } as CSSProperties}
     >
-      <div className="home-gallery-ring" data-home-gallery-ring style={{ "--gallery-group-depth": `${sign * HOME_GALLERY.radius.desktop * 0.8}px` } as CSSProperties}>
+      <div className="home-gallery-ring" data-home-gallery-ring>
         {slots.map((slot, index) => {
           // Repeat the same destination order around the full ring so its 360° loop joins cleanly.
           const placeIndex = ((slot % DESTINATIONS.length) + DESTINATIONS.length) % DESTINATIONS.length;
@@ -69,9 +69,6 @@ export default function HomeCurvedGallery() {
               key={`${place.slug}-${index}`}
               style={{
                 "--initial-angle": `${desktopAngle}deg`,
-                "--initial-depth": `${-sign * HOME_GALLERY.radius.desktop}px`,
-                "--card-scale": (1 - Math.min(Math.abs(desktopAngle) / 88, 1) * 0.2).toFixed(3),
-                "--depth-shadow": `${(16 + Math.min(Math.abs(desktopAngle) / 88, 1) * 20).toFixed(1)}%`,
                 "--card-blur": "0px",
               } as CSSProperties}
             >

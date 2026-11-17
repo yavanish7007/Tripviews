@@ -19,7 +19,6 @@ export default async function HomePage() {
       <main>
         <section className="hero" aria-labelledby="hero-title" data-home-story>
           <HomeCurvedGallery />
-          <div className="hero-glass hero-glass-top" aria-hidden="true"><span className="glass-orbit">↗</span><span><strong>Local perspective</strong><small>Worth the winding road</small></span></div>
           <div className="hero-copy" data-scroll-reveal="depth">
             <p className="eyebrow hero-eyebrow"><span /> A little closer to the mountains</p>
             <h1 id="hero-title" data-home-letter-reveal aria-label="Find your next view from here."><span className="home-motion-line" aria-hidden="true">{revealLetters("Find your next", "hero-one")}</span><br /><em className="home-motion-line" aria-hidden="true">{revealLetters("view from here.", "hero-two")}</em></h1>
@@ -41,10 +40,6 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="hero-note glass-panel" aria-label="TripViews guide details">
-            <span className="note-icon" aria-hidden="true">✳</span>
-            <span><strong>Useful, grounded guides</strong><small>Access · costs · local finds</small></span>
-          </div>
           <a className="scroll-cue" href="#destinations" aria-label="Scroll to featured destinations"><span /> Scroll to explore</a>
         </section>
 

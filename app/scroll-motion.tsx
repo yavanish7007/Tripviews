@@ -8,14 +8,13 @@ type RevealMotionTarget = {
   lastState: string;
 };
 
-function getUntransformedLayoutBox(element: HTMLElement) {
+function getDocumentLayoutBox(element: HTMLElement) {
   let top = 0;
   let current: HTMLElement | null = element;
   while (current) {
     top += current.offsetTop;
     current = current.offsetParent instanceof HTMLElement ? current.offsetParent : null;
   }
-  top -= window.scrollY;
   const height = element.offsetHeight;
   return { top, bottom: top + height, height };
 }
@@ -32,6 +31,9 @@ function installHomeScrollDepth(
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-home-depth-section]"));
   const destinationSection = sections.find((section) => section.id === "destinations");
   const revealCards = destinationSection?.querySelectorAll<HTMLElement>(".destination-card");
+  const layoutTargets = [...sections, ...(revealCards ? Array.from(revealCards) : []), hero];
+  const layoutBoxes = new Map<HTMLElement, ReturnType<typeof getDocumentLayoutBox>>();
+  const refreshLayoutBoxes = () => layoutTargets.forEach((element) => layoutBoxes.set(element, getDocumentLayoutBox(element)));
   const clamp = (value: number, min = 0, max = 1) => Math.max(min, Math.min(max, value));
   const phone = window.matchMedia("(max-width: 680px)");
   const tablet = window.matchMedia("(min-width: 681px) and (max-width: 1024px)");
@@ -40,6 +42,8 @@ function installHomeScrollDepth(
   let anchoredId = window.location.hash.slice(1);
   let disposed = false;
   let focusedSection: HTMLElement | null = null;
+  let layoutObserver: ResizeObserver | undefined;
+  refreshLayoutBoxes();
 
   // offsetTop/offsetHeight stay in layout space while the animation transforms
   // the elements. Measuring transformed client rects here fed motion back into
@@ -56,14 +60,17 @@ function installHomeScrollDepth(
   const measure = () => {
     frame = 0;
     const viewport = window.innerHeight || 1;
-    const heroBounds = hero.getBoundingClientRect();
-    const heroTarget = clamp(-heroBounds.top / Math.max(heroBounds.height, 1));
+    const scrollY = window.scrollY;
+    const heroLayout = layoutBoxes.get(hero);
+    const heroTop = (heroLayout?.top ?? getDocumentLayoutBox(hero).top) - scrollY;
+    const heroTarget = clamp(-heroTop / Math.max(heroLayout?.height ?? hero.offsetHeight, 1));
     const nextHero = heroTarget;
 
     // Read every layout box before writing styles. Interleaving these reads and
     // writes forced desktop layout recalculation once per section/card on scroll.
     const sectionTargets = sections.map((section) => {
-      const bounds = getUntransformedLayoutBox(section);
+      const layout = layoutBoxes.get(section) ?? getDocumentLayoutBox(section);
+      const bounds = { top: layout.top - scrollY, bottom: layout.bottom - scrollY, height: layout.height };
       const target = section === focusedSection || (section.id && anchoredId === section.id)
         ? 1
         : Math.min(
@@ -72,7 +79,10 @@ function installHomeScrollDepth(
         );
       return { section, target };
     });
-    const cardTargets = revealCards ? Array.from(revealCards, (card) => ({ card, bounds: getUntransformedLayoutBox(card) })) : [];
+    const cardTargets = revealCards ? Array.from(revealCards, (card) => {
+      const layout = layoutBoxes.get(card) ?? getDocumentLayoutBox(card);
+      return { card, bounds: { top: layout.top - scrollY, bottom: layout.bottom - scrollY, height: layout.height } };
+    }) : [];
 
     hero.style.setProperty("--home-copy-y", `${(-10 * nextHero).toFixed(2)}px`);
     gallery.style.setProperty("--hero-progress", nextHero.toFixed(4));
@@ -103,6 +113,15 @@ function installHomeScrollDepth(
   const schedule = () => {
     if (!disposed && !document.hidden && !frame) frame = window.requestAnimationFrame(measure);
   };
+  if (typeof ResizeObserver !== "undefined") {
+    layoutObserver = new ResizeObserver(() => {
+      refreshLayoutBoxes();
+      schedule();
+    });
+    layoutTargets.forEach((element) => layoutObserver?.observe(element));
+  }
+  const onResize = () => { refreshLayoutBoxes(); schedule(); };
+  window.addEventListener("load", onResize, { once: true });
   const onHashChange = () => { anchoredId = window.location.hash.slice(1); schedule(); };
   const onFocusIn = (event: FocusEvent) => {
     focusedSection = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-home-depth-section]") : null;
@@ -123,13 +142,15 @@ function installHomeScrollDepth(
     if (disposed) return;
     disposed = true;
     window.removeEventListener("scroll", schedule);
-    window.removeEventListener("resize", schedule);
+    window.removeEventListener("resize", onResize);
+    window.removeEventListener("load", onResize);
     window.removeEventListener("hashchange", onHashChange);
     document.removeEventListener("focusin", onFocusIn);
     document.removeEventListener("focusout", onFocusOut);
     document.removeEventListener("tripviews:page-hydrated", onPageHydrated);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     if (frame) window.cancelAnimationFrame(frame);
+    layoutObserver?.disconnect();
     document.documentElement.classList.remove("home-depth-ready");
     gallery.style.removeProperty("--hero-progress");
     ["--gallery-scroll-z", "--gallery-scroll-y", "--gallery-scroll-scale"].forEach((name) => ring.style.removeProperty(name));
@@ -138,7 +159,7 @@ function installHomeScrollDepth(
     hero.style.removeProperty("--home-copy-y");
   };
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("hashchange", onHashChange);
   document.addEventListener("focusin", onFocusIn);
   document.addEventListener("focusout", onFocusOut);
@@ -184,6 +205,18 @@ export default function ScrollMotion() {
       const pageEffectCleanups: Array<() => void> = [];
       const pendingAddedNodes = new Set<Node>();
       const parallaxTargets = new Set<HTMLElement>();
+      const parallaxLayout = new Map<HTMLElement, { top: number; height: number }>();
+      const measureParallaxTarget = (element: HTMLElement) => {
+        let top = 0;
+        let current: HTMLElement | null = element;
+        while (current) {
+          top += current.offsetTop;
+          current = current.offsetParent instanceof HTMLElement ? current.offsetParent : null;
+        }
+        parallaxLayout.set(element, { top, height: element.offsetHeight });
+        parallaxTargets.add(element);
+      };
+      const refreshParallaxLayout = () => parallaxTargets.forEach(measureParallaxTarget);
       let observer: MutationObserver | undefined;
       let motionInitialized = false;
       let activationRequested = false;
@@ -537,8 +570,8 @@ export default function ScrollMotion() {
         }
         if (node.matches("[data-scroll-reveal]")) addReveal(node);
         node.querySelectorAll<HTMLElement>("[data-scroll-reveal]").forEach(addReveal);
-        if (node.matches("[data-scroll-parallax]")) parallaxTargets.add(node);
-        node.querySelectorAll<HTMLElement>("[data-scroll-parallax]").forEach((element) => parallaxTargets.add(element));
+        if (node.matches("[data-scroll-parallax]")) measureParallaxTarget(node);
+        node.querySelectorAll<HTMLElement>("[data-scroll-parallax]").forEach(measureParallaxTarget);
         if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
         refreshFrame = window.requestAnimationFrame(() => {
           refreshFrame = 0;
@@ -560,7 +593,7 @@ export default function ScrollMotion() {
         addUnmarkedPagePanels();
         addHomeEditorialMotion();
         addExploreEditorialMotion();
-        document.querySelectorAll<HTMLElement>("[data-scroll-parallax]").forEach((element) => parallaxTargets.add(element));
+        document.querySelectorAll<HTMLElement>("[data-scroll-parallax]").forEach(measureParallaxTarget);
         document.documentElement.classList.add("scroll-motion-ready");
         observer = new MutationObserver((records) => {
           records.forEach((record) => {
@@ -608,14 +641,18 @@ export default function ScrollMotion() {
       const updateParallax = () => {
         parallaxFrame = 0;
         const viewportHeight = window.innerHeight || 1;
+        const scrollY = window.scrollY;
         parallaxTargets.forEach((element) => {
           if (!element.isConnected) {
             parallaxTargets.delete(element);
+            parallaxLayout.delete(element);
             return;
           }
-          const bounds = element.getBoundingClientRect();
-          if (bounds.bottom < 0 || bounds.top > viewportHeight) return;
-          const centerOffset = (bounds.top + bounds.height / 2 - viewportHeight / 2) / viewportHeight;
+          const layout = parallaxLayout.get(element);
+          if (!layout) return;
+          const top = layout.top - scrollY;
+          if (top + layout.height < 0 || top > viewportHeight) return;
+          const centerOffset = (top + layout.height / 2 - viewportHeight / 2) / viewportHeight;
           const offset = Math.max(-10, Math.min(10, centerOffset * -18));
           const intensity = element.dataset.scrollParallax === "deep" ? (touchInput ? 4.2 : 2.5) : (touchInput ? 1 : 0.65);
           element.style.setProperty("--scroll-parallax", `${(offset * intensity).toFixed(2)}px`);
@@ -627,6 +664,7 @@ export default function ScrollMotion() {
       };
       window.addEventListener("scroll", requestParallaxUpdate, { passive: true });
       const onResize = () => {
+        refreshParallaxLayout();
         requestParallaxUpdate();
         ScrollTrigger.refresh();
       };
@@ -655,6 +693,7 @@ export default function ScrollMotion() {
         ScrollTrigger.refresh();
         document.documentElement.classList.remove("scroll-motion-ready");
         parallaxTargets.forEach((element) => element.style.removeProperty("--scroll-parallax"));
+        parallaxLayout.clear();
       };
     };
 
