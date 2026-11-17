@@ -503,3 +503,14 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Review state:** setup authentication is complete. Do not link or deploy until MCP read-only checks, Next.js compatibility and plan terms are reviewed.
 - **GitHub:** committed and pushed to `origin/main` in commit `9723923` (`docs: record Vercel setup`).
 - **Next handoff:** when Vercel MCP tools are exposed in a new/refreshed Codex session, verify documentation search and team listing, then inspect installed Next.js deployment compatibility and current Vercel plan terms before linking the TripViews project.
+
+### 2026-11-17 — Vercel deployment readiness check
+
+- **Tool/model:** Codex desktop; model label not available in this session. Vercel MCP read-only tools.
+- **Why:** owner asked when TripViews will deploy to Vercel.
+- **Changed files:** `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
+- **Findings:** `codex mcp list` now reports OAuth; `vercel whoami` succeeds; Vercel documentation search and account team listing succeed. Project uses Next.js 16.4.1. No Vercel project linked or deployed. Official Vercel plan terms limit Hobby to personal, non-commercial use. `/admin` remains a demo-only, unprotected prototype; production needs real auth/authorization/RLS.
+- **Checks:** read-only account and documentation checks passed; `git diff --check` to run before push. No app tests/build run.
+- **Review state:** ready to plan a preview after plan eligibility is resolved and preview access is protected; production waits for backend security controls.
+- **GitHub:** pending this work session's documentation commit/push.
+- **Next handoff:** confirm intended use/plan for preview, protect `/admin` on preview, then connect GitHub and validate a preview deployment. Do not promote to production until backend security and planned launch requirements are complete.

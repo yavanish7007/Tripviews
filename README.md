@@ -258,7 +258,7 @@ These are the approved technology directions for the low-cost web-first product.
 | Directions | Coordinates and links to an external map app | Help travelers navigate without an embedded map service in the first version |
 | Mobile path | Responsive web app, then PWA | Make the website comfortable to use on mobile; evaluate native apps after web validation |
 
-The Vercel deployment route will be checked in a prototype. The Vercel CLI is installed globally and signed into the owner's personal account; its official agent plugin and MCP server are configured and OAuth-authenticated for Codex. The authenticated MCP tools are not exposed in the current chat session yet, so documentation/team-read checks remain pending until they are available. No Vercel project has been linked and nothing has been deployed. Confirm the current plan terms before public/commercial use. Keep media behind a storage layer so the provider can be changed later if needed.
+The Vercel deployment route will be checked in a prototype. The Vercel CLI is installed globally and signed into the owner's personal account; its official agent plugin and MCP server are configured and OAuth-authenticated for Codex. Vercel documentation search and account team listing were verified on 2026-11-17. The local app uses Next.js 16.4.1. No Vercel project has been linked and nothing has been deployed. Vercel Hobby is restricted to personal, non-commercial use; confirm whether that fits the intended preview before selecting the plan. For a preview, protect the demo-only `/admin` route; production deployment must wait for real authentication, authorization and RLS. Keep media behind a storage layer so the provider can be changed later if needed.
 
 ## High-level architecture
 

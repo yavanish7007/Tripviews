@@ -14,8 +14,8 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 
 ### Waiting on owner
 
-- The connected MCP tools are not exposed in this chat session, so complete the guide's read-only documentation/team checks after they become available. No project has been linked or deployed.
-- Verify the installed Next.js deployment compatibility and current Vercel plan terms for the intended use before creating a project or deploying.
+- Read-only Vercel documentation search and team listing passed after MCP authorization. The app uses Next.js 16.4.1. No project has been linked or deployed.
+- Before a preview, decide whether Hobby's personal/non-commercial terms fit TripViews and protect the demo-only `/admin`. Production waits for secure authentication, authorization and RLS.
 
 ### Checks and GitHub
 
