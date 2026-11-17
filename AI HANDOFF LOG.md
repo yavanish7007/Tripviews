@@ -512,5 +512,5 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Findings:** `codex mcp list` now reports OAuth; `vercel whoami` succeeds; Vercel documentation search and account team listing succeed. Project uses Next.js 16.4.1. No Vercel project linked or deployed. Official Vercel plan terms limit Hobby to personal, non-commercial use. `/admin` remains a demo-only, unprotected prototype; production needs real auth/authorization/RLS.
 - **Checks:** read-only account and documentation checks passed; `git diff --check` to run before push. No app tests/build run.
 - **Review state:** ready to plan a preview after plan eligibility is resolved and preview access is protected; production waits for backend security controls.
-- **GitHub:** pending this work session's documentation commit/push.
+- **GitHub:** committed and pushed in `7058c34` (`docs: update Vercel deployment readiness`) on `main`.
 - **Next handoff:** confirm intended use/plan for preview, protect `/admin` on preview, then connect GitHub and validate a preview deployment. Do not promote to production until backend security and planned launch requirements are complete.
