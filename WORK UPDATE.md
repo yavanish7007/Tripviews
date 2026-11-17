@@ -17,7 +17,7 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 
 - `pnpm typecheck` passed; `git diff --check` passed. The local `pnpm build` stalled at “Creating an optimized production build” (the same local behavior noted previously) and was stopped; a browser could not connect to the local preview, so direct desktop/tablet/phone visual review and image-network verification remain open.
 - No content, routes, search, filters, or data were changed. No user data or new service is involved.
-- GitHub changes are pending; no push has been made in this handoff yet.
+- Pushed to `origin/main` in `343b673` (`fix: improve responsive motion and image loading`). Vercel deployment `dpl_6SueUfgMGgPwupRoHpFMLDVdjjV2` completed `READY` and is aliased to `https://tripviews.vercel.app/`.
 
 ### Next handoff
 
