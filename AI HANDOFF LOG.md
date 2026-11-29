@@ -591,3 +591,15 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Security follow-up:** `vercel curl` automatically added a project-level Automation Protection Bypass secret to project settings. SSO remains enabled, but that separate secret persists until revoked. Its value was not printed/shared. Remove it in Vercel Deployment Protection settings when automation bypass is no longer needed.
 - **Review/GitHub:** awaiting owner review of the protected preview; no commit or push, GitHub `main` unchanged.
 - **Next handoff:** owner tests the preview on desktop/tablet/phone and reduced motion, then approves or requests edits. Do not push without approval.
+
+### 2026-11-29 — GitHub main push and Vercel test deployment
+
+- **Tool/model:** Codex desktop; exact model identifier unavailable in this session; Git CLI; Vercel Git integration/MCP.
+- **Why:** owner requested the work be pushed to GitHub and deployed, then specified the final URL `https://tripviews.vercel.app/`.
+- **Files:** `app/destination-ring-motion.tsx`, `app/destinations/curved-cards-background.tsx`, `app/home-curved-gallery.tsx`, `app/globals.css`, `app/scroll-motion.tsx`, `next-env.d.ts`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
+- **GitHub:** commit `5aad1a080343e2e3a51316f34ba461f0c4a4aa14` (`Fix centered Home and Explore destination rings`) pushed to `main`; dedicated `codex/home-gallery-preview` branch also pushed.
+- **Deployment:** Vercel production deployment `dpl_Ex5JmL2NuTsA5DdgQiyxfndnMqTv` is `READY`, alias `https://tripviews.vercel.app/`. Protected branch Preview: `https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/`. Vercel promotion API rejected direct Preview promotion with 422; main-branch Git deployment completed successfully.
+- **Checks:** `npm run typecheck`, `npm run build`, and `git diff --check` passed before the push. No lint script is configured. Desktop browser preview was reviewed earlier; tablet/phone and reduced-motion checks remain owner review items.
+- **Access note:** project setting is `ssoProtection: enabled`, deployment type `all_except_custom_domains`; verify the production alias's access gate before broad sharing. Earlier Vercel CLI HTTP verification also created a project-level Automation Protection Bypass secret; it remains private and should be revoked when no longer needed.
+- **Review state:** deployed for owner testing; this is a UI prototype and not a statement that backend/auth/admin workflows are production-ready.
+- **Next handoff:** owner tests the final URL on desktop, tablet and phone, then sends remaining feedback. Preserve the existing access-protection intent.

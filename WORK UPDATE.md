@@ -20,6 +20,15 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 - Verification note: `vercel curl` created a project-level Automation Protection Bypass secret for the authenticated request. SSO protection remains enabled; the bypass secret must be revoked from Deployment Protection settings when no longer required. Its value was not printed or shared.
 - Next: owner reviews the protected Preview on desktop/tablet/phone, then decides whether to approve the changes for GitHub.
 
+## 2026-11-29 — GitHub push and production test deployment
+
+- Owner explicitly asked to push the current code and deploy it at `https://tripviews.vercel.app/`. Created `codex/home-gallery-preview`, committed the tested carousel work as `5aad1a080343e2e3a51316f34ba461f0c4a4aa14`, and pushed the same commit to GitHub `main` after the user requested the final Vercel URL.
+- Vercel's Git integration built production deployment `dpl_Ex5JmL2NuTsA5DdgQiyxfndnMqTv` from `main`; state `READY`, alias includes `tripviews.vercel.app`. The protected branch Preview remains at `https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/`. A direct Preview-to-production promotion request returned HTTP 422, so publishing used the connected GitHub `main` branch, which triggered the production build.
+- `npm run typecheck`, `npm run build`, and `git diff --check` passed before publishing. No lint script is configured. Changes are UI-only; deployment is for testing, not a claim of production readiness.
+- Project protection mode reports `all_except_custom_domains`; treat the final domain as potentially public until access is checked in Vercel settings. A project-level Automation Protection Bypass secret from earlier CLI verification is still present; revoke it when no longer needed.
+- **Files:** `app/destination-ring-motion.tsx`, `app/destinations/curved-cards-background.tsx`, `app/home-curved-gallery.tsx`, `app/globals.css`, `app/scroll-motion.tsx`, `next-env.d.ts`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and `AI HANDOFF LOG.md`.
+- **Next handoff:** owner checks the deployed production URL on desktop/tablet/phone and reports any remaining visual or performance issues.
+
 ## 2026-11-17 — Responsive, image and scroll-performance pass
 
 ### Completed

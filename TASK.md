@@ -4,7 +4,7 @@
 
 ## Immediate next steps
 
-0. Review the current Home and Explore rotating-ring correction locally at http://localhost:3000/ and at the protected Vercel Preview https://tripviews-jtay4ij98-ash-c1b1.vercel.app/; Explore is at `/destinations`. Home uses the outward, image-only gallery with larger mobile cards and closer spacing. Verify it stays centered and rotates only around its own center on desktop, tablet and phone, including reduced motion. This work is not pushed until the owner approves it.
+0. Review the deployed Home and Explore rotating-ring update at https://tripviews.vercel.app/; protected branch Preview: https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/ (Explore at `/destinations`). Verify it stays centered and rotates only around its own center on desktop, tablet and phone, including reduced motion. Ask for visual feedback before further changes. Vercel project protection is `all_except_custom_domains`; check access before broad sharing.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
