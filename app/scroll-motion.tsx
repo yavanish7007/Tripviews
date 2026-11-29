@@ -23,11 +23,7 @@ function normalizeAngle(angle: number) {
   return ((angle + 180) % 360 + 360) % 360 - 180;
 }
 
-function installHomeScrollDepth(
-  hero: HTMLElement,
-  gallery: HTMLElement,
-  ring: HTMLElement,
-) {
+function installHomeScrollDepth(hero: HTMLElement) {
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-home-depth-section]"));
   const destinationSection = sections.find((section) => section.id === "destinations");
   const revealCards = destinationSection?.querySelectorAll<HTMLElement>(".destination-card");
@@ -85,11 +81,6 @@ function installHomeScrollDepth(
     }) : [];
 
     hero.style.setProperty("--home-copy-y", `${(-10 * nextHero).toFixed(2)}px`);
-    gallery.style.setProperty("--hero-progress", nextHero.toFixed(4));
-    ring.style.setProperty("--gallery-scroll-z", `${(-48 * nextHero).toFixed(2)}px`);
-    ring.style.setProperty("--gallery-scroll-y", `${(-24 * nextHero).toFixed(2)}px`);
-    ring.style.setProperty("--gallery-scroll-scale", (1 - nextHero * 0.055).toFixed(4));
-
     sectionTargets.forEach(({ section, target }) => setSection(section, target));
     const destinationProgress = sectionTargets.find(({ section }) => section === destinationSection)?.target ?? 1;
 
@@ -152,8 +143,6 @@ function installHomeScrollDepth(
     if (frame) window.cancelAnimationFrame(frame);
     layoutObserver?.disconnect();
     document.documentElement.classList.remove("home-depth-ready");
-    gallery.style.removeProperty("--hero-progress");
-    ["--gallery-scroll-z", "--gallery-scroll-y", "--gallery-scroll-scale"].forEach((name) => ring.style.removeProperty(name));
     sections.forEach((section) => ["--home-depth-opacity", "--home-depth-transform"].forEach((name) => section.style.removeProperty(name)));
     revealCards?.forEach((card) => ["--home-card-opacity", "--home-card-y", "--home-card-tilt"].forEach((name) => card.style.removeProperty(name)));
     hero.style.removeProperty("--home-copy-y");
@@ -309,7 +298,6 @@ export default function ScrollMotion() {
         if (window.location.pathname !== "/") return;
         const story = document.querySelector<HTMLElement>("[data-home-story]");
         const gallery = story?.querySelector<HTMLElement>("[data-home-gallery]");
-        const ring = gallery?.querySelector<HTMLElement>("[data-home-gallery-ring]");
         const compactMotion = touchInput || window.matchMedia("(max-width: 760px)").matches;
 
         context.add(() => {
@@ -341,7 +329,7 @@ export default function ScrollMotion() {
 
           if (story && !homeStoriesAnimated.has(story)) {
             homeStoriesAnimated.add(story);
-            if (gallery && ring && !homeGalleriesAnimated.has(gallery)) {
+            if (gallery && !homeGalleriesAnimated.has(gallery)) {
               homeGalleriesAnimated.add(gallery);
               const cards = Array.from(gallery.querySelectorAll<HTMLElement>("[data-home-gallery-card]"));
               const faces = cards.map((card) => card.querySelector<HTMLElement>("[data-home-gallery-face]")).filter((face): face is HTMLElement => Boolean(face));
@@ -353,15 +341,6 @@ export default function ScrollMotion() {
               };
               let visible = false;
               let entered = false;
-              const updateCardAccess = () => {
-                const visibleAngles = angles();
-                const scrollProgress = Number(gallery.style.getPropertyValue("--hero-progress")) || 0;
-                cards.forEach((card, index) => {
-                  const facingAngle = visibleAngles[index] * (1 - scrollProgress * 0.18);
-                  const facingViewer = Math.abs(facingAngle) <= 88;
-                  card.classList.toggle("is-front-facing", facingViewer);
-                });
-              };
               const updateCards = () => {
                 const visibleAngles = angles();
                 cards.forEach((card, index) => {
@@ -370,7 +349,6 @@ export default function ScrollMotion() {
                   card.style.setProperty("--current-angle", `${angle}deg`);
                   card.style.setProperty("--card-scale", (1 - edge * 0.2).toFixed(3));
                 });
-                updateCardAccess();
               };
               const updateDrift = () => {
                 const active = entered && visible && !document.hidden;
@@ -388,24 +366,8 @@ export default function ScrollMotion() {
               const onResize = () => updateCards();
               window.addEventListener("resize", onResize, { passive: true });
 
-              let pointerX = gsap.quickTo(ring, "--gallery-tilt-x", { duration: 0.72, ease: "power3.out" });
-              let pointerY = gsap.quickTo(ring, "--gallery-tilt-y", { duration: 0.72, ease: "power3.out" });
-              const desktopPointer = window.matchMedia("(min-width: 1025px) and (pointer: fine)").matches && !touchInput;
-              const pointerMove = (event: PointerEvent) => {
-                const bounds = gallery.getBoundingClientRect();
-                const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-                const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-                pointerX(-y * 2.5);
-                pointerY(x * 2.5);
-              };
-              const pointerLeave = () => { pointerX(0); pointerY(0); };
-              if (desktopPointer) {
-                gallery.addEventListener("pointermove", pointerMove, { passive: true });
-                gallery.addEventListener("pointerleave", pointerLeave, { passive: true });
-              }
-
               updateCards();
-              pageEffectCleanups.push(installHomeScrollDepth(story, gallery, ring));
+              pageEffectCleanups.push(installHomeScrollDepth(story));
               let cardEntrance: gsap.core.Tween | undefined;
               const intro = story?.querySelectorAll<HTMLElement>(".hero-eyebrow, #hero-title, .hero-description, .search-form, .hero-footnote");
               const startCardEntrance = () => {
@@ -442,22 +404,15 @@ export default function ScrollMotion() {
                 observer?.disconnect();
                 document.removeEventListener("visibilitychange", visibilityChange);
                 window.removeEventListener("resize", onResize);
-                if (desktopPointer) {
-                  gallery.removeEventListener("pointermove", pointerMove);
-                  gallery.removeEventListener("pointerleave", pointerLeave);
-                }
                 introEntrance?.kill();
                 cardEntrance?.kill();
                 gallery.classList.remove("is-drifting");
                 gallery.classList.remove("is-drift-paused");
-                ring.style.removeProperty("--gallery-tilt-x");
-                ring.style.removeProperty("--gallery-tilt-y");
                 cards.forEach((card) => {
                   card.style.removeProperty("--current-angle");
                   card.style.removeProperty("--current-depth");
                   card.style.removeProperty("--card-scale");
                   card.style.removeProperty("visibility");
-                  card.classList.remove("is-front-facing");
                 });
                 gsap.set(faces, { clearProps: "opacity,transform,filter" });
               });

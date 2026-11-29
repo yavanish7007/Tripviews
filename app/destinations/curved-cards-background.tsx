@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import DestinationRingMotion from "../destination-ring-motion";
 
 const desktopAngles = [0, -20, 20, -40, 40, -60, 60, -80, 80, 100, 120, 140, 160, 180, -160, -140, -120, -100];
 const tabletAngles = [0, -25, 25, -50, 50, -75, 75, 105, 135, 165, -165, -135, -105];
@@ -35,7 +36,7 @@ export default function CurvedCardsBackground({ images }: { images: readonly str
 
   return (
     <div className="curved-cards-background" data-curved-carousel aria-hidden="true">
-      <div className="curved-cards-ring" data-curved-ring>
+      <DestinationRingMotion frameClassName="curved-cards-depth" ringClassName="curved-cards-ring" marker="explore">
         {desktopAngles.map((angle, index) => {
           const tabletAngle = tabletAngles[index % tabletAngles.length];
           const mobileAngle = mobileAngles[index % mobileAngles.length];
@@ -58,7 +59,7 @@ export default function CurvedCardsBackground({ images }: { images: readonly str
             </div>
           );
         })}
-      </div>
+      </DestinationRingMotion>
     </div>
   );
 }

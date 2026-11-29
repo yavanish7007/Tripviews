@@ -549,3 +549,45 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Review state:** implementation is ready for the owner to review on the protected Vercel deployment. Avoid further visual changes until that review unless a concrete broken image URL or remaining regression is identified.
 - **GitHub:** code pushed to `origin/main` in `343b673` (`fix: improve responsive motion and image loading`). Handoff-only follow-up `54393a0` was also pushed. Vercel reports the code build `dpl_6SueUfgMGgPwupRoHpFMLDVdjjV2` and latest build `dpl_DajrESwtk84kLHfm9doeTR2H2dea` as `READY`; the stable alias is `https://tripviews.vercel.app/`.
 - **Next handoff:** review desktop + phone, verify image requests and theme persistence; adjust only reproducible failures. Preserve native scrolling and avoid per-frame per-card calculations.
+
+### 2026-11-29 — Home and Explore carousel audit and rotation fix
+
+- **Tool/model:** Codex desktop; model label unavailable; PowerShell, Next.js 16.4.1 project commands, and patch edits.
+- **Why:** the owner reported that the destination-card ring wandered across the hero like a bouncing ball and asked for an audit of changes from an interrupted session. The owner then asked to review the local preview before any push.
+- **Audit:** latest pushed commit `1119d12` changed `README.md`, `app/globals.css`, `app/home-curved-gallery.tsx`, `app/page.tsx`, and `app/scroll-motion.tsx`. No unfinished TODO/debug blocks were found in the carousel source. The prior Home ring mixed scroll-linked translate/scale and pointer-follow tilt with its continuous spin. Explore maintained separate ring markup and CSS. The package has no lint script.
+- **Changed files:** `app/destination-ring-motion.tsx` (new shared fixed-frame/centered-ring wrapper), `app/home-curved-gallery.tsx`, `app/destinations/curved-cards-background.tsx`, `app/scroll-motion.tsx`, `app/globals.css`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
+- **Checks:** `npm run typecheck` passed; `npm run build` passed; `git diff --check` passed. `npm run lint` could not run because no lint script is configured. The dev server reported ready on port 3000; this session's integrated browser and direct HTTP request could not connect, so visual behavior, console output and DMT layout remain for owner review.
+- **Review state:** pending owner validation of `http://localhost:3000/` and `http://localhost:3000/destinations`; do not push before approval.
+- **GitHub:** no commit or push made.
+- **Next handoff:** owner validates that both rings remain in place and spin smoothly on desktop/tablet/phone, and checks reduced motion. Make any requested adjustment, then commit and push after approval.
+
+### 2026-11-29 — Home carousel outward/image-only polish
+
+- **Tool/model:** Codex desktop; exact model label unavailable in this session.
+- **Why:** owner asked Home to use the outward-moving photo gallery seen on Explore, without card text, and with larger cards on phones.
+- **Files changed this session:** `app/home-curved-gallery.tsx`, `app/globals.css`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log. The carousel component and shared scroll-motion changes from the preceding audit remain uncommitted as well.
+- **Changes:** switched Home to an outward curve, removed the decorative card index and caption, increased the responsive count to 16/16/12, narrowed the ring radius to reduce empty gaps, enlarged phone/tablet/desktop cards, and disabled the separate animated sheen on each Home image card. Existing search, routes, destination data, hero copy and below-hero content remain unchanged. Images are local public assets; no new dependencies, data flow, roles, trust boundary, backend or costs.
+- **Checks:** `npm run typecheck` and `git diff --check` passed. Refreshed Chrome preview at `http://localhost:3000/` visibly shows the outward image-only Home ring at desktop width. A dedicated device viewport/reduced-motion pass was not run.
+- **Review state:** awaiting owner review; keep the preview server running. Do not push until approval.
+- **GitHub:** no commit or push.
+- **Next handoff:** owner checks the Home gallery on phone/tablet and reduced motion, then requests any visual adjustment. Push only after approval.
+
+### 2026-11-29 — Home gallery vertical alignment
+
+- **Tool/model:** Codex desktop; exact model label unavailable.
+- **Why:** owner asked to raise the photo cards slightly relative to the hero/search elements.
+- **Files changed:** `app/globals.css`, `WORK UPDATE.md`, and this log.
+- **Change/checks:** moved the gallery card row upward at desktop, tablet and phone breakpoints; left the text and controls in place. `npm run typecheck` and `git diff --check` pass.
+- **Review/GitHub:** preview at `http://localhost:3000/` is awaiting owner validation. No commit or push.
+- **Next handoff:** owner reviews the raised alignment; push only after approval.
+
+### 2026-11-29 — Protected Vercel Preview deployment
+
+- **Tool/model:** Codex desktop; exact model label unavailable; Vercel CLI 65.17.0 and Vercel MCP.
+- **Why:** owner explicitly requested deployment after local review.
+- **Deployment:** `dpl_5bsr8yJL2XAaksqfNLL6aJDSGpCK`, URL `https://tripviews-jtay4ij98-ash-c1b1.vercel.app/`, environment Preview, `READY`, project `tripviews`. Project SSO protection is enabled; deployment response lists `vercel_authentication`. Production alias was not changed.
+- **Deployed working-tree files:** `app/destination-ring-motion.tsx`, `app/home-curved-gallery.tsx`, `app/destinations/curved-cards-background.tsx`, `app/scroll-motion.tsx`, `app/globals.css`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
+- **Checks:** `npm run typecheck` and `git diff --check` passed before deployment; Vercel build completed READY. Authenticated `vercel curl` HEAD request returned HTTP 200.
+- **Security follow-up:** `vercel curl` automatically added a project-level Automation Protection Bypass secret to project settings. SSO remains enabled, but that separate secret persists until revoked. Its value was not printed/shared. Remove it in Vercel Deployment Protection settings when automation bypass is no longer needed.
+- **Review/GitHub:** awaiting owner review of the protected preview; no commit or push, GitHub `main` unchanged.
+- **Next handoff:** owner tests the preview on desktop/tablet/phone and reduced motion, then approves or requests edits. Do not push without approval.

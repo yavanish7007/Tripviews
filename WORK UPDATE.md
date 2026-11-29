@@ -2,6 +2,24 @@
 
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 
+## 2026-11-29 — Home gallery matched to Explore
+
+- Changed the Home hero gallery to the outward 3D curve, removed decorative card captions and numbers, and brought the radius closer to Explore so the moving row has less empty spacing. Increased card dimensions and count on tablet/phone; disabled the per-card animated sheen to keep the image ring lighter to render.
+- Existing search, copy, routes, destination data, cards below the hero, and navigation are unchanged. The carousel remains decorative, transform-only, paused offscreen/hidden-tab, and static for reduced motion.
+- `npm run typecheck` and `git diff --check` pass. Reviewed the refreshed Home hero in Chrome at desktop width. A device-sized phone viewport was not independently checked.
+- Local review is open at `http://localhost:3000/`; not committed or pushed pending owner approval.
+
+### Home gallery vertical alignment follow-up
+
+- Raised the Home gallery cards slightly across desktop, tablet and phone without moving the hero text or search controls. `npm run typecheck` and `git diff --check` pass; awaiting owner review at `http://localhost:3000/`. Not pushed.
+
+## 2026-11-29 — Protected Vercel Preview
+
+- Uploaded the current local working tree using `vercel deploy --yes` to protected Preview `https://tripviews-jtay4ij98-ash-c1b1.vercel.app/` (`dpl_5bsr8yJL2XAaksqfNLL6aJDSGpCK`). Vercel reports `READY`, `target: null` (Preview), and `vercel_authentication` protection. The page responded HTTP 200 through authenticated Vercel CLI verification.
+- No Git commit or push; GitHub `main` and the production alias were not changed. Source represents the same pending Home/Explore ring audit and polish being reviewed locally.
+- Verification note: `vercel curl` created a project-level Automation Protection Bypass secret for the authenticated request. SSO protection remains enabled; the bypass secret must be revoked from Deployment Protection settings when no longer required. Its value was not printed or shared.
+- Next: owner reviews the protected Preview on desktop/tablet/phone, then decides whether to approve the changes for GitHub.
+
 ## 2026-11-17 — Responsive, image and scroll-performance pass
 
 ### Completed
@@ -510,3 +528,11 @@ The current Home page is a visual prototype. It does not implement authenticatio
 
 - Removed the remaining dark-mode background and ambient shadow from the admin workspace container. The page canvas now matches the seamless Home canvas; individual glass widgets and floating docks retain their own surfaces.
 - `pnpm typecheck` and `git diff --check` pass. Browser visual confirmation is pending.
+
+### 2026-11-29 — Home and Explore rotating ring correction (review pending)
+
+- Audited the latest pushed interrupted-session commit `1119d12`; the Home ring combined its CSS spin with scroll-driven translateY/translateZ/scale and desktop pointer tilt, while Explore had separate ring markup and rotation rules.
+- Added shared `app/destination-ring-motion.tsx` with a static depth frame and a centered inner ring. Both pages now use the same transform-only `rotateY` animation; Home scroll/pointer ring movement was removed. Existing card images, content, stage layout, and theme styling were retained.
+- `npm run typecheck` passed; `npm run build` passed; `git diff --check` passed. `npm run lint` is unavailable because `package.json` has no lint script. The Next dev server reports ready at `http://localhost:3000`, but the in-session browser and HTTP check could not reach this host, so visual review is pending.
+- GitHub status: uncommitted and not pushed, per the owner's request to review locally first.
+- Next handoff: owner reviews Home and Explore on localhost, including tablet/phone and reduced motion. Apply requested changes, then commit and push only after approval.

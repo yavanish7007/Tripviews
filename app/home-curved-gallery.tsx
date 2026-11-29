@@ -3,13 +3,14 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { DESTINATIONS } from "./destinations/destination-data";
+import DestinationRingMotion from "./destination-ring-motion";
 
 // Keep the curve tunable in one place; the direction changes angle and depth together.
 const HOME_GALLERY = {
-  curveDirection: "inward" as "inward" | "outward",
-  radius: { desktop: 1240, tablet: 650, mobile: 320 },
+  curveDirection: "outward" as "inward" | "outward",
+  radius: { desktop: 760, tablet: 520, mobile: 360 },
   perspective: 1400,
-  minimumRingCount: { desktop: 16, tablet: 12, mobile: 8 },
+  minimumRingCount: { desktop: 16, tablet: 16, mobile: 12 },
   driftSeconds: 78,
 };
 
@@ -47,7 +48,7 @@ export default function HomeCurvedGallery() {
       aria-hidden="true"
       style={{ "--gallery-drift-duration": `${HOME_GALLERY.driftSeconds}s` } as CSSProperties}
     >
-      <div className="home-gallery-ring" data-home-gallery-ring>
+      <DestinationRingMotion frameClassName="home-gallery-depth" ringClassName="home-gallery-ring" marker="home">
         {slots.map((slot, index) => {
           // Repeat the same destination order around the full ring so its 360° loop joins cleanly.
           const placeIndex = ((slot % DESTINATIONS.length) + DESTINATIONS.length) % DESTINATIONS.length;
@@ -74,17 +75,11 @@ export default function HomeCurvedGallery() {
             >
               <span className="home-gallery-face" data-home-gallery-face>
                 <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={72} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
-                <span className="home-gallery-index">{String(placeIndex + 1).padStart(2, "0")} / {String(DESTINATIONS.length).padStart(2, "0")}</span>
-                <span className="home-gallery-caption">
-                  <strong>{place.name}</strong>
-                  <span>{place.descriptor}</span>
-                  <span className="home-gallery-arrow" aria-hidden="true">↗</span>
-                </span>
               </span>
             </div>
           );
         })}
-      </div>
+      </DestinationRingMotion>
     </div>
   );
 }

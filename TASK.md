@@ -4,11 +4,11 @@
 
 ## Immediate next steps
 
-0. Review the 2026-11-17 performance and responsive pass on the protected Vercel deployment: check Home gallery photos on desktop and phone, the larger mobile cards, hidden bottom hero pills, footer clearance, route-persistent theme, and scroll smoothness. The local browser preview was unreachable in this session, so the visual review is still open.
+0. Review the current Home and Explore rotating-ring correction locally at http://localhost:3000/ and at the protected Vercel Preview https://tripviews-jtay4ij98-ash-c1b1.vercel.app/; Explore is at `/destinations`. Home uses the outward, image-only gallery with larger mobile cards and closer spacing. Verify it stays centered and rotates only around its own center on desktop, tablet and phone, including reduced motion. This work is not pushed until the owner approves it.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
-4. Review the borderless Home hero, its top/bottom edge blend, and inward-curved gallery with scroll-linked depth on desktop, tablet and phone, in both themes, and confirm reduced motion.
+4. Review the borderless Home hero, its top/bottom edge blend, and outward image-only gallery with scroll-linked depth on desktop, tablet and phone, in both themes, and confirm reduced motion.
 5. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 6. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
