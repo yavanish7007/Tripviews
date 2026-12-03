@@ -13,6 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Read `README.md`, `RULES.md`, `MEMORY.md`, and the relevant feature plan before substantial product work.
 - Read the latest handoff in `AI HANDOFF LOG.md` before working; append a dated entry with the exact tool/model, rationale, changed files, checks, review state, GitHub status, and next handoff. Never guess a model name or claim a push without verifying it.
 - Follow the owner-approved page map and one-screen-at-a-time review gate. Stop after each screen for review.
+- For Stitch redesigns, follow `docs/STITCH SCREEN WORKFLOW.md`: map each export to a route, adapt it into existing app components, preserve required shared visual/motion/avatar behavior, and stop for owner review after each screen.
 - Use the current shared TripViews design language and responsive rules in `DESIGN.md`.
 - Before implementing each feature, document data, roles, trust boundaries, abuse cases, server/database/storage controls, rate limits/costs, focused checks and remaining risks. Security is part of feature design.
 - Use Supabase Auth for future authentication, least-privilege grants and RLS for every exposed table. Never rely on UI hiding for access control; keep service-role/secrets server-side.

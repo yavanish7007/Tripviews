@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Contribution — TripViews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#15191D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A2D32',
+        'light-on-primary-container': '#E1E2E9',
+        'light-secondary': '#436469',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3E6EC',
+        'light-on-secondary-container': '#12353A',
+        'light-tertiary': '#1E1711',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#342B25',
+        'light-on-tertiary-container': '#F0DFD6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FA',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#FBF9FA',
+        'light-surface-dim': '#DBD9DB',
+        'light-surface-bright': '#FBF9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F4',
+        'light-surface-container': '#EFEDEE',
+        'light-surface-container-high': '#E9E8E9',
+        'light-surface-container-highest': '#E3E2E3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E2E2E7',
+        'light-on-surface-variant': '#45474B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C6C6CB',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F1',
+        'light-inverse-primary': '#C4C6CD',
+        'dark-primary': '#C4C6CD',
+        'dark-on-primary': '#2E3136',
+        'dark-primary-container': '#2A2D32',
+        'dark-on-primary-container': '#E1E2E9',
+        'dark-secondary': '#AACDD3',
+        'dark-on-secondary': '#12353A',
+        'dark-secondary-container': '#2D4E54',
+        'dark-on-secondary-container': '#C6E9EF',
+        'dark-tertiary': '#D3C4BB',
+        'dark-on-tertiary': '#382F28',
+        'dark-tertiary-container': '#342B25',
+        'dark-on-tertiary-container': '#F0DFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121314',
+        'dark-on-background': '#E3E2E3',
+        'dark-surface': '#121314',
+        'dark-surface-dim': '#121314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1D',
+        'dark-surface-container': '#1F2021',
+        'dark-surface-container-high': '#292A2B',
+        'dark-surface-container-highest': '#343536',
+        'dark-on-surface': '#E3E2E3',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CB',
+        'dark-outline': '#8F9095',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E3E2E3',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#5C5E64',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '280ms',
+        'surface-enter': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .liquid-glass { backdrop-filter: blur(10px) saturate(140%) contrast(106%); -webkit-backdrop-filter: blur(10px) saturate(140%) contrast(106%); box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px -10px rgba(0, 0, 0, 0.45); }
+    [data-scroll-3d] { transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1); transform-style: preserve-3d; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { [data-scroll-3d] { transition: none !important; transform: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-gutter-md md:px-gutter-lg pt-gutter-md">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-xs">
+          <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span></span>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">TripViews</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle light or dark mode" class="liquid-glass inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="ios-nav-capsule" aria-label="Primary navigation" class="z-40 px-gutter-md mt-gutter-sm md:sticky md:top-3">
+      <div class="max-w-md md:max-w-lg mx-auto liquid-glass rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 p-gutter-xs flex items-center justify-between gap-gutter-xs">
+        <a href="#home" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span><span>Home</span></a>
+        <a href="#explore" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span><span>Explore</span></a>
+        <a href="#trips" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">luggage</span><span>Trips</span></a>
+        <a href="#contribute" aria-current="page" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface shadow-sm font-label text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span><span>Add</span></a>
+      </div>
+    </nav>
+
+    <main id="top" class="flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <section data-scroll-3d class="flex flex-col gap-gutter-xs">
+        <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">CREATOR PREVIEW</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">Suggest a place tip</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Share practical route or golden-hour filming notes for review.</p>
+      </section>
+
+      <section data-scroll-3d class="liquid-glass rounded-xl bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/75 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-md shadow-xl">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Destination</span>
+          <select class="w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option>Kasar Devi · Kumaon</option>
+            <option>Munsyari · Kumaon</option>
+            <option>Jibhi · Himachal</option>
+            <option>Sojha · Himachal</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Place or viewpoint name</span>
+          <input type="text" value="Crank’s Ridge Sunset Turn" class="w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Practical &amp; filming notes</span>
+          <textarea rows="3" class="w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Arrive 25 minutes before sunset; shared cabs drop at the upper bend with a 6-minute pine walk.</textarea>
+        </label>
+
+        <div class="rounded-md border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm opacity-75">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">lock</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sample frames &amp; GPX upload</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">COMING SOON</span>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-lg">Preview contribution</span>
+        </button>
+
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center text-pretty" data-design-text-token="body-md">
+          Preview-only: suggestions are not sent or saved yet.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement, btn = document.getElementById('theme-toggle');
+      var saved = null; try { saved = localStorage.getItem('tripviews_theme'); } catch (e) {}
+      if (saved === 'light') html.classList.remove('dark'); else html.classList.add('dark');
+      function syncIcon() { if (btn) { var i = btn.querySelector('.material-symbols-outlined'); if (i) i.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode'; } }
+      syncIcon();
+      if (btn) btn.addEventListener('click', function () { var d = html.classList.toggle('dark'); syncIcon(); try { localStorage.setItem('tripviews_theme', d ? 'dark' : 'light'); } catch (e) {} });
+      var nav = document.getElementById('ios-nav-capsule');
+      function updateNavDock() {
+        if (!nav) return;
+        if (window.innerWidth < 768 && (window.scrollY || 0) > 100) nav.classList.add('fixed', 'bottom-4', 'left-0', 'right-0', 'mt-0');
+        else { nav.classList.remove('fixed', 'bottom-4', 'left-0', 'right-0'); nav.classList.add('mt-gutter-sm'); }
+      }
+      window.addEventListener('scroll', updateNavDock, { passive: true });
+      window.addEventListener('resize', updateNavDock, { passive: true });
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        var secs = document.querySelectorAll('[data-scroll-3d]'), ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return; ticking = true;
+          window.requestAnimationFrame(function () {
+            var vh = window.innerHeight || 844;
+            secs.forEach(function (s) {
+              var r = s.getBoundingClientRect();
+              var c = Math.max(-1, Math.min(1, (r.top + r.height * 0.3 - vh * 0.5) / vh));
+              s.style.transform = 'perspective(1100px) rotateX(' + (c * -4.5).toFixed(2) + 'deg) translateZ(' + (Math.abs(c) * -18).toFixed(1) + 'px)';
+            });
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>

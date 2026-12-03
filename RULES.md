@@ -7,6 +7,7 @@ These rules capture project decisions and collaboration expectations. `AGENTS.md
 1. Follow the page map and build sequence in `README.md`.
 2. Use one shared TripViews design language throughout the site.
 3. Build one screen at a time and stop for owner review after each screen. Do not begin the next screen until the owner approves the current one.
+3a. For Stitch redesigns, use `docs/STITCH SCREEN WORKFLOW.md`: map each exported screen to its approved route and port it into existing TripViews components, one screen at a time. Stop for owner review before starting the next screen.
 4. Before data-backed feature work, present shared data shapes and a concise threat model/access matrix for review.
 5. Before implementing every feature, identify data, roles, trust boundaries, abuse cases, access controls, rates/limits, costs and focused security checks.
 6. Treat security as part of feature design, never a final polish pass. If a security-critical choice is unresolved, explain the trade-off and ask the owner.
@@ -37,6 +38,7 @@ These rules capture project decisions and collaboration expectations. `AGENTS.md
 - Responsive behavior is required for phone, tablet and desktop.
 - Respect reduced-motion preferences; interactions should remain usable with keyboard and touch.
 - Keep functional controls reachable and use accessible names for icon-only buttons.
+- When porting Stitch screens, preserve sharp obsidian liquid glass on navigation bars, floating controls and hero cards, with crisp borders and subtle specular top highlights; keep the remembered light/dark toggle; retain subtle viewport-position-based 3D depth on major sections with transform-based GPU compositing and reduced-motion support; and preserve the dashboard avatar pedestal sinking on downward scroll and rising on reverse scroll, with the same 13 bundled choices as Create Account.
 - No false promise of live weather, risk analysis, booking or verified current costs.
 - Instagram username is optional profile information, never a login credential. Public visibility remains undecided and should default to private.
 - Saving a place or trip requires sign-in and should resume the intended action after authentication.

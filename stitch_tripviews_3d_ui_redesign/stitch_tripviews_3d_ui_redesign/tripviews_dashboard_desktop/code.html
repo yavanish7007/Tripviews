@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TripViews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#15191D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A2D32',
+        'light-on-primary-container': '#E1E2E9',
+        'light-secondary': '#436469',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3E6EC',
+        'light-on-secondary-container': '#12353A',
+        'light-tertiary': '#1E1711',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#342B25',
+        'light-on-tertiary-container': '#F0DFD6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FA',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#FBF9FA',
+        'light-surface-dim': '#DBD9DB',
+        'light-surface-bright': '#FBF9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F4',
+        'light-surface-container': '#EFEDEE',
+        'light-surface-container-high': '#E9E8E9',
+        'light-surface-container-highest': '#E3E2E3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E2E2E7',
+        'light-on-surface-variant': '#45474B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C6C6CB',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F1',
+        'light-inverse-primary': '#C4C6CD',
+        'dark-primary': '#C4C6CD',
+        'dark-on-primary': '#2E3136',
+        'dark-primary-container': '#2A2D32',
+        'dark-on-primary-container': '#E1E2E9',
+        'dark-secondary': '#AACDD3',
+        'dark-on-secondary': '#12353A',
+        'dark-secondary-container': '#2D4E54',
+        'dark-on-secondary-container': '#C6E9EF',
+        'dark-tertiary': '#D3C4BB',
+        'dark-on-tertiary': '#382F28',
+        'dark-tertiary-container': '#342B25',
+        'dark-on-tertiary-container': '#F0DFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121314',
+        'dark-on-background': '#E3E2E3',
+        'dark-surface': '#121314',
+        'dark-surface-dim': '#121314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1D',
+        'dark-surface-container': '#1F2021',
+        'dark-surface-container-high': '#292A2B',
+        'dark-surface-container-highest': '#343536',
+        'dark-on-surface': '#E3E2E3',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CB',
+        'dark-outline': '#8F9095',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E3E2E3',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#5C5E64',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '280ms',
+        'surface-enter': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .liquid-glass { backdrop-filter: blur(10px) saturate(140%) contrast(106%); -webkit-backdrop-filter: blur(10px) saturate(140%) contrast(106%); box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px -10px rgba(0, 0, 0, 0.45); }
+    [data-scroll-3d] { transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1); transform-style: preserve-3d; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { [data-scroll-3d] { transition: none !important; transform: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 px-gutter-lg pt-gutter-md">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="liquid-glass rounded-full bg-light-surface-container-high/75 dark:bg-dark-surface-container-high/65 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 px-gutter-md py-gutter-xs flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span></span>
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">tripviews</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs liquid-glass rounded-full bg-light-surface-container-high/75 dark:bg-dark-surface-container-high/65 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 p-gutter-xs">
+          <a href="#home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span><span>Home</span></a>
+          <a href="#explore" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span><span>Explore</span></a>
+          <a href="#trips" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">luggage</span><span>My Trips</span></a>
+          <a href="#contribute" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span><span>Contribute</span></a>
+          <a href="#dashboard" aria-current="page" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface shadow-sm" aria-label="Dashboard"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span></a>
+        </nav>
+        <button id="theme-toggle" type="button" aria-label="Toggle light or dark mode" class="liquid-glass inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high/75 dark:bg-dark-surface-container-high/65 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg pt-gutter-xl pb-section flex flex-col gap-gutter-xl">
+
+      <!-- Clean Editorial Header + Quick Metrics -->
+      <section data-scroll-3d class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">YOUR TRIPVIEWS SPACE</span>
+          <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Your next view, <em class="italic font-headline">taking shape.</em></h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">Manage your traveler profile, 3D avatar, and saved mountain notes in one place.</p>
+        </div>
+        <div class="liquid-glass rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/75 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-lg py-gutter-sm flex items-center gap-gutter-lg shrink-0">
+          <div class="flex items-baseline gap-gutter-xs"><span class="font-title text-title-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">6</span><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Places</span></div>
+          <div class="w-px h-5 bg-light-outline-variant/50 dark:bg-dark-outline-variant/50"></div>
+          <div class="flex items-baseline gap-gutter-xs"><span class="font-title text-title-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">2</span><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Trips</span></div>
+          <div class="w-px h-5 bg-light-outline-variant/50 dark:bg-dark-outline-variant/50"></div>
+          <div class="flex items-baseline gap-gutter-xs"><span class="font-title text-title-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">1</span><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Review</span></div>
+        </div>
+      </section>
+
+      <!-- Redesigned 3D Layered Traveler Stage -->
+      <section data-scroll-3d class="relative rounded-xl overflow-hidden border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYLBDHZnH06VNNl756VXkEbVguN-fyWQvEq4IxyzwFcLQg_g3RTr1igM1FcrenfQEE6Dudt4NAS17zjXkp1OBhuVjJ8Q6rqTnSI3dl0BN9zhtCbAaua4WCQFpK_VKIqVWRNReaanE33Fx1dLm_8KUzcGWbSMz1QV-HpsEQ2ecQENe982Et64UFyGyzeYcOU6rLTe3k5qAB8ZzRh1rQKFlkavvrgC22jHiYoxTsDYUEcWm6UgfFyaiG3-G6" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 dark:opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-r from-light-surface/95 via-light-surface/85 to-light-surface/65 dark:from-dark-surface-container-lowest/95 dark:via-dark-surface-container-lowest/80 dark:to-dark-surface-container-lowest/60"></div>
+
+        <div class="relative z-10 p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left: 3D Scroll-Reactive Avatar Pedestal -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center py-gutter-md">
+            <div id="avatar-3d" class="relative w-52 h-64 rounded-xl overflow-hidden shadow-2xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 transition-transform duration-300 ease-out" style="transform: perspective(1000px) translate3d(0, -14px, 28px);">
+              <img id="active-avatar-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA9LhPsZVi63x50mDjSvAtnt4kIDcuNKcMIfDkE-pA-ZjJeTUA9JVELNHfko6EygmBL_KMnGf79MktIcgOtdl4V-vsiDSxQujfK4FBDSaupssgCJ47yJn4eU38rNx2ip5lEGUFmpWuKEz6dhAD-eB48Op57QxZKQDjduvS4MMSgxHtLz-b6Nz4Al3UQXR2KxpNlgUXghH8Wk702TbrrNgMk5ljvgUvHAMJvKnsAhio208hFn8PmyloiTHWs" alt="Mira Rawat traveler avatar" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-dark-on-surface">MIRA RAWAT</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm">PREVIEW</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Foreground Liquid-Glass Identity & 13-Avatar Strip -->
+          <div class="lg:col-span-8 liquid-glass rounded-xl bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/75 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Traveler profile</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Editable preview fields — changes stay on this screen.</p>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                <span>Share a tip</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="p-gutter-sm rounded-lg bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NAME</span>
+                <input type="text" value="Mira Rawat" class="w-full bg-transparent border-0 p-0 font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              </label>
+              <label class="p-gutter-sm rounded-lg bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">EMAIL</span>
+                <input type="email" value="mira@example.com" class="w-full bg-transparent border-0 p-0 font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              </label>
+              <label class="p-gutter-sm rounded-lg bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-lowest/80 border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">INSTAGRAM</span>
+                <input type="text" value="@mira.ridges" class="w-full bg-transparent border-0 p-0 font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">13 local avatar choices</span>
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">SCROLL FOR 3D DEPTH</span>
+              </div>
+              <div id="avatar-strip" class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" data-img="../../images/avatar_traveler_1.jpg" class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-light-primary dark:ring-dark-primary"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA9LhPsZVi63x50mDjSvAtnt4kIDcuNKcMIfDkE-pA-ZjJeTUA9JVELNHfko6EygmBL_KMnGf79MktIcgOtdl4V-vsiDSxQujfK4FBDSaupssgCJ47yJn4eU38rNx2ip5lEGUFmpWuKEz6dhAD-eB48Op57QxZKQDjduvS4MMSgxHtLz-b6Nz4Al3UQXR2KxpNlgUXghH8Wk702TbrrNgMk5ljvgUvHAMJvKnsAhio208hFn8PmyloiTHWs" alt="Traveler 1" class="w-full h-full object-cover"></button>
+                <button type="button" data-img="../../images/avatar_traveler_2.jpg" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCUOWadFBGyEHedWO4RMsf078poL3rvNQwMbaa6ACW8wQ46QbR8dizo_Q0AQnVZbu4h6JISxkTfDzokfcEpQVEhpdgfyI-qhfIbyENPHkhBKxh6QgD8MuRFHqys_9ItPxn3fcmuIr-HH3GEXc_qYc7xyrhefnJ4B5VEWQsA-LwrSNDTwf_WwS-ERf0tvSk4DO-nl6rlKa6VNr2MR5mDbFT_gCPtkWM2BaeQdxo8mE-9Jx194fUXcoERlul2IQ" alt="Traveler 2" class="w-full h-full object-cover"></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">hiking</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">forest</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">camping</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_twilight</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bus</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span></button>
+                <button type="button" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">filter_hdr</span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3-Column 3D Bento: Road Note, Active Trip Draft, Locked Attachments -->
+      <section data-scroll-3d class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+        <article class="liquid-glass rounded-xl bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/75 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ROAD NOTE</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">PENDING REVIEW</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-xs">Local knowledge grows here.</h3>
+            <p class="font-headline italic text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">“The riverside path is loveliest before the afternoon crowds.”</p>
+          </div>
+          <a href="#submissions" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary dark:text-dark-secondary"><span>View status timeline</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span></a>
+        </article>
+
+        <article class="liquid-glass rounded-xl bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/75 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ACTIVE DRAFT TRIP</span>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-xs">Kasar 3-Day Ridge</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">6 saved places · ~₹4,800 illustrative</p>
+          </div>
+          <a href="#builder" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary"><span>Continue in builder</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+        </article>
+
+        <article class="rounded-xl border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/80 dark:bg-dark-surface-container-low/80 p-gutter-lg flex flex-col justify-between gap-gutter-md opacity-80">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">lock</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">COMING SOON</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-xs">Photo &amp; GPX attachments</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Upload trail frames and GPS tracks once cloud sync is enabled.</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PREVIEW ONLY · NOT SAVED</span>
+        </article>
+      </section>
+
+      <!-- Recently Visited Strip -->
+      <section data-scroll-3d class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Recently visited</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <a href="#kasar" class="rounded-lg overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYLBDHZnH06VNNl756VXkEbVguN-fyWQvEq4IxyzwFcLQg_g3RTr1igM1FcrenfQEE6Dudt4NAS17zjXkp1OBhuVjJ8Q6rqTnSI3dl0BN9zhtCbAaua4WCQFpK_VKIqVWRNReaanE33Fx1dLm_8KUzcGWbSMz1QV-HpsEQ2ecQENe982Et64UFyGyzeYcOU6rLTe3k5qAB8ZzRh1rQKFlkavvrgC22jHiYoxTsDYUEcWm6UgfFyaiG3-G6" alt="Kasar Devi" class="w-full h-36 object-cover">
+            <div class="p-gutter-md"><span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface block">Kasar Devi</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">KUMAON · 2,116 M</span></div>
+          </a>
+          <a href="#munsyari" class="rounded-lg overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXeHSUVDcV_amA744dDIqzCMrlnlwK8CaZi6eXEuoMlhlzNa7dbreAPgbezzrUU-DLbCQY0HuDKrMR4lqD1Grm5QnVMKoHKH4T5FNIFeB_zZzRuOTfIlwDhVmUFQEVHKGj5kcSbns_v9ehUSigPrkB6tFO5uPradweBojtYDBrXWVoqPziyQgnKrICYVwp1jR0xo4XHEsoboeQJ-pzhp26_9fx0KKTo1aO36EqCYpf82qbcQCm1cevWFp2nKBrfA" alt="Munsyari" class="w-full h-36 object-cover">
+            <div class="p-gutter-md"><span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface block">Munsyari</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">KUMAON · 2,200 M</span></div>
+          </a>
+          <a href="#jibhi" class="rounded-lg overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDly6PnZNRQ8AjRlwCluqdAPFJf_BYk9hpyEQP_NZuL63bzgJo131ndD7Jh6lU3kzhLFnpcea7c7l7Gwftwm0e7nTNrB-L6psTkCclD1gziHd7lymwUNiawyCXzaoq613UaEdagazS_y0_MprCLHfmt17QCaOk1JP0n5aq-lwAq3tvwRGuyo2_FvAUakb3J-871jZjaWw_KlfhgBiFvwcwqcgkzLBp4W56tluwk_NR1TB9Z99HJFq8c8ZXSOA" alt="Jibhi" class="w-full h-36 object-cover">
+            <div class="p-gutter-md"><span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface block">Jibhi</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HIMACHAL · 1,600 M</span></div>
+          </a>
+          <a href="#sojha" class="rounded-lg overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7uSSsJX-Qr5e9_c2sW1jP7tZdyHCC1wbk9mRLW8tBq-aYOMI8wlk4BwudT-MhLjL4Usjyi1-yKZ2lZVS0MnNHr2gAq5hHIzzWxtjQDJAjn-IQ1g_LF0_EXc6Y32qUlLlaoeF_LP3boVSSSL_NKbBIkjMLZa9a2IGl6r4mRWP1S67GJh6SpL2_SK5cZz8eP5X4selM65vfUzY-nbicoHWX12FSIZFUd_QdKESVXDUQ6eqn1FnlIIYlRL4W" alt="Sojha" class="w-full h-36 object-cover">
+            <div class="p-gutter-md"><span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface block">Sojha</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HIMACHAL · 2,680 M</span></div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement, btn = document.getElementById('theme-toggle');
+      var saved = null; try { saved = localStorage.getItem('tripviews_theme'); } catch (e) {}
+      if (saved === 'light') html.classList.remove('dark'); else html.classList.add('dark');
+      function sync() { if (btn) { var i = btn.querySelector('.material-symbols-outlined'); if (i) i.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode'; } }
+      sync();
+      if (btn) btn.addEventListener('click', function () { var d = html.classList.toggle('dark'); sync(); try { localStorage.setItem('tripviews_theme', d ? 'dark' : 'light'); } catch (e) {} });
+      var activeImg = document.getElementById('active-avatar-img');
+      document.querySelectorAll('#avatar-strip button[data-img]').forEach(function (ab) {
+        ab.addEventListener('click', function () {
+          if (activeImg) activeImg.src = ab.getAttribute('data-img');
+        });
+      });
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        var secs = document.querySelectorAll('[data-scroll-3d]'), avatar3d = document.getElementById('avatar-3d'), ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return; ticking = true;
+          window.requestAnimationFrame(function () {
+            var sy = window.scrollY || 0, vh = window.innerHeight || 900;
+            if (avatar3d) {
+              var progress = Math.max(0, Math.min(1, sy / 280));
+              var ty = (-14 + progress * 44).toFixed(1);
+              var tz = (28 - progress * 46).toFixed(1);
+              var rx = (-4 + progress * 10).toFixed(2);
+              var sc = (1.03 - progress * 0.09).toFixed(3);
+              avatar3d.style.transform = 'perspective(1000px) translate3d(0, ' + ty + 'px, ' + tz + 'px) rotateX(' + rx + 'deg) scale(' + sc + ')';
+            }
+            secs.forEach(function (s) {
+              var r = s.getBoundingClientRect();
+              var c = Math.max(-1, Math.min(1, (r.top + r.height * 0.3 - vh * 0.5) / vh));
+              s.style.transform = 'perspective(1100px) rotateX(' + (c * -5.5).toFixed(2) + 'deg) translateZ(' + (Math.abs(c) * -26).toFixed(1) + 'px)';
+            });
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>

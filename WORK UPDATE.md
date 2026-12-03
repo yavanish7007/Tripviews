@@ -2,6 +2,14 @@
 
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 
+## 2026-12-03 — Stitch redesign export received
+
+- Found the owner-provided `stitch_tripviews_3d_ui_redesign/` export. It contains a design-system Markdown file, 24 generated HTML screens, and three image assets. Screen names cover Home, Explore, destination guide, place detail, account, dashboard, trips, trip builder, shared trip, contribution and creator submissions, with several desktop/mobile variants.
+- Added a repo workflow that maps exports to routes and ports one screen at a time into existing components, stopping for owner review between screens. It preserves obsidian glass, theme toggle, accessible reduced-motion 3D section depth, and the dashboard avatar behavior with the 13 bundled choices.
+- No app implementation changed. Documentation and `git diff --check` reviewed; no tests/build run.
+- Review state: export is available. Begin with the first screen the owner wants reviewed; do not implement multiple screens before feedback.
+- GitHub: not committed or pushed.
+
 ## 2026-11-29 — Home gallery matched to Explore
 
 - Changed the Home hero gallery to the outward 3D curve, removed decorative card captions and numbers, and brought the radius closer to Explore so the moving row has less empty spacing. Increased card dimensions and count on tablet/phone; disabled the per-card animated sheen to keep the image ring lighter to render.

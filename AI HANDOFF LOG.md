@@ -603,3 +603,15 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Access note:** project setting is `ssoProtection: enabled`, deployment type `all_except_custom_domains`; verify the production alias's access gate before broad sharing. Earlier Vercel CLI HTTP verification also created a project-level Automation Protection Bypass secret; it remains private and should be revoked when no longer needed.
 - **Review state:** deployed for owner testing; this is a UI prototype and not a statement that backend/auth/admin workflows are production-ready.
 - **Next handoff:** owner tests the final URL on desktop, tablet and phone, then sends remaining feedback. Preserve the existing access-protection intent.
+
+### 2026-12-03 — Stitch redesign export received
+
+- **Tool/model:** Codex desktop; model label unavailable in this session; PowerShell repository inspection and patch edits.
+- **Why:** owner asked whether Stitch exports can be provided, then added a redesign export to the project for inspection and sequential porting.
+- **Export inventory:** `stitch_tripviews_3d_ui_redesign/stitch_tripviews_3d_ui_redesign/` contains `tripviews_design_system.md`, 24 `code.html` screen exports, and three PNG image assets. Screens cover Home, Explore, destination guide, place detail, account, dashboard, My Trips, Create Trip, trip builder, shared trip, contribute and creator submissions, including desktop/mobile variants for several routes.
+- **Changed files:** `AGENTS.md`, `RULES.md`, `README.md`, `DESIGN.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, `docs/STITCH SCREEN WORKFLOW.md`, and this log.
+- **Rationale:** document the export handoff and route mapping, retain the existing component architecture, and make the one-screen review gate explicit while preserving the owner's named visual/motion/avatar requirements.
+- **Checks:** docs and export inventory reviewed; `git diff --check` passed after cleanup. No app tests/build run; no app code changed.
+- **Review state:** ready to select and port the first screen. Stop for owner review before the next screen.
+- **GitHub:** not committed or pushed; status not checked.
+- **Next handoff:** owner identifies the first screen, or proceed with Home as the shared visual foundation if they prefer the current page sequence.

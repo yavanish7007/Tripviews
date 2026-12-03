@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasar Devi Guide — TripViews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#15191D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A2D32',
+        'light-on-primary-container': '#E1E2E9',
+        'light-secondary': '#436469',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3E6EC',
+        'light-on-secondary-container': '#12353A',
+        'light-tertiary': '#1E1711',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#342B25',
+        'light-on-tertiary-container': '#F0DFD6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FA',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#FBF9FA',
+        'light-surface-dim': '#DBD9DB',
+        'light-surface-bright': '#FBF9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F4',
+        'light-surface-container': '#EFEDEE',
+        'light-surface-container-high': '#E9E8E9',
+        'light-surface-container-highest': '#E3E2E3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E2E2E7',
+        'light-on-surface-variant': '#45474B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C6C6CB',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F1',
+        'light-inverse-primary': '#C4C6CD',
+        'dark-primary': '#C4C6CD',
+        'dark-on-primary': '#2E3136',
+        'dark-primary-container': '#2A2D32',
+        'dark-on-primary-container': '#E1E2E9',
+        'dark-secondary': '#AACDD3',
+        'dark-on-secondary': '#12353A',
+        'dark-secondary-container': '#2D4E54',
+        'dark-on-secondary-container': '#C6E9EF',
+        'dark-tertiary': '#D3C4BB',
+        'dark-on-tertiary': '#382F28',
+        'dark-tertiary-container': '#342B25',
+        'dark-on-tertiary-container': '#F0DFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121314',
+        'dark-on-background': '#E3E2E3',
+        'dark-surface': '#121314',
+        'dark-surface-dim': '#121314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1D',
+        'dark-surface-container': '#1F2021',
+        'dark-surface-container-high': '#292A2B',
+        'dark-surface-container-highest': '#343536',
+        'dark-on-surface': '#E3E2E3',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CB',
+        'dark-outline': '#8F9095',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E3E2E3',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#5C5E64',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '280ms',
+        'surface-enter': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .liquid-glass { backdrop-filter: blur(10px) saturate(140%) contrast(106%); -webkit-backdrop-filter: blur(10px) saturate(140%) contrast(106%); box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px -10px rgba(0, 0, 0, 0.45); }
+    [data-scroll-3d] { transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); transform-style: preserve-3d; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { [data-scroll-3d] { transition: none !important; transform: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Theme Bar -->
+    <header class="px-gutter-md md:px-gutter-lg pt-gutter-md">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-gutter-sm">
+        <a href="#explore" class="liquid-glass inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">Explore</span>
+        </a>
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light or dark mode" class="liquid-glass inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container/80 dark:bg-dark-surface-container/80 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- iOS Floating Navigation Capsule -->
+    <nav id="ios-nav-capsule" aria-label="Primary navigation" class="z-40 px-gutter-md mt-gutter-sm md:sticky md:top-3">
+      <div class="max-w-md md:max-w-lg mx-auto liquid-glass rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 p-gutter-xs flex items-center justify-between gap-gutter-xs">
+        <a href="#home" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span><span>Home</span>
+        </a>
+        <a href="#explore" aria-current="page" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface shadow-sm font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span><span>Explore</span>
+        </a>
+        <a href="#trips" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">luggage</span><span>Trips</span>
+        </a>
+        <a href="#contribute" class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span><span>Add</span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Destination Hero Overview -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="relative rounded-xl overflow-hidden h-64 md:h-80 shadow-2xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYLBDHZnH06VNNl756VXkEbVguN-fyWQvEq4IxyzwFcLQg_g3RTr1igM1FcrenfQEE6Dudt4NAS17zjXkp1OBhuVjJ8Q6rqTnSI3dl0BN9zhtCbAaua4WCQFpK_VKIqVWRNReaanE33Fx1dLm_8KUzcGWbSMz1QV-HpsEQ2ecQENe982Et64UFyGyzeYcOU6rLTe3k5qAB8ZzRh1rQKFlkavvrgC22jHiYoxTsDYUEcWm6UgfFyaiG3-G6" alt="Kasar Devi ridge at twilight" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest/90 via-dark-surface-container-lowest/25 to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex flex-col gap-gutter-xs">
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/75 backdrop-blur-md text-dark-on-surface font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2,116 M · KUMAON · CHECKED NOV 2026</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface" data-design-text-token="display-lg-mobile">Kasar Devi</h1>
+            <p class="font-headline italic text-title-lg text-dark-primary" data-design-text-token="title-lg">Crank’s Ridge quiet &amp; dusk horizons.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            A pine-lined ridge above Almora known for quiet guesthouses, clear Trishul sunset views, and slow-paced café mornings.
+          </p>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="self-start shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg">Build a trip</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Illustrative Budget Calculator (1 Traveler, Bus vs Own Vehicle) -->
+      <section data-scroll-3d class="liquid-glass rounded-lg bg-light-surface-container/90 dark:bg-dark-surface-container/80 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Illustrative budget</h2>
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">1 TRAVELER · 3 NIGHTS</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="mode-bus" type="button" class="p-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-secondary/40 dark:border-dark-secondary/40 text-left">
+            <span class="font-label text-label-sm block" data-design-text-token="label-sm">Bus + Shared Cab</span>
+            <span class="font-title text-title-lg tabular-nums" data-design-text-token="title-lg">~₹4,800</span>
+          </button>
+          <button id="mode-car" type="button" class="p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-left">
+            <span class="font-label text-label-sm block" data-design-text-token="label-sm">Own Vehicle</span>
+            <span class="font-title text-title-lg tabular-nums" data-design-text-token="title-lg">~₹7,600</span>
+          </button>
+        </div>
+
+        <p id="budget-note" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          Illustrative estimate from Delhi: overnight Volvo to Haldwani (₹1,100), shared cab to Kasar (₹350), 3 nights homestay &amp; meals.
+        </p>
+      </section>
+
+      <!-- Editorial Photo Gallery -->
+      <section data-scroll-3d class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Ridge &amp; valley frames</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-sm">
+          <div class="rounded-md overflow-hidden h-32"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBYLBDHZnH06VNNl756VXkEbVguN-fyWQvEq4IxyzwFcLQg_g3RTr1igM1FcrenfQEE6Dudt4NAS17zjXkp1OBhuVjJ8Q6rqTnSI3dl0BN9zhtCbAaua4WCQFpK_VKIqVWRNReaanE33Fx1dLm_8KUzcGWbSMz1QV-HpsEQ2ecQENe982Et64UFyGyzeYcOU6rLTe3k5qAB8ZzRh1rQKFlkavvrgC22jHiYoxTsDYUEcWm6UgfFyaiG3-G6" alt="Kasar Devi ridge" class="w-full h-full object-cover"></div>
+          <div class="rounded-md overflow-hidden h-32"><img src="https://lh3.googleusercontent.com/aida/ALJJyrABmySjiKX85Hzqdy2_j8FZ4GfkZaiRKNCmJHO8nwObMR9JbFyP4sLeyTr_l0q7zM3t4ohmukSN4Sk1M5yk5zW4g0VrECPK_0uU7JYU0931LDKH36JsFlvA24KqFyVo79SYQu_af1lPAUcE543-y-3Ic-GI0vps5pyYZc7y2kjglYI-C447Y0Cw8fT_QGkRahJdZ9aVV0sMzKkqR8TbKUh3TmgM-_ljXWc2ujhmfSw3-sgGDuFKO0qAkdoZNg" alt="Crank&#39;s Ridge wooden cafe" class="w-full h-full object-cover"></div>
+          <div class="rounded-md overflow-hidden h-32"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDS7QX5pWlDhmXG4y1jYBJW9SRChl70C4JnurMLshdo5SY1Hmb3mRj9uVjNuQEy7fCNGhfjjEJ_urgR3s3f68hU3Doyl81VqxSbFBdbb03gNmvisP-FLF-oqPQ3xSLfg3OMBKUFgVLb2eLM9a9x2PUwZbXNdqdgfpu8FlTT64MvKc2wNWhkE9Kst_mYC7pP8UkajVwv4RoXbgarwpqV82R43HDaSG1BXxa6q5cFeRBGguPeO4HL2upPw7Ul1tA5yWKUp2VMTmc" alt="Filming at golden hour" class="w-full h-full object-cover"></div>
+          <div class="rounded-md overflow-hidden h-32"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCTysFreDBZqOgKEyhr0ZzuBbJMAl2gr4_iFDTpYn7e8B08kW9GezbH3A78fViDxdMTxHOZrppzm6biO6-UqNGyG7M-SnABdk00zApns3GTpKXni9aLLADDwmQYpbKYQ8QVLk_4mx4EMLFMNSiFqWncdBcbFAddZn8pVlvIWtgQrZXFLmmW-GR3IScP7lE7pukPnyPst87NrSPV_-9Y4_EN_fj5FHFzwcWGhuFGYB7t7VCIhR0oBQe5HD2iZFqdVQ" alt="Distant Himalayan range" class="w-full h-full object-cover"></div>
+        </div>
+      </section>
+
+      <!-- How to Reach & Best Time -->
+      <section data-scroll-3d class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">How to reach</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Nearest railhead is Kathgodam (90 km, ~3h 15m by cab). Overnight buses from Delhi ISBT stop at Haldwani or Almora.
+          </p>
+        </article>
+        <article class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Best time &amp; notes</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Oct–Dec for crisp snowline visibility; Mar–May for pleasant forest walks. Carry a light windbreaker after 17:00.
+          </p>
+        </article>
+      </section>
+
+      <!-- Places to Visit, Food & Stays, Creator Filming Ideas -->
+      <section data-scroll-3d class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Places, stays &amp; filming notes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <a href="#place" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">VIEWPOINT</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Crank’s Ridge Sunset</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Unobstructed western ridge; best 16:45–18:00.</p>
+          </a>
+          <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">FOOD &amp; STAY</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Mohan’s &amp; Ridge Cafés</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Simple wooden rooms ~₹900/night; Kumaoni thali ~₹220.</p>
+          </div>
+          <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">FILMING IDEA</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Pine Mist Timelapse</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Set up 20 min before sunrise near the temple steps.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var saved = null;
+      try { saved = localStorage.getItem('tripviews_theme'); } catch (e) {}
+      if (saved === 'light') html.classList.remove('dark'); else html.classList.add('dark');
+      function syncIcon() { if (btn) { var i = btn.querySelector('.material-symbols-outlined'); if (i) i.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode'; } }
+      syncIcon();
+      if (btn) btn.addEventListener('click', function () { var d = html.classList.toggle('dark'); syncIcon(); try { localStorage.setItem('tripviews_theme', d ? 'dark' : 'light'); } catch (e) {} });
+
+      var busBtn = document.getElementById('mode-bus');
+      var carBtn = document.getElementById('mode-car');
+      var note = document.getElementById('budget-note');
+      if (busBtn && carBtn && note) {
+        busBtn.addEventListener('click', function () {
+          note.textContent = 'Illustrative estimate from Delhi: overnight Volvo to Haldwani (₹1,100), shared cab to Kasar (₹350), 3 nights homestay & meals.';
+        });
+        carBtn.addEventListener('click', function () {
+          note.textContent = 'Illustrative estimate from Delhi: ~₹3,800 fuel round-trip + tolls, local parking, 3 nights homestay & meals.';
+        });
+      }
+
+      var nav = document.getElementById('ios-nav-capsule');
+      function updateNavDock() {
+        if (!nav) return;
+        if (window.innerWidth < 768 && (window.scrollY || 0) > 100) nav.classList.add('fixed', 'bottom-4', 'left-0', 'right-0', 'mt-0');
+        else { nav.classList.remove('fixed', 'bottom-4', 'left-0', 'right-0'); nav.classList.add('mt-gutter-sm'); }
+      }
+      window.addEventListener('scroll', updateNavDock, { passive: true });
+      window.addEventListener('resize', updateNavDock, { passive: true });
+    })();
+  </script>
+
+
+</body></html>

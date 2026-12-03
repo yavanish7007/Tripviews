@@ -55,6 +55,10 @@ This is a proposed information architecture, not a screen design. Routes are ill
 
 Use [AI HANDOFF LOG](AI%20HANDOFF%20LOG.md) as the shared session record. It explains local-folder versus remote-agent GitHub setup, gives the current next task, and provides a dated entry template to record which tool/model made each change and why. Work in one tool at a time in the local folder; for a separate Antigravity cloud project, sync through a reviewed Git branch/commit before switching back.
 
+### Bringing Stitch redesigns into TripViews
+
+Attach Stitch's exported ZIP here, or put the exported folder in the project and share its path. Screenshots also work. Identify the route for each screen and include desktop/phone views when available. We will port one screen at a time into existing TripViews components, then stop for owner review before proceeding. Follow [`docs/STITCH SCREEN WORKFLOW.md`](docs/STITCH%20SCREEN%20WORKFLOW.md). Preserve obsidian liquid glass, the saved light/dark toggle, reduced-motion-aware 3D section depth, and the dashboard's scroll-reactive avatar pedestal with the 13 account avatars.
+
 ### Proposed page connections
 
 ```mermaid

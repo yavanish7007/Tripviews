@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Trip — Kasar 3-Day Ridge — TripViews</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#15191D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2A2D32',
+        'light-on-primary-container': '#E1E2E9',
+        'light-secondary': '#436469',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3E6EC',
+        'light-on-secondary-container': '#12353A',
+        'light-tertiary': '#1E1711',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#342B25',
+        'light-on-tertiary-container': '#F0DFD6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FA',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#FBF9FA',
+        'light-surface-dim': '#DBD9DB',
+        'light-surface-bright': '#FBF9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F4',
+        'light-surface-container': '#EFEDEE',
+        'light-surface-container-high': '#E9E8E9',
+        'light-surface-container-highest': '#E3E2E3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E2E2E7',
+        'light-on-surface-variant': '#45474B',
+        'light-outline': '#76777B',
+        'light-outline-variant': '#C6C6CB',
+        'light-inverse-surface': '#303031',
+        'light-inverse-on-surface': '#F2F0F1',
+        'light-inverse-primary': '#C4C6CD',
+        'dark-primary': '#C4C6CD',
+        'dark-on-primary': '#2E3136',
+        'dark-primary-container': '#2A2D32',
+        'dark-on-primary-container': '#E1E2E9',
+        'dark-secondary': '#AACDD3',
+        'dark-on-secondary': '#12353A',
+        'dark-secondary-container': '#2D4E54',
+        'dark-on-secondary-container': '#C6E9EF',
+        'dark-tertiary': '#D3C4BB',
+        'dark-on-tertiary': '#382F28',
+        'dark-tertiary-container': '#342B25',
+        'dark-on-tertiary-container': '#F0DFD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121314',
+        'dark-on-background': '#E3E2E3',
+        'dark-surface': '#121314',
+        'dark-surface-dim': '#121314',
+        'dark-surface-bright': '#39393A',
+        'dark-surface-container-lowest': '#0D0E0F',
+        'dark-surface-container-low': '#1B1C1D',
+        'dark-surface-container': '#1F2021',
+        'dark-surface-container-high': '#292A2B',
+        'dark-surface-container-highest': '#343536',
+        'dark-on-surface': '#E3E2E3',
+        'dark-surface-variant': '#45474B',
+        'dark-on-surface-variant': '#C6C6CB',
+        'dark-outline': '#8F9095',
+        'dark-outline-variant': '#45474B',
+        'dark-inverse-surface': '#E3E2E3',
+        'dark-inverse-on-surface': '#303031',
+        'dark-inverse-primary': '#5C5E64',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '280ms',
+        'surface-enter': '420ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .liquid-glass { backdrop-filter: blur(10px) saturate(140%) contrast(106%); -webkit-backdrop-filter: blur(10px) saturate(140%) contrast(106%); box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 32px -10px rgba(0, 0, 0, 0.45); }
+    [data-scroll-3d] { transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1); transform-style: preserve-3d; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { [data-scroll-3d] { transition: none !important; transform: none !important; } }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-gutter-md pt-gutter-md">
+      <div class="max-w-md mx-auto flex items-center justify-between gap-gutter-sm">
+        <a href="#home" class="liquid-glass inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">TripViews</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="theme-toggle" type="button" aria-label="Toggle light or dark mode" class="liquid-glass inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+          </button>
+          <button id="copy-link-btn" type="button" class="liquid-glass inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high/80 dark:bg-dark-surface-container-high/70 border border-light-outline-variant/60 dark:border-dark-outline-variant/50 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+            <span id="copy-link-label" data-design-text-token="label-sm">Copy link</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-md w-full mx-auto px-gutter-md pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Shared Trip Hero Card -->
+      <section data-scroll-3d class="relative rounded-xl overflow-hidden border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYLBDHZnH06VNNl756VXkEbVguN-fyWQvEq4IxyzwFcLQg_g3RTr1igM1FcrenfQEE6Dudt4NAS17zjXkp1OBhuVjJ8Q6rqTnSI3dl0BN9zhtCbAaua4WCQFpK_VKIqVWRNReaanE33Fx1dLm_8KUzcGWbSMz1QV-HpsEQ2ecQENe982Et64UFyGyzeYcOU6rLTe3k5qAB8ZzRh1rQKFlkavvrgC22jHiYoxTsDYUEcWm6UgfFyaiG3-G6" alt="Kasar Devi ridge at dusk" class="w-full h-72 object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest via-dark-surface-container-lowest/75 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">SHARED ITINERARY · KASAR DEVI</span>
+          <h1 class="font-headline text-headline-lg-mobile text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">Kasar 3-Day Ridge</h1>
+          <div class="flex items-center gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnJqSjjKunUe8cpNDITKhQAF7wwQukbvPh2bHYVBUoNRyRMNgfz90iffm9OK1yogJ1BCvZXY-QGWd18eE8uTiA44kT0QYhp9l7yGKVO2vuDvRnkXHyrx-fWqKtza8r_fARsnUvZaFC2cKHCz6IIzFx5NYjLy7gjHSHkMx0arKbCjxCZ7KxtNH8RIoU8LzJOONaH16tv4XqEekmyImtY7NQdjflVd2eFUUpOJscVTh3vTmF2_GlUgD88zjl" alt="Aarav Mehta" class="w-7 h-7 rounded-full object-cover border border-dark-outline-variant">
+            <span class="font-body text-body-md text-dark-on-surface-variant">Shared by Aarav Mehta · <span class="tabular-nums">3 days · 4 stops</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single Primary Action -->
+      <section data-scroll-3d class="flex flex-col gap-gutter-xs">
+        <button id="save-copy-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-between px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-lg">
+          <span id="save-copy-label" data-design-text-token="label-lg">Save copy to My Trips</span>
+          <span class="w-7 h-7 rounded-full bg-light-on-primary/15 dark:bg-dark-on-primary/15 inline-flex items-center justify-center"><span id="save-copy-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span></span>
+        </button>
+        <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center" data-design-text-token="mono-sm">Read-only preview · Duplicate to customize dates</p>
+      </section>
+
+      <!-- Rough Budget & Traveler Note -->
+      <section data-scroll-3d class="liquid-glass rounded-xl bg-light-surface-container/90 dark:bg-dark-surface-container/80 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary block" data-design-text-token="mono-sm">ESTIMATED BUDGET</span>
+            <p class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">~₹4,800 · Bus + Cab</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">1 traveler</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Pack a windproof layer for Crank’s Ridge after 17:00. Shared cabs from Almora run until dusk.</p>
+      </section>
+
+      <!-- Day-by-Day Read-Only Itinerary -->
+      <section data-scroll-3d class="flex flex-col gap-gutter-md">
+        <!-- Day 1 -->
+        <div class="liquid-glass rounded-xl bg-light-surface-container/90 dark:bg-dark-surface-container/80 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Day 1 · Arrival &amp; Ridge</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 stops</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">15:00</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Kasar Devi Temple Trail</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Afternoon pine walk &amp; ridge views</p>
+              </div>
+            </div>
+            <a href="#place" aria-label="View place" class="p-gutter-xs text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span></a>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">16:45</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Crank’s Ridge Lookout</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Sunset golden hour over Trishul</p>
+              </div>
+            </div>
+            <a href="#place" aria-label="View place" class="p-gutter-xs text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span></a>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="liquid-glass rounded-xl bg-light-surface-container/90 dark:bg-dark-surface-container/80 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Day 2 · Binsar &amp; Cafés</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2 stops</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">06:30</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Zero Point Binsar Walk</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Clear morning Himalayan horizon</p>
+              </div>
+            </div>
+            <a href="#place" aria-label="View place" class="p-gutter-xs text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span></a>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">11:00</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Ridge Roast &amp; Books</p>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Slow pour-over &amp; cedar terrace</p>
+              </div>
+            </div>
+            <a href="#place" aria-label="View place" class="p-gutter-xs text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span></a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement, btn = document.getElementById('theme-toggle');
+      var saved = null; try { saved = localStorage.getItem('tripviews_theme'); } catch (e) {}
+      if (saved === 'light') html.classList.remove('dark'); else html.classList.add('dark');
+      function syncIcon() { if (btn) { var i = btn.querySelector('.material-symbols-outlined'); if (i) i.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode'; } }
+      syncIcon();
+      if (btn) btn.addEventListener('click', function () { var d = html.classList.toggle('dark'); syncIcon(); try { localStorage.setItem('tripviews_theme', d ? 'dark' : 'light'); } catch (e) {} });
+
+      var copyBtn = document.getElementById('copy-link-btn'), copyLbl = document.getElementById('copy-link-label');
+      if (copyBtn && copyLbl) {
+        copyBtn.addEventListener('click', function () {
+          copyLbl.textContent = 'Copied';
+          setTimeout(function () { copyLbl.textContent = 'Copy link'; }, 1600);
+        });
+      }
+
+      var saveBtn = document.getElementById('save-copy-btn'), saveLbl = document.getElementById('save-copy-label'), saveIcon = document.getElementById('save-copy-icon'), isSaved = false;
+      if (saveBtn && saveLbl && saveIcon) {
+        saveBtn.addEventListener('click', function () {
+          isSaved = !isSaved;
+          saveLbl.textContent = isSaved ? 'Saved to My Trips' : 'Save copy to My Trips';
+          saveIcon.textContent = isSaved ? 'bookmark_added' : 'bookmark_add';
+        });
+      }
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        var secs = document.querySelectorAll('[data-scroll-3d]'), ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return; ticking = true;
+          window.requestAnimationFrame(function () {
+            var vh = window.innerHeight || 844;
+            secs.forEach(function (s) {
+              var r = s.getBoundingClientRect();
+              var c = Math.max(-1, Math.min(1, (r.top + r.height * 0.3 - vh * 0.5) / vh));
+              s.style.transform = 'perspective(1100px) rotateX(' + (c * -4.5).toFixed(2) + 'deg) translateZ(' + (Math.abs(c) * -18).toFixed(1) + 'px)';
+            });
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>

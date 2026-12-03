@@ -14,6 +14,7 @@
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
 7. Continue documenting data shapes, access matrices and threat models; complete feature-specific security review before any data-backed implementation.
 8. For each proposed feature, decide and document its page/account surface and required roles. Explicitly discuss super-admin access and related controls for other roles.
+9. Owner supplied a Stitch redesign export at `stitch_tripviews_3d_ui_redesign/stitch_tripviews_3d_ui_redesign/` with screen HTML and a design-system note. Map the screens to routes, then port one selected screen at a time and stop for owner review between screens. Preserve required glass/theme/section-depth/dashboard-avatar behaviors. See `docs/STITCH SCREEN WORKFLOW.md`.
 
 ## MVP screen queue
 

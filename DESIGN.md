@@ -4,6 +4,8 @@
 
 ## Visual direction
 
+- **Stitch porting requirements:** sharp obsidian liquid glass for navigation bars, floating controls and hero cards, with crisp borders and subtle specular top highlights. Keep the existing light/dark toggle and saved preference. Apply subtle perspective tilt/depth to major sections based on viewport position using GPU-composited transforms, honoring `prefers-reduced-motion`. On `/dashboard`, make the avatar pedestal sink into its card while scrolling down and rise on reverse scroll; retain the same 13 bundled avatar choices available on `/account`.
+
 - Use the README's AIVenture travel UI screenshot as inspiration for cinematic photography, shape-led hero imagery and a calm glassy interface. Do not copy its logo, composition, or branded assets.
 - Keep TripViews branding and sage/forest/teal palette, warm cream surfaces and restrained amber details.
 - Support both light and dark themes: start in dark mode on a first visit regardless of device preference, then remember the visitor's explicit toggle choice. Dark mode uses a near-black/charcoal base with restrained cool highlights, readable light text and crisp blurred liquid-glass surfaces across page backgrounds, cards, forms, and controls. Do not use forest-green fills or green-tinted gradients for dark-mode surfaces; reserve teal/green for small brand accents. Apply the black/charcoal treatment to inner components as well as the page background, including shared back-navigation links and their icon buttons. Keep the floating theme control compact (38px) and inset from the viewport edges.
