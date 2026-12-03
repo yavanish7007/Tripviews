@@ -61,7 +61,7 @@ Attach Stitch's exported ZIP here, or put the exported folder in the project and
 
 ### Development, staging and production
 
-Use localhost for development and a Vercel **Preview** deployment as staging. Push screen work on a `codex/` branch and review its Preview before any production release. This repository currently treats `main` as Vercel Production, so do not push review work to `main`. Production deployment or promotion requires the owner's explicit approval.
+Use three short environment names consistently: **DEV** is localhost, **STG** is the Vercel **Preview** deployment from a `codex/` branch, and **PROD** is Vercel Production. Review screens in STG before any release. This repository currently treats `main` as PROD, so do not push review work to `main`. Deploying or promoting to PROD requires the owner's explicit approval.
 
 ### Proposed page connections
 

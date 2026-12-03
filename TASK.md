@@ -15,7 +15,7 @@
 7. Continue documenting data shapes, access matrices and threat models; complete feature-specific security review before any data-backed implementation.
 8. For each proposed feature, decide and document its page/account surface and required roles. Explicitly discuss super-admin access and related controls for other roles.
 9. Owner supplied a Stitch redesign export at `stitch_tripviews_3d_ui_redesign/stitch_tripviews_3d_ui_redesign/` with screen HTML and a design-system note. Map the screens to routes, then port one selected screen at a time and stop for owner review between screens. Preserve required glass/theme/section-depth/dashboard-avatar behaviors. See `docs/STITCH SCREEN WORKFLOW.md`.
-10. Use localhost for development and Vercel Preview as staging. Work on `codex/` branches because pushes to `main` currently trigger a Production deployment. Do not deploy/promote to Production without explicit owner approval.
+10. Use **DEV** (localhost), **STG** (Vercel Preview on `codex/` branches), and **PROD** (Vercel Production). Pushes to `main` currently trigger PROD. Do not deploy/promote to PROD without explicit owner approval.
 
 ## MVP screen queue
 

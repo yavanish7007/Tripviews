@@ -10,11 +10,11 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 - Review state: export is available. Begin with the first screen the owner wants reviewed; do not implement multiple screens before feedback.
 - GitHub: committed and pushed to `origin/main` at `7384895` (`docs: add Stitch redesign handoff and screens`). Vercel automatically built deployment `dpl_HvQHJtCZrbwGQTfYsMvVKWtcU3UX` as **Production/READY** because `main` is configured as the production branch; only docs and design reference files changed, with no app screen code changes.
 
-## 2026-12-03 — Vercel staging workflow
+## 2026-12-03 — DEV / STG / PROD workflow
 
-- Owner clarified the environment flow: localhost is development, Vercel Preview is staging, and Production is only after owner approval. Added this rule to the project instructions and handoff.
-- The `main` push above auto-triggered Production due current Vercel configuration. For subsequent screen work, use `codex/` branches to trigger Preview instead of `main`.
-- No app code changed. `git diff --check` pending. This policy update is on `codex/vercel-staging-policy`; no production promotion requested.
+- Owner clarified the environment flow and selected the short names: **DEV** (localhost), **STG** (Vercel Preview on `codex/` branches), **PROD** (Vercel Production). STG is the review environment; PROD requires owner approval.
+- The `main` push above auto-triggered PROD under the current Vercel configuration. For screen work, use `codex/` branches to trigger STG Preview instead of `main`.
+- STG is READY at `https://tripviews-1vi7j09ry-ash-c1b1.vercel.app/` from commit `b79670b`. No app code changed. `git diff --check` pending; no production promotion requested.
 
 ## 2026-11-29 — Home gallery matched to Explore
 

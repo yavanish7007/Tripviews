@@ -4,7 +4,7 @@ This file records durable decisions and the current product state. It is not a s
 
 ## Durable decisions
 
-- Deployment flow (2026-12-03): localhost is development; Vercel Preview is staging. Push review work on `codex/` branches and review the Preview before any release. The repo's current Vercel Git integration treats `main` as Production, so avoid pushing work-in-progress to `main`; production deploy/promotion requires explicit owner approval.
+- Deployment flow (2026-12-03): **DEV** = localhost, **STG** = Vercel Preview from `codex/` branches, **PROD** = Vercel Production. Review every screen in STG before release. The repo's current Vercel Git integration treats `main` as PROD, so avoid pushing work-in-progress to `main`; deployment/promotion to PROD requires explicit owner approval.
 
 - Stitch redesign handoff (2026-12-03): owner supplied a multi-screen export under `stitch_tripviews_3d_ui_redesign/`, including 24 generated HTML screens, three PNG assets, and `tripviews_design_system.md`. Treat it as the visual source, but port into the existing app. Work one screen at a time and stop for owner review between screens. Preserve obsidian liquid glass, saved light/dark mode, reduced-motion-aware viewport-based 3D section depth, and the dashboard's scroll-reactive avatar pedestal plus 13 bundled account avatar choices. Workflow: `docs/STITCH SCREEN WORKFLOW.md`.
 

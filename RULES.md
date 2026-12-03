@@ -20,7 +20,7 @@ These rules capture project decisions and collaboration expectations. `AGENTS.md
 
 - When work is shared across Codex and Antigravity, read and append to `AI HANDOFF LOG.md`. Record the date, tool, exact model name as displayed, reason, files, checks, review gate, commit/push state and next step. Chat history is not shared project state.
 - Do not let two tools edit the same local checkout concurrently. Prefer sequential work; use an isolated Git worktree/branch for intentional parallel work and merge it after review.
-- Deployment flow: localhost is development and Vercel Preview is staging. Push review work on a `codex/` branch and use the resulting Preview deployment for staging without asking again. Do not deploy or promote to Vercel Production until the owner explicitly approves production. Check the deployment target before reporting a Vercel URL; `main` currently triggers Production in this repository.
+- Environment names: **DEV** = localhost; **STG** = Vercel Preview from a `codex/` branch; **PROD** = Vercel Production. Push review work on a `codex/` branch and use the resulting STG deployment without asking again. Do not deploy or promote to PROD until the owner explicitly approves production. Check the deployment target before reporting a Vercel URL; `main` currently triggers PROD in this repository.
 
 ## Security rules
 
