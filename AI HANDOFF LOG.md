@@ -622,7 +622,7 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Why:** owner defined three concise environment labels: DEV for localhost, STG for Vercel Preview, and PROD for Vercel Production. STG deploys are authorized without asking again; PROD requires owner approval.
 - **Changed files:** `AGENTS.md`, `RULES.md`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
 - **Rationale:** avoid future main-branch pushes because the current Vercel integration automatically deploys `main` to PROD. Put review work on `codex/` branches and verify the deployment target.
-- **Checks:** Vercel confirmed prior main commit `7384895` is Production/READY. STG Preview `https://tripviews-1vi7j09ry-ash-c1b1.vercel.app/` for commit `b79670b` is READY. Documentation `git diff --check` passed before this naming refinement. No app tests/build run.
+- **Checks:** Vercel confirmed prior main commit `7384895` is Production/READY. Final STG Preview `https://tripviews-fgpldcmw5-ash-c1b1.vercel.app/` for commit `09b65c0` is READY. Documentation `git diff --check` passed. No app tests/build run.
 - **Review state:** the earlier docs-only main commit updated the Production alias; no app screen code changed. No further PROD deploy/promotion requested.
-- **GitHub:** `codex/vercel-staging-policy` is pushed at `b79670b`; this naming refinement is being added on the same branch.
+- **GitHub:** `codex/vercel-staging-policy` is pushed at `09b65c0`.
 - **Next handoff:** refresh the STG Preview with the final naming note, then start Home in DEV and stop for owner review before moving on.

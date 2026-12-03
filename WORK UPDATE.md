@@ -14,7 +14,7 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 
 - Owner clarified the environment flow and selected the short names: **DEV** (localhost), **STG** (Vercel Preview on `codex/` branches), **PROD** (Vercel Production). STG is the review environment; PROD requires owner approval.
 - The `main` push above auto-triggered PROD under the current Vercel configuration. For screen work, use `codex/` branches to trigger STG Preview instead of `main`.
-- STG is READY at `https://tripviews-1vi7j09ry-ash-c1b1.vercel.app/` from commit `b79670b`. No app code changed. `git diff --check` pending; no production promotion requested.
+- STG is READY at `https://tripviews-fgpldcmw5-ash-c1b1.vercel.app/` from commit `09b65c0`. No app code changed. `git diff --check` passed; no production promotion requested.
 
 ## 2026-11-29 — Home gallery matched to Explore
 
