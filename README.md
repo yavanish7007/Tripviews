@@ -59,6 +59,10 @@ Use [AI HANDOFF LOG](AI%20HANDOFF%20LOG.md) as the shared session record. It exp
 
 Attach Stitch's exported ZIP here, or put the exported folder in the project and share its path. Screenshots also work. Identify the route for each screen and include desktop/phone views when available. We will port one screen at a time into existing TripViews components, then stop for owner review before proceeding. Follow [`docs/STITCH SCREEN WORKFLOW.md`](docs/STITCH%20SCREEN%20WORKFLOW.md). Preserve obsidian liquid glass, the saved light/dark toggle, reduced-motion-aware 3D section depth, and the dashboard's scroll-reactive avatar pedestal with the 13 account avatars.
 
+### Development, staging and production
+
+Use localhost for development and a Vercel **Preview** deployment as staging. Push screen work on a `codex/` branch and review its Preview before any production release. This repository currently treats `main` as Vercel Production, so do not push review work to `main`. Production deployment or promotion requires the owner's explicit approval.
+
 ### Proposed page connections
 
 ```mermaid

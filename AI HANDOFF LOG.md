@@ -613,5 +613,16 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Rationale:** document the export handoff and route mapping, retain the existing component architecture, and make the one-screen review gate explicit while preserving the owner's named visual/motion/avatar requirements.
 - **Checks:** docs and export inventory reviewed; `git diff --check` passed after cleanup. No app tests/build run; no app code changed.
 - **Review state:** ready to select and port the first screen. Stop for owner review before the next screen.
-- **GitHub:** not committed or pushed; status not checked.
+- **GitHub:** committed and pushed to `origin/main` at `7384895` (`docs: add Stitch redesign handoff and screens`). Vercel automatically created deployment `dpl_HvQHJtCZrbwGQTfYsMvVKWtcU3UX`, state `READY`, target `production`, from SHA `7384895fa5ebf2736dd9390af385b8fe2f441f87`. This was triggered by the configured `main` production branch; no app code changed.
 - **Next handoff:** owner identifies the first screen, or proceed with Home as the shared visual foundation if they prefer the current page sequence.
+
+### 2026-12-03 — Vercel staging policy
+
+- **Tool/model:** Codex desktop; model label unavailable in this session; Vercel MCP read-only deployment inspection and PowerShell/patch edits.
+- **Why:** owner clarified that localhost is development, Vercel Preview is staging, and production must wait for approval. Preview deploys are authorized without asking again.
+- **Changed files:** `AGENTS.md`, `RULES.md`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
+- **Rationale:** avoid future main-branch pushes because the current Vercel integration automatically deploys `main` to Production. Put review work on `codex/` branches and verify the target environment.
+- **Checks:** current deployment lookup verified the prior push is Production/READY; documentation `git diff --check` pending. No app tests/build run.
+- **Review state:** production alias was updated by the earlier docs-only commit, with no app screen code changes. New policy is on `codex/vercel-staging-policy`; no new production deployment requested.
+- **GitHub:** policy changes not yet committed/pushed.
+- **Next handoff:** push the `codex/` policy branch to create a Preview staging build, then start Home in localhost and wait for screen review before moving on.
