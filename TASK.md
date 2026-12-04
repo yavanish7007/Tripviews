@@ -1,6 +1,6 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. Next.js 16.5.0 security update is verified in isolated branch `codex/next-security-upgrade`, pending owner review for integration; it is not pushed or deployed. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
 
 ## Immediate next steps
 

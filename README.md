@@ -1,5 +1,7 @@
 # TripViews
 
+**Next.js security:** the affected 16.4.1 dependency is upgraded to 16.5.0 on the isolated `codex/next-security-upgrade` worktree. Install with `pnpm install`; `pnpm typecheck` and `pnpm build` pass. The change is not pushed or deployed.
+
 **Travel discovery and trip planning for travelers and creators.**
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.

@@ -626,3 +626,13 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Review state:** the earlier docs-only main commit updated the Production alias; no app screen code changed. No further PROD deploy/promotion requested.
 - **GitHub:** `codex/vercel-staging-policy` is pushed at `09b65c0`.
 - **Next handoff:** refresh the STG Preview with the final naming note, then start Home in DEV and stop for owner review before moving on.
+
+### 2026-12-05 — Next.js security upgrade
+
+- **Tool/model:** Codex desktop; exact model label not surfaced by runtime; Next.js `next upgrade --agent=security`, pnpm 11.25.0, GitHub MCP read-only search.
+- **Why:** owner provided the Next.js Vulnerability Insight prompt and directed the security upgrade.
+- **Changed files:** `package.json`, `pnpm-lock.yaml`, `next.config.ts`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, and this log.
+- **Rationale:** Next 16.4.1 was affected by a published advisory. Next’s security agent selected 16.5.0, the latest safe release in the earliest eligible major, and set `experimental.agentUpgrade: "security"` for future reminders.
+- **Checks:** duplicate scan found no existing upgrade marker or matching branch/commit; GitHub MCP search found no matching open PR. Live `git ls-remote` could not resolve `github.com`, so no fresh remote refs were fetched. `pnpm install --frozen-lockfile`, `pnpm exec next --version` (v16.5.0), `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+- **Review state:** update is committed in isolated branch `codex/next-security-upgrade`; ready for owner review. Original checkout remains unchanged. No push, PR or deployment.
+- **Next handoff:** owner reviews the upgrade and decides whether to open a PR. Integrate it with the pending Home changes only after the Home review gate; do not promote to production without explicit approval.

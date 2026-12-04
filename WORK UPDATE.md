@@ -1,5 +1,12 @@
 # TripViews Work Update
 
+## 2026-12-05 — Next.js security update
+
+- Used `next upgrade --agent=security`; the official workflow selected Next.js 16.5.0 as the safe target for affected 16.4.1. Applied in an isolated worktree based on the current committed revision, branch `codex/next-security-upgrade`; the original checkout and its uncommitted Home review changes are untouched.
+- Updated `next`, `pnpm-lock.yaml`, and `next.config.ts` (`experimental.agentUpgrade: "security"`). No app route or data behavior changed.
+- `pnpm install --frozen-lockfile`, `pnpm exec next --version` (v16.5.0), `pnpm typecheck`, and `pnpm build` passed. The upgrade workflow found no matching open security-upgrade PR. The live `origin` lookup was unavailable due DNS; existing local remote refs had no matching upgrade branch/commit.
+- Review state: verified, locally committed in the isolated worktree; not pushed, no PR opened, no deployment. Review and integrate with the Home changes after owner approval.
+
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 
 ## 2026-12-03 — Stitch redesign export received

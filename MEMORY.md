@@ -1,8 +1,10 @@
 # TripViews Project Memory
 
-This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-10-22.
+This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-12-05.
 
 ## Durable decisions
+
+- Next.js security update (2026-12-05): upgrade the repository's Next.js dependency from affected 16.4.1 to 16.5.0 using `next upgrade --agent=security`. The upgrade is isolated in worktree branch `codex/next-security-upgrade`; verified with locked install, typecheck and production build. It has not been pushed or deployed. Review before integrating with the pending Home changes.
 
 - Deployment flow (2026-12-03): **DEV** = localhost, **STG** = Vercel Preview from `codex/` branches, **PROD** = Vercel Production. Review every screen in STG before release. The repo's current Vercel Git integration treats `main` as PROD, so avoid pushing work-in-progress to `main`; deployment/promotion to PROD requires explicit owner approval.
 
