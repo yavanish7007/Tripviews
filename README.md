@@ -1,6 +1,6 @@
 # TripViews
 
-**Next.js security:** the affected 16.4.1 dependency is upgraded to 16.5.0 on the isolated `codex/next-security-upgrade` worktree. Install with `pnpm install`; `pnpm typecheck` and `pnpm build` pass. The change is not pushed or deployed.
+**Next.js security and Home review:** Next.js 16.5.0 and the latest Home gallery scroll-focus update are on the review branch `codex/next-security-upgrade` (commit `ded2d88`). Install with `pnpm install`; run `pnpm dev` for local review. `pnpm typecheck` and `pnpm build` pass. The branch is pushed to GitHub; no PR or deployment has been created.
 
 **Travel discovery and trip planning for travelers and creators.**
 
