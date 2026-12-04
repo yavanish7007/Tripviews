@@ -636,3 +636,13 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Checks:** duplicate scan found no existing upgrade marker or matching branch/commit; GitHub MCP search found no matching open PR. Live `git ls-remote` could not resolve `github.com`, so no fresh remote refs were fetched. `pnpm install --frozen-lockfile`, `pnpm exec next --version` (v16.5.0), `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
 - **Review state:** update is committed in isolated branch `codex/next-security-upgrade`; ready for owner review. Original checkout remains unchanged. No push, PR or deployment.
 - **Next handoff:** owner reviews the upgrade and decides whether to open a PR. Integrate it with the pending Home changes only after the Home review gate; do not promote to production without explicit approval.
+
+### 2026-12-05 — Home gallery scroll-focus effect
+
+- **Tool/model:** Codex desktop; exact model label unavailable in runtime; frontend-design skill, Stitch MCP, Context7, PowerShell, pnpm.
+- **Why:** owner asked for a more polished 3D scroll effect for the Home destination gallery, then asked to implement it quickly.
+- **Changed files:** `app/scroll-motion.tsx`, `app/globals.css`, `WORK UPDATE.md`, `FEATURES DEVELOPMENT.md`, and this log.
+- **Rationale:** retain the centered curved gallery and add one clear focus transition: pause idle orbit during scroll, nudge the center photo forward, and let side photos recede/fade. Reduce the effect on smaller screens and retain the reduced-motion fallback.
+- **Checks:** Context7 docs reviewed for GSAP ScrollTrigger, React Three Fiber performance, and Lenis reduced-motion/synchronization. Stitch project 13693598182496943540 Home Desktop screen and its TripViews design system were inspected; Obsidian Glass & Slate tokens remain unchanged. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass. The Stitch-specific design/build skill files were not present in this worktree/session.
+- **Review state:** Home only, awaits owner visual review; no commit, push, PR or deployment. GitHub status unchanged. Current checkout is `codex/next-security-upgrade`.
+- **Next handoff:** owner reviews Home desktop and phone, plus reduced motion, then gives feedback; keep work on Home only.

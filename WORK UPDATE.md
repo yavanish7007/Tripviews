@@ -1,5 +1,11 @@
 # TripViews Work Update
 
+## 2026-12-05 — Home gallery scroll focus
+
+- Added one restrained depth cue to the centered curved gallery. Scrolling pauses the idle rotation, brings the center image slightly forward, and lets outer images recede and soften. Depth is reduced on smaller screens; the existing reduced-motion path stays static.
+- No data, role, route, auth, API, database, storage, external service or cost change.
+- `pnpm typecheck`, `pnpm build`, and `git diff --check` pass. Home only; uncommitted in `codex/next-security-upgrade`, not pushed or deployed. Awaiting owner visual review.
+
 ## 2026-12-05 — Next.js security update
 
 - Used `next upgrade --agent=security`; the official workflow selected Next.js 16.5.0 as the safe target for affected 16.4.1. Applied in an isolated worktree based on the current committed revision, branch `codex/next-security-upgrade`; the original checkout and its uncommitted Home review changes are untouched.

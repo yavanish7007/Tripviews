@@ -53,6 +53,12 @@ Use the approved page map and `TASK.md`. Owner-approved sequencing is UI prototy
 - **Checks:** `pnpm typecheck` and `git diff --check` pass; diff check reports only line-ending warnings. Browser inspection timed out while connecting to Chrome, so visual review at 390/768/1440 widths, both themes, reduced motion and 3-minute drift remains pending.
 - **Remaining risks:** browser/GPU differences in 3D compositing and local image rights/credits. No security-sensitive data is involved; this is not a security certification or legal-compliance claim.
 
+### Home gallery scroll-focus follow-up — 2026-12-05
+
+- **Behavior:** when Home scroll begins, pause the gallery's idle ring rotation. Scrub a small transform-only depth/scale focus into the center card while outer cards move slightly back and fade. Keep the gallery center fixed; reduce depth on touch-sized layouts. Existing reduced-motion behavior remains static.
+- **Data and roles:** unchanged public local destination image list; no user data, API, role or permission behavior.
+- **Controls and risk:** transform and opacity only; no new service or dependency. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass. Review Home at desktop and 390px, including reduced motion, before further changes.
+
 ## Current feature inventory
 
 | Feature | State | Important boundary |
