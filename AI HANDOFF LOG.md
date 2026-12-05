@@ -656,3 +656,14 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Checks:** `pnpm typecheck`, `pnpm build`, `git diff --check` passed before publication. Push succeeded after GitHub DNS was unavailable in the restricted environment and network access was approved.
 - **Review state:** pushed for owner review; development server remains running at `http://localhost:3000/`.
 - **Next handoff:** review Home and the security upgrade; share feedback or request a PR when ready.
+
+### 2026-12-05 — Static Stitch Home rebuild
+
+- **Tool/model:** Codex desktop; exact model label not surfaced by runtime; Stitch MCP, Playwright MCP, PowerShell, `pnpm`.
+- **Why:** owner requested a full-width Home rebuild from Stitch “TripViews Home (Desktop)” as the sole Home source, static match first, and review after one screen. Owner clarified that attached screenshots depict the old UI and must not be treated as Stitch design assets.
+- **Changed files:** `app/page.tsx`, new `app/home-stitch.tsx`, `app/globals.css`, `app/layout.tsx`, `app/site-chrome.tsx`, `app/site-shell.tsx`, `app/theme-toggle.tsx`, `app/scroll-motion.tsx`, `next.config.ts`, `proxy.ts`, new `public/theme-init.js`, local Stitch photo assets in `public/images/stitch-home/`, `package.json`, `pnpm-lock.yaml`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, `FEATURES DEVELOPMENT.md`, and this log. Added screenshots under `artifacts/`.
+- **Rationale:** replace the old Home composition with the static Stitch section order and copy, use Obsidian Glass & Slate palette/type, preserve full desktop width, keep Home motion-free for visual review, and route the existing theme control into Stitch’s right utility group. The export’s creator banner URL required Stitch access and returned an authentication page, so it now uses an available local Sojha image.
+- **Checks:** inspected 24 Stitch screen entries and the Home Desktop screen; old attached PNGs were not screen entries and were not used. Stitch list/get tools showed no screenshot resource to delete and the screen screenshot fields were empty; `apply_design_system` returned a Stitch connection error. Ported colors/type and local images from the export/design-system file. Playwright captured 1920×1080, 1440×900, 390×844, and full-page images and scrolled through all Home sections. Fresh Home navigation has 0 console errors/0 warnings; full-page capture emitted one LCP advisory. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review state:** Home only; awaits owner feedback at DEV `http://localhost:3000/`. No other screen started.
+- **GitHub:** this Home rebuild is committed locally and the user requested a push to `codex/next-security-upgrade`; no PR or deployment.
+- **Next handoff:** owner reviews the three viewport screenshots and local page, then provides Home feedback; wait before any other screen.

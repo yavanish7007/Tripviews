@@ -189,6 +189,7 @@ export default function ScrollMotion() {
       cleanupMotion = undefined;
       const version = ++setupVersion;
       document.documentElement.classList.remove("scroll-motion-ready");
+      if (window.location.pathname === "/") return;
       if (disposed || reducedMotion.matches) return;
 
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([

@@ -1,14 +1,13 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. Next.js 16.5.0 and the latest Home gallery scroll-focus effect are pushed on `codex/next-security-upgrade` at `ded2d88` for owner review; no PR or deployment is created. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. Home is now a static Stitch-based rebuild in this worktree and awaits owner feedback. The Home route no longer renders its earlier curved gallery/scroll effect. The uncommitted rebuild is not pushed or deployed. Next.js 16.5.0 security work is pushed on `codex/next-security-upgrade` at `ded2d88`. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
 
 ## Immediate next steps
 
-0. Review the deployed Home and Explore rotating-ring update at https://tripviews.vercel.app/; protected branch Preview: https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/ (Explore at `/destinations`). Verify it stays centered and rotates only around its own center on desktop, tablet and phone, including reduced motion. Ask for visual feedback before further changes. Vercel project protection is `all_except_custom_domains`; check access before broad sharing.
+0. Review the static Home rebuild locally at `http://localhost:3000/` and give feedback before any further Home or other-screen changes. The Vercel Home gallery update is earlier work, not this uncommitted rebuild.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
-4. Review the borderless Home hero, its top/bottom edge blend, and outward image-only gallery with scroll-linked depth on desktop, tablet and phone, in both themes, and confirm reduced motion.
 5. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 6. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.

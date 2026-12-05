@@ -23,6 +23,12 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
     setPortalReady(true);
     router.prefetch("/");
     router.prefetch("/destinations");
+    if (activePage === "home") {
+      setIsNavDocked(false);
+      setIsScrollSqueezed(false);
+      setShowBackToTop(false);
+      return;
+    }
 
     const touchLayoutQuery = window.matchMedia("(max-width: 1023px)");
     const updateTouchLayout = () => {
@@ -67,7 +73,7 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
       if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
       if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
     };
-  }, [router]);
+  }, [router, activePage]);
 
   const header = (
     <header className={`site-header${isNavDocked ? " site-header-nav-docked" : ""}${isNavDocked && isTouchLayout ? " site-header-touch-docked" : ""}`}>
@@ -88,14 +94,15 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
           <Link href="/destinations" aria-current={activePage === "explore" ? "page" : undefined}>Explore</Link>
           <Link href="/trips" aria-current={activePage === "trips" ? "page" : undefined}>My Trips</Link>
           <Link href="/contribute" aria-current={activePage === "contribute" ? "page" : undefined}>Contribute</Link>
-          <Link className="main-nav-account" href="/account" aria-label="Sign in" title="Sign in">
+          {activePage !== "home" && <Link className="main-nav-account" href="/account" aria-label="Sign in" title="Sign in">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="8" r="3.4" />
               <path d="M5.5 19c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8" />
             </svg>
-          </Link>
+          </Link>}
         </nav>
       </div>
+      {activePage === "home" && <div className="site-header-utils"><div id="home-theme-toggle-slot" /><Link className="home-sign-in" href="/account">Sign in</Link></div>}
     </header>
   );
 

@@ -572,3 +572,11 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - `npm run typecheck` passed; `npm run build` passed; `git diff --check` passed. `npm run lint` is unavailable because `package.json` has no lint script. The Next dev server reports ready at `http://localhost:3000`, but the in-session browser and HTTP check could not reach this host, so visual review is pending.
 - GitHub status: uncommitted and not pushed, per the owner's request to review locally first.
 - Next handoff: owner reviews Home and Explore on localhost, including tablet/phone and reduced motion. Apply requested changes, then commit and push only after approval.
+## 2026-12-05 — Static Stitch Home rebuild
+
+- Replaced the Home route with the Stitch-structured static page, including full-width hero, caption plus four-photo strip, destination guides, practical planning cards, creator banner, steps and grouped footer. The attached screenshots were old-UI references only; no old screenshot image was used in the design. The Stitch project screen list did not contain those images as screen entries.
+- Kept Obsidian Glass & Slate colors and fonts. No 3D or scroll animation is present on Home. A remote banner image required Stitch authentication, so the banner uses the locally extracted Sojha photo to avoid a broken image.
+- **Data/security:** static display-only links and public bundled images; no user data, roles, APIs, database, storage, writes, auth boundary, or paid services added. No new abuse surface or rate limit/cost exposure. Main remaining risk is visual difference from the Stitch screenshot, which the MCP did not provide; reviewed against downloaded Stitch HTML and assets instead.
+- **Checks:** Playwright screenshots at 1920×1080, 1440×900, and 390×844; scrolled through all seven Home sections; checked document width and images. Fresh Home load has zero browser errors/warnings; full-page screenshot produced one LCP advisory during capture. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review/GitHub:** Home only, awaits owner feedback at `http://localhost:3000/`. This worktree is uncommitted and not pushed; no deployment.
+- **Next:** wait for owner feedback before changing Home or starting another screen.

@@ -1,5 +1,14 @@
 # TripViews Feature Development
 
+## Static Stitch Home rebuild — 2026-12-05
+
+- **Data and roles:** public static demo content and bundled local photos; no user-specific data or privileged role.
+- **Trust boundary / abuse:** no user input beyond the existing bounded search field; no API, writes, upload, external service or persistence added.
+- **Server/database/storage:** no change to server authorization, database grants/RLS, or storage controls. No private data exposed.
+- **Rate limits/costs:** no new network service or paid dependency; image assets are local.
+- **Focused checks:** validate desktop/mobile screenshots, page width, all sections and local image loading; run typecheck/build. Remaining risk: screenshot comparison unavailable through Stitch MCP.
+- **Review gate:** owner reviews Home only; stop here before starting another screen.
+
 ## Feature workflow
 
 Before coding each feature, write a concise feature note containing:

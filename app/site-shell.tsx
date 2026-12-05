@@ -24,7 +24,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <SiteHeader activePage={activePage} />
       <ThemeToggle />
       {children}
-      <SiteFooter />
+      {pathname === "/" ? null : <SiteFooter />}
     </div>
   );
 }
