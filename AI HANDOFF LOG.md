@@ -676,5 +676,5 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Rationale:** use the old headline/search composition and a 78-second CSS 3D Y-axis rotation independent of scroll; pause offscreen/hidden, and respect reduced-motion. Replace inline angle styles with CSS rules to avoid inline-style CSP violations. Keep the Stitch destination strip and all new sections below the hero.
 - **Checks:** Playwright at 1920×1080, 1440×900 and 390×844; confirmed rotation transform changes across samples and the ring does not use scroll-linked movement; reduced-motion emulation yields `animation: none`; mobile document width is within viewport. Fresh reload has no console errors/warnings. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
 - **Review state:** Home only; await owner feedback before changing another screen. The owner specified this rotation behavior; ask for direction before any future Home animation or scroll-motion work.
-- **GitHub:** not yet committed/pushed at time of this note; no PR or deployment.
+- **GitHub:** pushed at `0130db7` to `codex/next-security-upgrade`; no PR or production deployment.
 - **Next handoff:** owner reviews the updated Home hero and confirms whether further changes are needed.

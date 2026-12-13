@@ -6,7 +6,7 @@
 - The ring rotates continuously at its existing 78-second pace, without scroll-linked movement. It pauses when offscreen or the tab is hidden and stops when `prefers-reduced-motion` is enabled. Removed inline ring-position styles in favor of CSS angle rules to keep CSP behavior consistent; aligned image quality with the installed Next config and added the TripViews brand icon to avoid the default favicon 404.
 - **Data/security:** public local destination photos and existing bounded search only; no roles, APIs, database/storage, user data or writes changed. No rate limits or service costs added.
 - **Checks:** Playwright checked desktop (1920×1080, 1440×900) and mobile (390px), verified the ring transform changes over time and remains independent of scroll, no horizontal overflow, and reduced motion disables animation. Fresh load has 0 console errors/warnings. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
-- **Review:** Home only; wait for feedback before the next screen. Commit/push status to be recorded at handoff.
+- **Review/GitHub:** Home only; pushed at `0130db7` to `codex/next-security-upgrade`, awaiting feedback before the next screen. No PR or production deployment.
 
 ## 2026-12-05 — Home gallery scroll focus
 
