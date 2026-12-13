@@ -24,6 +24,8 @@ function normalizeAngle(angle: number) {
 }
 
 function installHomeScrollDepth(hero: HTMLElement) {
+  const gallery = hero.querySelector<HTMLElement>("[data-home-gallery]");
+  const galleryCards = gallery ? Array.from(gallery.querySelectorAll<HTMLElement>("[data-home-gallery-card]")) : [];
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-home-depth-section]"));
   const destinationSection = sections.find((section) => section.id === "destinations");
   const revealCards = destinationSection?.querySelectorAll<HTMLElement>(".destination-card");
@@ -81,6 +83,19 @@ function installHomeScrollDepth(hero: HTMLElement) {
     }) : [];
 
     hero.style.setProperty("--home-copy-y", `${(-10 * nextHero).toFixed(2)}px`);
+    gallery?.classList.toggle("is-scroll-active", nextHero > 0.02);
+    const viewportFactor = phone.matches ? 0.3 : tablet.matches ? 0.6 : 1;
+    galleryCards.forEach((card) => {
+      const angle = normalizeAngle(Number(card.style.getPropertyValue("--current-angle") || card.dataset.desktopAngle || 0));
+      const focus = 1 - clamp(Math.abs(angle) / 90);
+      const progress = nextHero * viewportFactor;
+      const depth = focus * progress * 34 - (1 - focus) * progress * 12;
+      const scale = 1 + focus * progress * 0.045;
+      const opacity = 1 - (1 - focus) * progress * 0.14;
+      card.style.setProperty("--home-scroll-z", `${depth.toFixed(2)}px`);
+      card.style.setProperty("--home-scroll-scale", scale.toFixed(4));
+      card.style.setProperty("--home-scroll-opacity", opacity.toFixed(3));
+    });
     sectionTargets.forEach(({ section, target }) => setSection(section, target));
     const destinationProgress = sectionTargets.find(({ section }) => section === destinationSection)?.target ?? 1;
 
@@ -146,6 +161,8 @@ function installHomeScrollDepth(hero: HTMLElement) {
     sections.forEach((section) => ["--home-depth-opacity", "--home-depth-transform"].forEach((name) => section.style.removeProperty(name)));
     revealCards?.forEach((card) => ["--home-card-opacity", "--home-card-y", "--home-card-tilt"].forEach((name) => card.style.removeProperty(name)));
     hero.style.removeProperty("--home-copy-y");
+    gallery?.classList.remove("is-scroll-active");
+    galleryCards.forEach((card) => ["--home-scroll-z", "--home-scroll-scale", "--home-scroll-opacity"].forEach((name) => card.style.removeProperty(name)));
   };
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
@@ -172,6 +189,7 @@ export default function ScrollMotion() {
       cleanupMotion = undefined;
       const version = ++setupVersion;
       document.documentElement.classList.remove("scroll-motion-ready");
+      if (window.location.pathname === "/") return;
       if (disposed || reducedMotion.matches) return;
 
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([

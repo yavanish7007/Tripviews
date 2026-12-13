@@ -1,5 +1,49 @@
 # TripViews Work Update
 
+## 2026-12-13 — Shared nav, phone dock, and theme polish
+
+- The shared desktop nav now docks at the top after a short scroll and shrinks once with a transform transition. Scroll handlers update state only at thresholds; removed repeated Home/Explore manual prefetches from the shared header effect.
+- Added a fixed, safe-area-aware mobile bottom nav on every route. Home's hero cards sit higher behind the copy; the phone gallery uses eight card planes, with four eager image instances. Lenis uses a more responsive interpolation value.
+- Added a light-theme palette for all rebuilt Home sections. Updated the build review rule: test saved light/dark themes across every implemented route.
+- **Checks:** Playwright route sweep across 13 routes confirmed theme state responds and one theme toggle exists after hydration on each route; actual toggle clicks on Home and Explore changed and saved the theme. Desktop sticky state verified at scrollY 240 with `scale(.95,.96)`. Mobile nav and 8-card gallery checked at the browser's mobile viewport; no horizontal overflow. Home mobile screenshots: `artifacts/home-mobile-bottom-nav-final.png` and `artifacts/home-mobile-light-final.png`. `pnpm typecheck` and `git diff --check` pass.
+- Chrome DevTools performance tooling reconnected to `about:blank` during capture, so it did not produce a trustworthy scroll trace. Scroll responsiveness was improved through the higher Lenis interpolation and reduced mobile gallery work; no frame-time claim is made from the detached trace.
+- **Review:** shared navigation and Home only; waiting for owner feedback. DEV remains at `http://localhost:3000/`; no commit, push, PR or deployment.
+
+## 2026-12-13 — Home section motion
+
+- Added staggered transform/opacity reveals for destination, planning, and How cards. Destination cards get fine-pointer tilt, lift, and a transform/opacity specular highlight; the filming photo moves slightly in depth while its copy fades in.
+- Kept motion at desktop size; mobile and reduced-motion use static cards. No layout properties animate and no `will-change` was added. Existing Stage 1 remains intact.
+- Chrome DevTools trace at 1920×1080 (1× CPU, unthrottled network) scrolled through the full 2,857px page. No slow frames were reported during scroll. The trace identified one-time GSAP/Lenis initialization reflow: reduced from 119ms to 57ms by removing the extra global refresh and sharing three timelines across the related scenes. No layout shift (CLS 0.00), console errors, or horizontal overflow observed. `pnpm typecheck` and `git diff --check` pass.
+- **Review:** Home only; waiting for owner feedback. Local DEV remains at `http://localhost:3000/`; no commit, push, PR, or deployment.
+
+- Added a Home-only Lenis loop synced with GSAP ScrollTrigger on desktop. The hero copy fades/lifts slightly, the destination ring parallax moves less than scroll, and the five-card caption/photo strip gains a shallow CSS 3D arc as it passes upward.
+- At scroll zero card transforms remain identity; layout, copy, colors, fonts and spacing are unchanged. Mobile keeps native scrolling and a static strip. Reduced motion disables all Home motion. No WebGL, blur, or explicit `will-change` was added.
+- Added `motion` as requested; GSAP and Lenis were already installed. Current Context7 docs were checked for GSAP/ScrollTrigger, Lenis and React Three Fiber; CSS 3D made WebGL unnecessary.
+- **Checks:** `pnpm typecheck` passed. Playwright at 1920×1080 captured page scroll 0%, 25% and 50%; intermediate strip transforms confirmed the curved state; document width equals viewport content width; reduced motion returned hero opacity to 1 and transforms/ring animation to static; fresh load had 0 console errors. One Next.js LCP hint appeared for the Kasar image.
+- Follow-up after owner reported the desktop hero clipped at the right: made the gallery radius responsive (`min(760px, 40vw)`) and scaled its depth with the radius. At 1911×910, the heading center matches the hero center, all card bounds stay inside the hero, and document width equals viewport width; 1440×900 geometry is also within bounds. Captured `artifacts/home-fit-1920x1080.png`.
+- **Review:** Home only; waiting for owner feedback. No production deployment.
+
+## 2026-12-13 — Restore the Home hero
+
+- Replaced only the Home hero with the prior “Find your next view from here” heading, search and fixed-position circular photo ring. Preserved the new image strip and all new sections below it.
+- The ring rotates continuously at its existing 78-second pace, without scroll-linked movement. It pauses when offscreen or the tab is hidden and stops when `prefers-reduced-motion` is enabled. Removed inline ring-position styles in favor of CSS angle rules to keep CSP behavior consistent; aligned image quality with the installed Next config and added the TripViews brand icon to avoid the default favicon 404.
+- **Data/security:** public local destination photos and existing bounded search only; no roles, APIs, database/storage, user data or writes changed. No rate limits or service costs added.
+- **Checks:** Playwright checked desktop (1920×1080, 1440×900) and mobile (390px), verified the ring transform changes over time and remains independent of scroll, no horizontal overflow, and reduced motion disables animation. Fresh load has 0 console errors/warnings. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review/GitHub:** Home only; pushed at `0130db7` to `codex/next-security-upgrade`, awaiting feedback before the next screen. No PR or production deployment.
+
+## 2026-12-05 — Home gallery scroll focus
+
+- Added one restrained depth cue to the centered curved gallery. Scrolling pauses the idle rotation, brings the center image slightly forward, and lets outer images recede and soften. Depth is reduced on smaller screens; the existing reduced-motion path stays static.
+- No data, role, route, auth, API, database, storage, external service or cost change.
+- `pnpm typecheck`, `pnpm build`, and `git diff --check` pass. Home only; pushed to `codex/next-security-upgrade` at `ded2d88`. No PR or deployment. Awaiting owner visual review.
+
+## 2026-12-05 — Next.js security update
+
+- Used `next upgrade --agent=security`; the official workflow selected Next.js 16.5.0 as the safe target for affected 16.4.1. Applied in an isolated worktree based on the current committed revision, branch `codex/next-security-upgrade`; the original checkout and its uncommitted Home review changes are untouched.
+- Updated `next`, `pnpm-lock.yaml`, and `next.config.ts` (`experimental.agentUpgrade: "security"`). No app route or data behavior changed.
+- `pnpm install --frozen-lockfile`, `pnpm exec next --version` (v16.5.0), `pnpm typecheck`, and `pnpm build` passed. The upgrade workflow found no matching open security-upgrade PR. The live `origin` lookup was unavailable due DNS; existing local remote refs had no matching upgrade branch/commit.
+- Review state: verified and committed in the isolated worktree. The branch was later pushed at `ded2d88` with the Home scroll-focus follow-up; no PR or deployment. Review before integrating with any other Home changes.
+
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 
 ## 2026-12-03 — Stitch redesign export received
@@ -8,7 +52,13 @@ This log tracks completed work, the next approval-gated step, and the remaining 
 - Added a repo workflow that maps exports to routes and ports one screen at a time into existing components, stopping for owner review between screens. It preserves obsidian glass, theme toggle, accessible reduced-motion 3D section depth, and the dashboard avatar behavior with the 13 bundled choices.
 - No app implementation changed. Documentation and `git diff --check` reviewed; no tests/build run.
 - Review state: export is available. Begin with the first screen the owner wants reviewed; do not implement multiple screens before feedback.
-- GitHub: not committed or pushed.
+- GitHub: committed and pushed to `origin/main` at `7384895` (`docs: add Stitch redesign handoff and screens`). Vercel automatically built deployment `dpl_HvQHJtCZrbwGQTfYsMvVKWtcU3UX` as **Production/READY** because `main` is configured as the production branch; only docs and design reference files changed, with no app screen code changes.
+
+## 2026-12-03 — DEV / STG / PROD workflow
+
+- Owner clarified the environment flow and selected the short names: **DEV** (localhost), **STG** (Vercel Preview on `codex/` branches), **PROD** (Vercel Production). STG is the review environment; PROD requires owner approval.
+- The `main` push above auto-triggered PROD under the current Vercel configuration. For screen work, use `codex/` branches to trigger STG Preview instead of `main`.
+- STG is READY at `https://tripviews-fgpldcmw5-ash-c1b1.vercel.app/` from commit `09b65c0`. No app code changed. `git diff --check` passed; no production promotion requested.
 
 ## 2026-11-29 — Home gallery matched to Explore
 
@@ -553,3 +603,47 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - `npm run typecheck` passed; `npm run build` passed; `git diff --check` passed. `npm run lint` is unavailable because `package.json` has no lint script. The Next dev server reports ready at `http://localhost:3000`, but the in-session browser and HTTP check could not reach this host, so visual review is pending.
 - GitHub status: uncommitted and not pushed, per the owner's request to review locally first.
 - Next handoff: owner reviews Home and Explore on localhost, including tablet/phone and reduced motion. Apply requested changes, then commit and push only after approval.
+## 2026-12-05 — Static Stitch Home rebuild
+
+- Replaced the Home route with the Stitch-structured static page, including full-width hero, caption plus four-photo strip, destination guides, practical planning cards, creator banner, steps and grouped footer. The attached screenshots were old-UI references only; no old screenshot image was used in the design. The Stitch project screen list did not contain those images as screen entries.
+- Kept Obsidian Glass & Slate colors and fonts. No 3D or scroll animation is present on Home. A remote banner image required Stitch authentication, so the banner uses the locally extracted Sojha photo to avoid a broken image.
+- **Data/security:** static display-only links and public bundled images; no user data, roles, APIs, database, storage, writes, auth boundary, or paid services added. No new abuse surface or rate limit/cost exposure. Main remaining risk is visual difference from the Stitch screenshot, which the MCP did not provide; reviewed against downloaded Stitch HTML and assets instead.
+- **Checks:** Playwright screenshots at 1920×1080, 1440×900, and 390×844; scrolled through all seven Home sections; checked document width and images. Fresh Home load has zero browser errors/warnings; full-page screenshot produced one LCP advisory during capture. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review/GitHub:** Home only, awaits owner feedback at `http://localhost:3000/`. Pushed to `codex/next-security-upgrade` at `3981f59`; no PR or deployment.
+- **Next:** wait for owner feedback before changing Home or starting another screen.
+
+### 2026-12-13 — Home nav and theme control follow-up
+
+- Kept the theme toggle in a body-level fixed portal so moving the shared header into its dock cannot detach the control. The desktop Sign in button remains in the initial header and is hidden from the dock; mobile uses the requested five-icon floating dock, with Sign in as the final icon.
+- Desktop and mobile navigation now squeeze slightly only while scrolling and return to resting scale after 180ms without scroll input. The near-top state clears the dock and squeeze.
+- **Security/data:** navigation only; no data, roles, trust boundary, API, database, storage, persistence, or paid service changes. Existing account route is linked; authentication remains a non-persistent preview.
+- **Checks:** `pnpm typecheck`, `git diff --check`; Playwright verified theme button remains fixed at scrollY 600 and returns with no refresh, desktop dock removes Sign in and relaxes after scroll settles, mobile dock exposes all five accessible links with header Sign in hidden, and no horizontal overflow at 390px. Console check after the current Home load reports 0 errors and 0 warnings. The already-running DEV server is `http://localhost:3000/`.
+- **Review/GitHub:** Home/shared chrome only, awaiting owner review; changes are local and uncommitted/unpushed on `codex/next-security-upgrade` at base `4aabcdb`. No PR or deployment.
+- **Next:** owner reviews the Home header and gives feedback; wait before starting another page.
+
+## 2026-12-13 — Put Sign in inside the nav capsule
+
+- Moved Home Sign in from the separate right-side header utility into the desktop navigation capsule. The account slot switches to a profile icon linking to `/dashboard` when `SiteShell` receives authenticated state. The mobile fifth icon uses the same destination/accessible-label switch.
+- **Data/security:** UI-only link behavior. No session, credential, profile, API, database, storage, or persistence changes. The account page remains a non-persistent preview and `SiteShell` currently renders signed-out state; future auth must be server-verified and must not trust client-only visibility.
+- **Changed files:** `app/site-chrome.tsx`, `app/site-shell.tsx`, `app/globals.css`, `README.md`, `TASK.md`, `DESIGN.md`, `MEMORY.md`, `WORK UPDATE.md`, and this log.
+- **Checks:** no new tests requested or run. DEV is still available at `http://localhost:3000/`; visual review is pending.
+- **GitHub/review:** changes remain local and uncommitted/unpushed on `codex/next-security-upgrade`, base `4aabcdb`. Home only; wait for owner feedback.
+
+## 2026-12-13 — Match Sign in to active-nav styling
+
+- Removed the always-on button capsule from desktop Sign in. It now appears as a regular unselected nav item; when `/account` is the active route, it gets the same selected capsule treatment as Home. The authenticated account icon stays in the same slot.
+- **Data/security:** visual-only state styling; no identity, session, or authorization changes.
+- **Review:** Home/shared nav update, awaiting owner feedback. No tests run. DEV remains at `http://localhost:3000/`; changes are local and unpushed.
+
+## 2026-12-13 — Correct Sign in capsule cascade
+
+- The first styling change did not fully show in the dark Home theme: a higher-specificity shared account-button rule kept its border and shadow. Added a dark-mode override for the inactive Sign in state; it now computes as transparent with no border or shadow. Active route styling remains highlighted like Home.
+- Reloaded the dev page with a fresh stylesheet and captured `artifacts/home-sign-in-nav-plain.png` to inspect the result. The existing browser tab had stale CSS; one hard refresh will load the updated style.
+- No tests run. Local/unpushed; Home only.
+
+## 2026-12-13 — Home Preview release and image sizing
+
+- Investigated the previously deployed Home gallery: its image requests succeeded, but production CSP blocked inline positioning from `next/image` fill, leaving tall cards partly black. Changed the carousel to CSS-based image sizing and optimized the same Home photos to roughly 1.3 MB total (about 90% smaller than the original set).
+- Allowed style attributes in production CSP for app-authored motion and image layout; script execution remains nonce-gated. No user-controlled values are placed in style attributes.
+- `pnpm build` passes (Next.js 16.5.0); `git diff --check` passes. Preview deployment and post-deploy image/theme verification remain pending.
+- Scope: Home and shared navigation/theme only. Push to `codex/next-security-upgrade`, deploy Preview; leave Production alias unchanged.

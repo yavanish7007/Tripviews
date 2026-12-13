@@ -1,20 +1,20 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and personal/admin pages clearly demo-only. Home pairs the restored hero/ring and Stitch sections with desktop Lenis/ScrollTrigger, a shallow CSS 3D strip, hero-copy fade/lift, restrained ring parallax, staggered guide/planning/steps reveals, destination-card pointer tilt/lift/specular, and a filming banner reveal. Sign in is a plain inactive desktop nav item and receives the selected capsule only on its active route; that slot supports a My account icon when authenticated. Desktop nav briefly squeezes during scroll, then restores. The five-icon mobile dock includes Sign in, and the theme button stays fixed and reachable. Home follows the saved light/dark theme; reduced motion is respected. Ready for owner review; no PR or production deployment. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected, so navigation is currently signed-out.
 
 ## Immediate next steps
 
-0. Review the deployed Home and Explore rotating-ring update at https://tripviews.vercel.app/; protected branch Preview: https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/ (Explore at `/destinations`). Verify it stays centered and rotates only around its own center on desktop, tablet and phone, including reduced motion. Ask for visual feedback before further changes. Vercel project protection is `all_except_custom_domains`; check access before broad sharing.
+0. Review Home at `http://localhost:3000/`, including theme toggle after scroll, desktop nav settle behavior, and the five-icon mobile dock; give feedback before more Home work.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
-4. Review the borderless Home hero, its top/bottom edge blend, and outward image-only gallery with scroll-linked depth on desktop, tablet and phone, in both themes, and confirm reduced motion.
 5. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 6. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
 7. Continue documenting data shapes, access matrices and threat models; complete feature-specific security review before any data-backed implementation.
 8. For each proposed feature, decide and document its page/account surface and required roles. Explicitly discuss super-admin access and related controls for other roles.
 9. Owner supplied a Stitch redesign export at `stitch_tripviews_3d_ui_redesign/stitch_tripviews_3d_ui_redesign/` with screen HTML and a design-system note. Map the screens to routes, then port one selected screen at a time and stop for owner review between screens. Preserve required glass/theme/section-depth/dashboard-avatar behaviors. See `docs/STITCH SCREEN WORKFLOW.md`.
+10. Use **DEV** (localhost), **STG** (Vercel Preview on `codex/` branches), and **PROD** (Vercel Production). Pushes to `main` currently trigger PROD. Do not deploy/promote to PROD without explicit owner approval.
 
 ## MVP screen queue
 
@@ -69,6 +69,7 @@
 - [ ] Decide distance-based pricing and multi-person/per-person estimate behavior.
 - [ ] Decide safe, revocable share-link lifetime/audience and response fields.
 - [ ] Define PDF fields and default exclusions for private notes/account data; specify token entropy, link expiry/revocation, permitted shared fields, and server/RLS allow/deny behavior before implementation.
+- [x] Home release candidate: full Home UI, motion, responsive navigation/theme and optimized photos prepared on `codex/next-security-upgrade`; validate and push Vercel Preview. Production promotion still needs explicit owner approval.
 - [ ] Accessibility, mobile-device and security-focused checks for each implemented control.
 - [ ] India-specific privacy/legal owner review before collection or public launch.
 
