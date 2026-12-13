@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 
 type SiteHeaderProps = {
-  activePage: "home" | "explore" | "trips" | "contribute" | null;
+  activePage: "home" | "explore" | "trips" | "contribute" | "account" | null;
+  isAuthenticated?: boolean;
 };
 
-export function SiteHeader({ activePage }: SiteHeaderProps) {
-  const router = useRouter();
+export function SiteHeader({ activePage, isAuthenticated = false }: SiteHeaderProps) {
   const [isNavDocked, setIsNavDocked] = useState(false);
   const [isTouchLayout, setIsTouchLayout] = useState(false);
   const [isScrollSqueezed, setIsScrollSqueezed] = useState(false);
@@ -21,62 +20,59 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
 
   useEffect(() => {
     setPortalReady(true);
-    router.prefetch("/");
-    router.prefetch("/destinations");
-    if (activePage === "home") {
-      setIsNavDocked(false);
-      setIsScrollSqueezed(false);
-      setShowBackToTop(false);
-      return;
-    }
-
     const touchLayoutQuery = window.matchMedia("(max-width: 1023px)");
     const updateTouchLayout = () => {
       setIsTouchLayout(touchLayoutQuery.matches || navigator.maxTouchPoints > 0);
     };
     updateTouchLayout();
     touchLayoutQuery.addEventListener("change", updateTouchLayout);
+    let wasDocked = false;
+    let wasSqueezed = false;
+    let showedBackToTop = false;
+    let isScrollActive = false;
 
     const updateDockedState = () => {
       const scrollY = window.scrollY;
-      setIsNavDocked((current) => {
-        const shouldDock = scrollY > (current ? 16 : 96);
-        return current === shouldDock ? current : shouldDock;
-      });
-      setShowBackToTop((current) => current === (scrollY > 320) ? current : scrollY > 320);
+      const shouldDock = scrollY > 96 && window.innerWidth > 680;
+      const shouldSqueeze = isScrollActive && scrollY > 24;
+      const shouldShowBackToTop = scrollY > 320;
+      if (wasDocked !== shouldDock) { wasDocked = shouldDock; setIsNavDocked(shouldDock); }
+      if (wasSqueezed !== shouldSqueeze) { wasSqueezed = shouldSqueeze; setIsScrollSqueezed(shouldSqueeze); }
+      if (showedBackToTop !== shouldShowBackToTop) { showedBackToTop = shouldShowBackToTop; setShowBackToTop(shouldShowBackToTop); }
     };
     const handleScroll = () => {
+      if (!isScrollActive) {
+        isScrollActive = true;
+        setIsScrollSqueezed(window.scrollY > 24);
+      }
+      if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
+      scrollSettleTimer.current = window.setTimeout(() => {
+        isScrollActive = false;
+        scrollSettleTimer.current = null;
+        wasSqueezed = false;
+        setIsScrollSqueezed(false);
+      }, 180);
       if (scrollFrame.current !== null) return;
       scrollFrame.current = window.requestAnimationFrame(() => {
         scrollFrame.current = null;
         updateDockedState();
-        if (window.scrollY <= 24) {
-          if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
-          scrollSettleTimer.current = null;
-          setIsScrollSqueezed(false);
-          return;
-        }
-        setIsScrollSqueezed(true);
-        if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
-        scrollSettleTimer.current = window.setTimeout(() => {
-          setIsScrollSqueezed(false);
-          scrollSettleTimer.current = null;
-        }, 160);
       });
     };
 
     updateDockedState();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateDockedState, { passive: true });
     return () => {
       touchLayoutQuery.removeEventListener("change", updateTouchLayout);
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateDockedState);
       if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
       if (scrollSettleTimer.current !== null) window.clearTimeout(scrollSettleTimer.current);
     };
-  }, [router, activePage]);
+  }, []);
 
   const header = (
-    <header className={`site-header${isNavDocked ? " site-header-nav-docked" : ""}${isNavDocked && isTouchLayout ? " site-header-touch-docked" : ""}`}>
+    <header className={`site-header${activePage === "home" ? " site-header-home" : ""}${isNavDocked ? " site-header-nav-docked" : ""}${isNavDocked && isTouchLayout ? " site-header-touch-docked" : ""}`}>
       <a className="brand" href="/" aria-label="TripViews home">
         <span className="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
@@ -94,15 +90,22 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
           <Link href="/destinations" aria-current={activePage === "explore" ? "page" : undefined}>Explore</Link>
           <Link href="/trips" aria-current={activePage === "trips" ? "page" : undefined}>My Trips</Link>
           <Link href="/contribute" aria-current={activePage === "contribute" ? "page" : undefined}>Contribute</Link>
-          {activePage !== "home" && <Link className="main-nav-account" href="/account" aria-label="Sign in" title="Sign in">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="8" r="3.4" />
-              <path d="M5.5 19c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8" />
-            </svg>
-          </Link>}
+          <Link
+            className={`main-nav-account${isAuthenticated ? " main-nav-account-profile" : " main-nav-account-sign-in"}`}
+            href={isAuthenticated ? "/dashboard" : "/account"}
+            aria-label={isAuthenticated ? "My account" : "Sign in"}
+            title={isAuthenticated ? "My account" : "Sign in"}
+            aria-current={activePage === "account" ? "page" : undefined}
+          >
+            {isAuthenticated ? (
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.4" />
+                <path d="M5.5 19c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8" />
+              </svg>
+            ) : <span>Sign in</span>}
+          </Link>
         </nav>
       </div>
-      {activePage === "home" && <div className="site-header-utils"><div id="home-theme-toggle-slot" /><Link className="home-sign-in" href="/account">Sign in</Link></div>}
     </header>
   );
 
@@ -110,6 +113,26 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
     <>
     <div className={`site-header-spacer${isNavDocked ? " site-header-spacer-active" : ""}`} aria-hidden="true" />
     {isNavDocked && portalReady ? createPortal(header, document.body) : header}
+    {portalReady && createPortal(
+      <nav className={`mobile-bottom-nav${isScrollSqueezed ? " is-scroll-squeezed" : ""}`} aria-label="Mobile navigation">
+        <Link href="/" aria-label="Home" aria-current={activePage === "home" ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg><span className="sr-only">Home</span>
+        </Link>
+        <Link href="/destinations" aria-label="Explore" aria-current={activePage === "explore" ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg><span className="sr-only">Explore</span>
+        </Link>
+        <Link href="/trips" aria-label="My Trips" aria-current={activePage === "trips" ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-9 4h5"/></svg><span className="sr-only">My Trips</span>
+        </Link>
+        <Link href="/contribute" aria-label="Contribute" aria-current={activePage === "contribute" ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/><path d="M5 20h14"/></svg><span className="sr-only">Contribute</span>
+        </Link>
+        <Link href={isAuthenticated ? "/dashboard" : "/account"} aria-label={isAuthenticated ? "My account" : "Sign in"} aria-current={activePage === "account" ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c.7-3.1 3.1-4.8 6.5-4.8s5.8 1.7 6.5 4.8"/></svg><span className="sr-only">{isAuthenticated ? "My account" : "Sign in"}</span>
+        </Link>
+      </nav>,
+      document.body,
+    )}
     <button
       className={`back-to-top${showBackToTop ? " back-to-top-visible" : ""}`}
       type="button"

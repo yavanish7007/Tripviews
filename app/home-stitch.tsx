@@ -1,11 +1,12 @@
 import Image from "next/image";
 import HomeCurvedGallery from "./home-curved-gallery";
+import HomeScrollMotion from "./home-scroll-motion";
 
 const guides = [
-  { slug: "kasar", name: "Kasar Devi", meta: "2,116 m · Kumaon", count: "14 places", image: "/images/stitch-home/kasar-devi-ridge.jpg", alt: "Twilight glow on the Kasar Devi mountain ridge", line: "Crank’s Ridge quiet & dusk horizons.", description: "Pine-lined ridge walks, slow cafés, and clear Trishul sunset frames.", budget: "~₹4,800 / 3d", tags: ["Uttarakhand", "Ridge walks"] },
-  { slug: "munsyari", name: "Munsyari", meta: "2,200 m · Johar", count: "11 places", image: "/images/stitch-home/munsyari-panchachuli.jpg", alt: "Panchachuli snow peaks at dawn from Munsyari", line: "Five snow peaks at first light.", description: "Khaliya Top trailheads, Sarmoli homestays, and crisp alpine dawns.", budget: "~₹6,400 / 4d", tags: ["Uttarakhand", "High Himalaya"] },
-  { slug: "jibhi", name: "Jibhi", meta: "1,600 m · Tirthan", count: "16 places", image: "/images/stitch-home/jibhi-pine-valley.jpg", alt: "Wooden riverside cottage in Jibhi valley", line: "Cedar bridges over cold water.", description: "Riverside timber stays, Jalori Pass detours, and hidden waterfalls.", budget: "~₹5,200 / 3d", tags: ["Himachal", "River stays"] },
-  { slug: "sojha", name: "Sojha", meta: "2,680 m · Seraj", count: "9 places", image: "/images/stitch-home/sojha-cedar-mist.jpg", alt: "Cedar mist along a Sojha forest trail", line: "Still meadows above the pass.", description: "Serolsar Lake forest walks, Raghupur Fort camp views, and quiet nights.", budget: "~₹4,400 / 2d", tags: ["Himachal", "Forest trails"] },
+  { slug: "kasar", name: "Kasar Devi", meta: "2,116 m · Kumaon", count: "14 places", image: "/images/home-optimized/stitch-kasar-devi-ridge.jpg", alt: "Twilight glow on the Kasar Devi mountain ridge", line: "Crank’s Ridge quiet & dusk horizons.", description: "Pine-lined ridge walks, slow cafés, and clear Trishul sunset frames.", budget: "~₹4,800 / 3d", tags: ["Uttarakhand", "Ridge walks"] },
+  { slug: "munsyari", name: "Munsyari", meta: "2,200 m · Johar", count: "11 places", image: "/images/home-optimized/stitch-munsyari-panchachuli.jpg", alt: "Panchachuli snow peaks at dawn from Munsyari", line: "Five snow peaks at first light.", description: "Khaliya Top trailheads, Sarmoli homestays, and crisp alpine dawns.", budget: "~₹6,400 / 4d", tags: ["Uttarakhand", "High Himalaya"] },
+  { slug: "jibhi", name: "Jibhi", meta: "1,600 m · Tirthan", count: "16 places", image: "/images/home-optimized/stitch-jibhi-pine-valley.jpg", alt: "Wooden riverside cottage in Jibhi valley", line: "Cedar bridges over cold water.", description: "Riverside timber stays, Jalori Pass detours, and hidden waterfalls.", budget: "~₹5,200 / 3d", tags: ["Himachal", "River stays"] },
+  { slug: "sojha", name: "Sojha", meta: "2,680 m · Seraj", count: "9 places", image: "/images/home-optimized/stitch-sojha-cedar-mist.jpg", alt: "Cedar mist along a Sojha forest trail", line: "Still meadows above the pass.", description: "Serolsar Lake forest walks, Raghupur Fort camp views, and quiet nights.", budget: "~₹4,400 / 2d", tags: ["Himachal", "Forest trails"] },
 ];
 
 const planning = [
@@ -26,6 +27,7 @@ function Mark() {
 
 export default function HomeStitch() {
   return <main className="home-stitch">
+    <HomeScrollMotion />
     <section className="hero" aria-labelledby="hero-title" data-home-story>
       <HomeCurvedGallery />
       <div className="hero-copy">
@@ -51,7 +53,7 @@ export default function HomeStitch() {
     <section className="hs-section hs-guides" id="guides" aria-labelledby="hs-guides-title">
       <div className="hs-heading"><div><span className="hs-overline">A GOOD PLACE TO BEGIN</span><h2 id="hs-guides-title">Initial destination guides</h2><p>Four mountain bases with verified access notes, rough daily budgets, and creator-tested viewpoints.</p></div><a className="hs-text-link" href="/destinations">Explore all guides <span>↗</span></a></div>
       <div className="hs-guides-grid">{guides.map((guide, index) => <a key={guide.slug} className="hs-guide-card" href={`/destinations/${guide.slug}`}>
-        <div className="hs-guide-image"><Image src={guide.image} alt={guide.alt} width={1200} height={800} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 44vw, 25vw"/><span className="hs-guide-index">0{index + 1}</span><span className="hs-guide-count">{guide.count}</span></div>
+        <div className="hs-guide-image"><Image src={guide.image} alt={guide.alt} width={1200} height={800} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 44vw, 25vw"/><span className="hs-guide-specular" aria-hidden="true"/><span className="hs-guide-index">0{index + 1}</span><span className="hs-guide-count">{guide.count}</span></div>
         <div className="hs-guide-content"><div className="hs-guide-topline"><span>{guide.meta}</span><span>LAST CHECKED · NOV 2026</span></div><h3>{guide.name}</h3><p className="hs-guide-line">{guide.line}</p><p className="hs-guide-description">{guide.description}</p><div className="hs-guide-bottom"><div className="hs-tags">{guide.tags.map(tag => <span key={tag}>{tag}</span>)}</div><strong>{guide.budget}</strong></div></div>
       </a>)}</div>
     </section>
@@ -62,7 +64,7 @@ export default function HomeStitch() {
     </section>
 
     <section className="hs-film" aria-labelledby="hs-film-title">
-      <div className="hs-film-photo"><Image src="/images/stitch-home/sojha-cedar-mist.jpg" alt="Misty cedar trees along a mountain trail in Sojha" width={1600} height={1100} sizes="(max-width: 800px) 100vw, 52vw"/></div>
+      <div className="hs-film-photo"><Image src="/images/home-optimized/stitch-sojha-cedar-mist.jpg" alt="Misty cedar trees along a mountain trail in Sojha" width={1600} height={1100} sizes="(max-width: 800px) 100vw, 52vw"/></div>
       <div className="hs-film-copy"><span className="hs-overline">FOR TRAVEL CREATORS</span><h2 id="hs-film-title">Filming notes<br/>with clear credit.</h2><p>Share exact sunrise windows, tripod-friendly pullouts, and local access tips. Approved contributions carry your name and handle right on the place guide.</p><div><a className="hs-button-light" href="/contribute">Submit a spot <span>↗</span></a><a className="hs-button-quiet" href="/about">Review guidelines</a></div></div>
     </section>
 

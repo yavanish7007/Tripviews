@@ -110,6 +110,6 @@ export default function ThemeToggle() {
     </button>
   );
 
-  const mountTarget = typeof document === "undefined" ? null : pathname === "/" ? document.getElementById("home-theme-toggle-slot") : document.body;
+  const mountTarget = typeof document === "undefined" ? null : document.body;
   return portalReady && mountTarget ? createPortal(button, mountTarget) : null;
 }

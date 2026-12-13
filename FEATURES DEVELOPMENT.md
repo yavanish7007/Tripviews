@@ -1,5 +1,33 @@
 # TripViews Feature Development
 
+## Home section scroll and hover motion — 2026-12-13
+
+- **Data and roles:** public bundled destination photos and static copy; no user-specific data or role behavior.
+- **Trust boundary / abuse:** presentation-only observers and pointer coordinates, clamped to each card. No new input, API, persistence, authorization, server, database or storage surface.
+- **Controls:** staggered opacity/transform reveals for guide, planning and steps cards (420ms cubic-bezier(.16,1,.3,1)); desktop pointer tilt/lift (280ms cubic-bezier(.2,0,0,1)) plus a transform/opacity-only specular overlay; scroll-linked image translation/depth and copy fade in the filming banner. Reduced motion and mobile skip this motion. No animated layout properties or new `will-change`.
+- **Costs/services:** reuses GSAP/ScrollTrigger and browser IntersectionObserver; no new dependency, paid service or WebGL.
+- **Focused checks:** `pnpm typecheck` and `git diff --check` pass; Chrome DevTools at 1920×1080 confirms all guide/planning/step cards reveal, reduced motion leaves them fully visible/static, document width stays within the viewport, and the browser console has no errors. Scroll trace reports no scroll-time slow frames; one-time GSAP/Lenis setup reflow fell from 119ms to 57ms after removing the redundant refresh and combining nine triggers into three timelines. The remaining reflow is in initialization, not the scrolling animation.
+- **Review gate:** Home only; wait for owner feedback before extending these effects elsewhere.
+
+## Shared navigation, mobile dock, and Home theme/performance polish — 2026-12-13
+
+- **Data and roles:** existing public route links and the visitor's `tripviews-theme` local preference only; no account data, roles, API or persistence service involved.
+- **Trust boundary / abuse:** static navigation, local theme choice and CSS-only color changes. No new input, server, database, storage or authorization surface.
+- **Controls:** the shared desktop nav docks at the top after a short scroll and scales down once, without scroll-by-scroll React updates. Phones get a fixed safe-area-aware bottom navigation; the Home header keeps its theme/sign-in controls. Home now provides a matching light palette as well as the existing dark palette. Desktop Lenis uses a more responsive interpolation; the mobile CSS 3D ring shows eight cards and eagerly loads only its first four image instances.
+- **Costs/services:** no new dependency or paid service; Context7 checked current Lenis tuning guidance.
+- **Focused checks:** Playwright checked theme response and toggle availability across all 13 routes, clicked the toggle on Home and Explore, checked desktop dock/squeeze at scrollY 240, and checked phone nav/gallery bounds and horizontal overflow. `pnpm typecheck` and `git diff --check` are required before handoff. Chrome DevTools performance capture did not stay attached to the app tab; do not claim a frame-time pass from that capture.
+- **Review gate:** shared chrome and Home polish only; await owner review before any other screen design changes.
+
+## Home desktop scroll motion — 2026-12-13
+
+- **Data and roles:** existing public local destination photos only; no user-specific data or roles.
+- **Trust boundary / abuse:** presentation-only scroll and transform work. No new input, API, persistence, authorization, server, database or storage surface.
+- **Controls:** Home-only Lenis and GSAP ScrollTrigger synchronization; transform/opacity-only hero fade/lift, 42px maximum photo-ring parallax, and shallow 3D arc on the caption plus four photos. Scroll-zero state is identity. Reduced motion disables all Home effects. Mobile retains native scrolling and a static strip. No WebGL, blur or explicit `will-change`.
+- **Desktop fit follow-up:** hero ring radius uses `min(760px, 40vw)` with a matched responsive ring depth, keeping the rotating cards centered and inside the browser frame.
+- **Services/costs:** `motion` installed as requested; `gsap` and `lenis` were already present. No paid service; no React Three Fiber packages were needed.
+- **Focused checks:** `pnpm typecheck`; Playwright at 1920×1080 and page scroll 0%, 25%, 50%; intermediate arc transforms; no horizontal overflow; reduced-motion state; fresh-load console errors. Remaining risk: rendering/performance varies across browsers and older desktop GPUs.
+- **Review gate:** Home only; wait for owner feedback before applying motion elsewhere.
+
 ## Home hero circular rotation — 2026-12-13
 
 - **Data and roles:** uses the existing public bundled destination photos; the decorative ring is `aria-hidden` and has no separate user/account role.

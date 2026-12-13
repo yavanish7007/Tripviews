@@ -1,10 +1,10 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. Home now pairs the earlier hero and fixed, slow-rotating image ring with the new Stitch-based sections below. The ring does not respond to scroll and stops for reduced motion. This Home update is pushed on `codex/next-security-upgrade` for owner review; no PR or production deployment. Before any future Home animation work, ask the owner how they want it to behave. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and personal/admin pages clearly demo-only. Home pairs the restored hero/ring and Stitch sections with desktop Lenis/ScrollTrigger, a shallow CSS 3D strip, hero-copy fade/lift, restrained ring parallax, staggered guide/planning/steps reveals, destination-card pointer tilt/lift/specular, and a filming banner reveal. Sign in is a plain inactive desktop nav item and receives the selected capsule only on its active route; that slot supports a My account icon when authenticated. Desktop nav briefly squeezes during scroll, then restores. The five-icon mobile dock includes Sign in, and the theme button stays fixed and reachable. Home follows the saved light/dark theme; reduced motion is respected. Ready for owner review; no PR or production deployment. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected, so navigation is currently signed-out.
 
 ## Immediate next steps
 
-0. Review the restored Home hero and preserved Stitch sections at `http://localhost:3000/` and give feedback before additional Home work. Ask the owner for the desired behavior before changing Home animation or scroll motion.
+0. Review Home at `http://localhost:3000/`, including theme toggle after scroll, desktop nav settle behavior, and the five-icon mobile dock; give feedback before more Home work.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
@@ -69,6 +69,7 @@
 - [ ] Decide distance-based pricing and multi-person/per-person estimate behavior.
 - [ ] Decide safe, revocable share-link lifetime/audience and response fields.
 - [ ] Define PDF fields and default exclusions for private notes/account data; specify token entropy, link expiry/revocation, permitted shared fields, and server/RLS allow/deny behavior before implementation.
+- [x] Home release candidate: full Home UI, motion, responsive navigation/theme and optimized photos prepared on `codex/next-security-upgrade`; validate and push Vercel Preview. Production promotion still needs explicit owner approval.
 - [ ] Accessibility, mobile-device and security-focused checks for each implemented control.
 - [ ] India-specific privacy/legal owner review before collection or public launch.
 

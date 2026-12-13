@@ -1,12 +1,12 @@
 # TripViews
 
-**Current review:** Home now combines the earlier “Find your next view from here” hero with a slow, fixed-position 3D photo ring and the new Stitch-based sections below. The ring rotation is independent of scroll and respects reduced motion. Install with `pnpm install`, then run `pnpm dev`. This Home update awaits owner feedback on `codex/next-security-upgrade`; no production deployment.
+**Current review:** Home combines the restored hero/ring and Stitch-based sections. Desktop uses Home-only Lenis + GSAP ScrollTrigger, a shallow CSS 3D image strip, subtle hero-copy fade/lift and photo-ring parallax, staggered section-card reveals, destination-card hover tilt/lift, and a filming-banner reveal. Sign in is a plain inactive item inside the desktop nav and receives the same selected capsule only when its route is active; an authenticated user will see a My account icon in that slot. The desktop nav docks after scrolling, squeezes only while scrolling, and restores after settling. Phones use a five-icon bottom dock with Sign in, while the theme button stays fixed at the top. Authentication is not connected yet, so the current nav remains in signed-out mode. Run `pnpm install` then `pnpm dev`. Home awaits owner feedback; no production deployment.
 
 **Travel discovery and trip planning for travelers and creators.**
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** UI-first sequencing is approved: prototype planned screens with clearly labeled demo content, then move into backend integration. Home keeps the prior headline/search hero and fixed-position, slow rotating image ring; its destination, planning, creator, steps and footer sections use the new Stitch-based layout. The ring pauses offscreen and under reduced-motion preferences and does not shift with scroll. Other routes retain their approved prototypes and existing shared motion behavior. Contribution and creator status screens remain non-persistent. The dashboard uses sample data only. Explore's carousel remains an Explore-only visual experiment. The Super Admin `/admin` overview is a responsive demo-only prototype; stop for owner review before `/admin/review`. No account, admin workflow, database or storage is connected; `/admin` is not protected and is not suitable for real admin data or production use.
+> **Project status:** UI-first sequencing is approved: prototype planned screens with clearly labeled demo content, then move into backend integration. Home keeps its restored hero/ring and Stitch sections. Desktop Lenis/ScrollTrigger adds the scroll-curved lower photo strip, slight hero-copy fade/lift and restrained ring parallax. Reduced motion disables all Home motion; mobile retains native scrolling and a static strip. Other routes retain their approved prototypes and existing shared motion behavior. Contribution and creator status screens remain non-persistent. The dashboard uses sample data only. Explore's carousel remains an Explore-only visual experiment. The Super Admin `/admin` overview is a responsive demo-only prototype; stop for owner review before `/admin/review`. No account, admin workflow, database or storage is connected; `/admin` is not protected and is not suitable for real admin data or production use.
 
 ## Current Vercel deployment
 
@@ -322,3 +322,7 @@ You do not need to master every tool before contributing. A useful order is:
 ### Rotating Home and Explore galleries — deployed for testing (2026-11-29)
 
 Both hero galleries now use a shared fixed-frame/centered-ring component. The Home ring no longer receives scroll-based position/scale changes or pointer-follow tilt; the visible card angles remain fixed and only the inner ring rotates. The code is on GitHub `main` and deployed for testing at https://tripviews.vercel.app/; protected branch Preview: https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/.
+
+### Home release candidate (2026-12-13)
+
+Home currently defaults to dark mode for first-time visitors and preserves a user's saved light/dark preference. Photos use optimized versions of the same gallery assets and CSS sizing, preventing the production CSP from stripping `next/image` fill positioning. The release candidate is scoped to the `codex/next-security-upgrade` Vercel Preview; the production alias is unchanged pending explicit owner approval. Run locally with `pnpm dev` and open `http://localhost:3000/`.

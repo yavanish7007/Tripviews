@@ -10,7 +10,7 @@ const HOME_GALLERY = {
   curveDirection: "outward" as "inward" | "outward",
   radius: { desktop: 760, tablet: 520, mobile: 360 },
   perspective: 1400,
-  minimumRingCount: { desktop: 16, tablet: 16, mobile: 12 },
+  minimumRingCount: { desktop: 16, tablet: 16, mobile: 8 },
   driftSeconds: 78,
 };
 
@@ -22,6 +22,13 @@ const ringCounts = {
   desktop: ringCountAtLeast(HOME_GALLERY.minimumRingCount.desktop),
   tablet: ringCountAtLeast(HOME_GALLERY.minimumRingCount.tablet),
   mobile: ringCountAtLeast(HOME_GALLERY.minimumRingCount.mobile),
+};
+
+const homeGalleryImages: Record<string, string> = {
+  kasar: "/images/home-optimized/kasar.jpg",
+  munsyari: "/images/home-optimized/munsyari.jpg",
+  jibhi: "/images/home-optimized/jibhi.jpg",
+  sojha: "/images/home-optimized/sojha.jpg",
 };
 
 function angleSlots(count: number) {
@@ -106,7 +113,7 @@ export default function HomeCurvedGallery() {
               key={`${place.slug}-${index}`}
             >
               <span className="home-gallery-face" data-home-gallery-face>
-                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={75} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
+                <Image src={homeGalleryImages[place.slug] ?? place.image} alt="" width={1200} height={1600} sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={75} preload={isCenter} loading={index < 4 ? "eager" : "lazy"} />
               </span>
             </div>
           );
