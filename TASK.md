@@ -1,10 +1,10 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. Home is now a static Stitch-based rebuild in this worktree and awaits owner feedback. The Home route no longer renders its earlier curved gallery/scroll effect. The uncommitted rebuild is not pushed or deployed. Next.js 16.5.0 security work is pushed on `codex/next-security-upgrade` at `ded2d88`. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. Home now pairs the earlier hero and fixed, slow-rotating image ring with the new Stitch-based sections below. The ring does not respond to scroll and stops for reduced motion. This Home update is pushed on `codex/next-security-upgrade` for owner review; no PR or production deployment. Before any future Home animation work, ask the owner how they want it to behave. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
 
 ## Immediate next steps
 
-0. Review the static Home rebuild locally at `http://localhost:3000/` and give feedback before any further Home or other-screen changes. The Vercel Home gallery update is earlier work, not this uncommitted rebuild.
+0. Review the restored Home hero and preserved Stitch sections at `http://localhost:3000/` and give feedback before additional Home work. Ask the owner for the desired behavior before changing Home animation or scroll motion.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.

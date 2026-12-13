@@ -1,12 +1,12 @@
 # TripViews
 
-**Current review:** Home is rebuilt as a static, full-width Stitch-based page and awaits owner feedback. The Home-only code is not committed or pushed yet. Run `pnpm install`, then `pnpm dev` for local review. Next.js 16.5.0 security work and earlier Home motion work are already on `codex/next-security-upgrade` at `ded2d88`; this rebuild has not been deployed.
+**Current review:** Home now combines the earlier “Find your next view from here” hero with a slow, fixed-position 3D photo ring and the new Stitch-based sections below. The ring rotation is independent of scroll and respects reduced motion. Install with `pnpm install`, then run `pnpm dev`. This Home update awaits owner feedback on `codex/next-security-upgrade`; no production deployment.
 
 **Travel discovery and trip planning for travelers and creators.**
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.
 
-> **Project status:** UI-first sequencing is approved: prototype planned screens with clearly labeled demo content, then move into backend integration. Home is currently being rebuilt from Stitch as a static page for owner review; the earlier curved gallery and scroll-focus effect are removed from the Home route for this pass. Other routes retain their approved prototypes and existing shared motion behavior. Contribution and creator status screens remain non-persistent. The dashboard uses sample data only. Explore's carousel remains an Explore-only visual experiment. The Super Admin `/admin` overview is a responsive demo-only prototype; stop for owner review before `/admin/review`. No account, admin workflow, database or storage is connected; `/admin` is not protected and is not suitable for real admin data or production use.
+> **Project status:** UI-first sequencing is approved: prototype planned screens with clearly labeled demo content, then move into backend integration. Home keeps the prior headline/search hero and fixed-position, slow rotating image ring; its destination, planning, creator, steps and footer sections use the new Stitch-based layout. The ring pauses offscreen and under reduced-motion preferences and does not shift with scroll. Other routes retain their approved prototypes and existing shared motion behavior. Contribution and creator status screens remain non-persistent. The dashboard uses sample data only. Explore's carousel remains an Explore-only visual experiment. The Super Admin `/admin` overview is a responsive demo-only prototype; stop for owner review before `/admin/review`. No account, admin workflow, database or storage is connected; `/admin` is not protected and is not suitable for real admin data or production use.
 
 ## Current Vercel deployment
 

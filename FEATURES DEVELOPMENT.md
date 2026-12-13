@@ -1,5 +1,14 @@
 # TripViews Feature Development
 
+## Home hero circular rotation — 2026-12-13
+
+- **Data and roles:** uses the existing public bundled destination photos; the decorative ring is `aria-hidden` and has no separate user/account role.
+- **Trust boundary / abuse:** no new user input beyond existing bounded destination search; no API, writes, sharing, upload or persistence.
+- **Controls:** CSS perspective/transform only. Rotate at a fixed 78-second rate independent of page scroll. Pause when not visible or tab-hidden; stop under `prefers-reduced-motion`. Existing security headers remain in place; angles are set in CSS rather than inline styles.
+- **Server/database/storage and rate limits/costs:** unchanged; no new external service or dependency.
+- **Focused checks:** typecheck/build; desktop/mobile viewports; ring transform changes with time, does not receive scroll-linked motion, and stops under reduced-motion; inspect console and horizontal overflow.
+- **Review gate:** owner reviews Home only. Ask the owner how future Home animation or scroll motion should behave before implementing it.
+
 ## Static Stitch Home rebuild — 2026-12-05
 
 - **Data and roles:** public static demo content and bundled local photos; no user-specific data or privileged role.

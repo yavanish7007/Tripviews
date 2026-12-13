@@ -1,5 +1,13 @@
 # TripViews Work Update
 
+## 2026-12-13 — Restore the Home hero
+
+- Replaced only the Home hero with the prior “Find your next view from here” heading, search and fixed-position circular photo ring. Preserved the new image strip and all new sections below it.
+- The ring rotates continuously at its existing 78-second pace, without scroll-linked movement. It pauses when offscreen or the tab is hidden and stops when `prefers-reduced-motion` is enabled. Removed inline ring-position styles in favor of CSS angle rules to keep CSP behavior consistent; aligned image quality with the installed Next config and added the TripViews brand icon to avoid the default favicon 404.
+- **Data/security:** public local destination photos and existing bounded search only; no roles, APIs, database/storage, user data or writes changed. No rate limits or service costs added.
+- **Checks:** Playwright checked desktop (1920×1080, 1440×900) and mobile (390px), verified the ring transform changes over time and remains independent of scroll, no horizontal overflow, and reduced motion disables animation. Fresh load has 0 console errors/warnings. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review:** Home only; wait for feedback before the next screen. Commit/push status to be recorded at handoff.
+
 ## 2026-12-05 — Home gallery scroll focus
 
 - Added one restrained depth cue to the centered curved gallery. Scrolling pauses the idle rotation, brings the center image slightly forward, and lets outer images recede and soften. Depth is reduced on smaller screens; the existing reduced-motion path stays static.

@@ -667,3 +667,14 @@ Append one entry per work session. Record the model exactly as shown in the tool
 - **Review state:** Home only; awaits owner feedback at DEV `http://localhost:3000/`. No other screen started.
 - **GitHub:** pushed at `3981f59` to `codex/next-security-upgrade`; no PR or deployment.
 - **Next handoff:** owner reviews the three viewport screenshots and local page, then provides Home feedback; wait before any other screen.
+
+### 2026-12-13 — Restore the Home hero with fixed rotation
+
+- **Tool/model:** Codex desktop; model name not surfaced by runtime; PowerShell, Playwright MCP, pnpm. Existing React/CSS implementation was reused; no new library API was introduced.
+- **Why:** owner preferred the former Vercel Home hero shown in the attachment, asked to preserve the newly rebuilt sections below it, and specified that the carousel should rotate in a fixed position.
+- **Changed files:** `app/home-stitch.tsx`, `app/home-curved-gallery.tsx`, `app/globals.css`, new `app/icon.svg`, `README.md`, `MEMORY.md`, `TASK.md`, `WORK UPDATE.md`, `FEATURES DEVELOPMENT.md`, this log, and viewport screenshots under `artifacts/`.
+- **Rationale:** use the old headline/search composition and a 78-second CSS 3D Y-axis rotation independent of scroll; pause offscreen/hidden, and respect reduced-motion. Replace inline angle styles with CSS rules to avoid inline-style CSP violations. Keep the Stitch destination strip and all new sections below the hero.
+- **Checks:** Playwright at 1920×1080, 1440×900 and 390×844; confirmed rotation transform changes across samples and the ring does not use scroll-linked movement; reduced-motion emulation yields `animation: none`; mobile document width is within viewport. Fresh reload has no console errors/warnings. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review state:** Home only; await owner feedback before changing another screen. The owner specified this rotation behavior; ask for direction before any future Home animation or scroll-motion work.
+- **GitHub:** not yet committed/pushed at time of this note; no PR or deployment.
+- **Next handoff:** owner reviews the updated Home hero and confirms whether further changes are needed.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HomeCurvedGallery from "./home-curved-gallery";
 
 const guides = [
   { slug: "kasar", name: "Kasar Devi", meta: "2,116 m · Kumaon", count: "14 places", image: "/images/stitch-home/kasar-devi-ridge.jpg", alt: "Twilight glow on the Kasar Devi mountain ridge", line: "Crank’s Ridge quiet & dusk horizons.", description: "Pine-lined ridge walks, slow cafés, and clear Trishul sunset frames.", budget: "~₹4,800 / 3d", tags: ["Uttarakhand", "Ridge walks"] },
@@ -25,17 +26,21 @@ function Mark() {
 
 export default function HomeStitch() {
   return <main className="home-stitch">
-    <section className="hs-hero" aria-labelledby="hs-title">
-      <div className="hs-hero-inner">
-        <span className="hs-overline">FIELD GUIDES · UTTARAKHAND & HIMACHAL</span>
-        <h1 id="hs-title">Quiet ridges, practical plans.</h1>
-        <p className="hs-subline">Where cedar mist meets morning light above the valley.</p>
-        <p className="hs-intro">Curated mountain guides, honest bus and road costs, and creator-tested filming spots across Uttarakhand and Himachal.</p>
-        <form className="hs-search" action="/destinations" method="get" role="search">
-          <span aria-hidden="true" className="hs-search-icon">⌕</span><label className="sr-only" htmlFor="hs-search">Search destinations</label><input id="hs-search" name="q" placeholder="Search Kasar, Munsyari, Jibhi, Sojha..." maxLength={60}/><button type="submit">Explore <span aria-hidden="true">↗</span></button>
+    <section className="hero" aria-labelledby="hero-title" data-home-story>
+      <HomeCurvedGallery />
+      <div className="hero-copy">
+        <p className="eyebrow hero-eyebrow"><span />A little closer to the mountains</p>
+        <h1 id="hero-title">Find your next<br/><em>view from here.</em></h1>
+        <p className="hero-description">Local places, practical details, and ideas worth taking the long way for.</p>
+        <form className="search-form" action="/destinations" method="get" role="search">
+          <label className="sr-only" htmlFor="destination-search">Search destinations or places</label>
+          <span className="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg></span>
+          <input id="destination-search" name="q" type="search" placeholder="Where would you like to go?" autoComplete="off" maxLength={60}/>
+          <button type="submit" aria-label="Search destinations" title="Search destinations"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg></button>
         </form>
-        <div className="hs-chips" aria-label="Popular destinations">{["All guides", "Kasar Devi", "Munsyari", "Jibhi", "Sojha"].map((name, i) => <a key={name} className={i === 0 ? "is-active" : ""} href={i === 0 ? "/destinations" : `/destinations?destination=${encodeURIComponent(name.toLowerCase())}`}>{name}</a>)}</div>
+        <div className="hero-footnote"><span className="footnote-dot"/>Starting with Kasar, Munsyari, Jibhi &amp; Sojha</div>
       </div>
+      <a className="scroll-cue" href="#guides" aria-label="Scroll to destination guides"><span/>Scroll to explore</a>
     </section>
 
     <section className="hs-strip" aria-label="A few mountain places to begin">

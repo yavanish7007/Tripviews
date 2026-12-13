@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { DESTINATIONS } from "./destinations/destination-data";
 import DestinationRingMotion from "./destination-ring-motion";
 
@@ -33,10 +33,47 @@ function angleSlots(count: number) {
 const slots = angleSlots(ringCounts.desktop);
 
 export default function HomeCurvedGallery() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const sign = HOME_GALLERY.curveDirection === "inward" ? 1 : -1;
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let isVisible = false;
+    const updateMotion = () => {
+      stage.classList.toggle("is-drifting", isVisible && !document.hidden && !motionPreference.matches);
+    };
+    const observer = typeof IntersectionObserver === "undefined"
+      ? undefined
+      : new IntersectionObserver(([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        updateMotion();
+      }, { threshold: 0.01 });
+
+    if (observer) observer.observe(stage);
+    else {
+      isVisible = true;
+      updateMotion();
+    }
+    const onVisibilityChange = () => updateMotion();
+    const onMotionPreferenceChange = () => updateMotion();
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    motionPreference.addEventListener("change", onMotionPreferenceChange);
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      motionPreference.removeEventListener("change", onMotionPreferenceChange);
+      stage.classList.remove("is-drifting", "is-drift-paused", "is-scroll-active");
+    };
+  }, []);
+
   return (
     <div
       className="home-gallery-stage"
+      ref={stageRef}
       data-home-gallery
       data-curve-direction={HOME_GALLERY.curveDirection}
       data-radius={HOME_GALLERY.radius.desktop}
@@ -46,7 +83,6 @@ export default function HomeCurvedGallery() {
       data-tablet-count={ringCounts.tablet}
       data-mobile-count={ringCounts.mobile}
       aria-hidden="true"
-      style={{ "--gallery-drift-duration": `${HOME_GALLERY.driftSeconds}s` } as CSSProperties}
     >
       <DestinationRingMotion frameClassName="home-gallery-depth" ringClassName="home-gallery-ring" marker="home">
         {slots.map((slot, index) => {
@@ -68,13 +104,9 @@ export default function HomeCurvedGallery() {
               data-mobile-hidden={index >= ringCounts.mobile ? "true" : undefined}
               data-home-center={isCenter ? "true" : undefined}
               key={`${place.slug}-${index}`}
-              style={{
-                "--initial-angle": `${desktopAngle}deg`,
-                "--card-blur": "0px",
-              } as CSSProperties}
             >
               <span className="home-gallery-face" data-home-gallery-face>
-                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={72} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
+                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={75} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
               </span>
             </div>
           );

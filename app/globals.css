@@ -3617,6 +3617,36 @@ html.scroll-motion-ready [data-scroll-reveal] {
 @media (min-width: 1025px) {
   .home-gallery-card { width: clamp(190px, 11vw, 218px); height: clamp(260px, 21vw, 322px); }
 }
+/* Stable gallery angles are CSS-driven so the hero does not rely on inline styles. */
+.home-gallery-ring > .home-gallery-card:nth-child(1) { --initial-angle: 0deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(2) { --initial-angle: -22.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(3) { --initial-angle: 22.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(4) { --initial-angle: -45deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(5) { --initial-angle: 45deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(6) { --initial-angle: -67.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(7) { --initial-angle: 67.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(8) { --initial-angle: -90deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(9) { --initial-angle: 90deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(10) { --initial-angle: -112.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(11) { --initial-angle: 112.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(12) { --initial-angle: -135deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(13) { --initial-angle: 135deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(14) { --initial-angle: -157.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(15) { --initial-angle: 157.5deg; }
+.home-gallery-ring > .home-gallery-card:nth-child(16) { --initial-angle: -180deg; }
+@media (max-width: 680px) {
+  .home-gallery-ring > .home-gallery-card:nth-child(2) { --initial-angle: -30deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(3) { --initial-angle: 30deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(4) { --initial-angle: -60deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(5) { --initial-angle: 60deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(6) { --initial-angle: -90deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(7) { --initial-angle: 90deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(8) { --initial-angle: -120deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(9) { --initial-angle: 120deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(10) { --initial-angle: -150deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(11) { --initial-angle: 150deg; }
+  .home-gallery-ring > .home-gallery-card:nth-child(12) { --initial-angle: -180deg; }
+}
 /* The Home gallery is an image-only moving backdrop; avoid a separate animated sheen on every card. */
 .home-gallery-face::after { content: none; animation: none; }
 @media (max-width: 760px) {
