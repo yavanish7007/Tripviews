@@ -2,13 +2,17 @@ import { connection } from "next/server";
 import Image from "next/image";
 import FieldNotesPreview from "./field-notes-preview";
 import HomeCurvedGallery from "./home-curved-gallery";
+import HomeThreeGallery from "./home-three-gallery";
+import HomeScrollRig from "./home-scroll-rig";
 import MotionHydrationSignal from "./motion-hydration-signal";
 import { DESTINATIONS } from "./destinations/destination-data";
 
 function revealLetters(text: string, prefix: string) {
-  return Array.from(text, (letter, index) => letter === " "
-    ? " "
-    : <span className="home-motion-letter" key={`${prefix}-${index}`} aria-hidden="true">{letter}</span>);
+  return text.split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word)
+    ? word
+    : <span className="home-motion-word" key={`${prefix}-word-${wordIndex}`}>{Array.from(word, (letter, index) => (
+      <span className="home-motion-letter" key={`${prefix}-${wordIndex}-${index}`} aria-hidden="true">{letter}</span>
+    ))}</span>);
 }
 
 export default async function HomePage() {
@@ -17,24 +21,30 @@ export default async function HomePage() {
   return (
     <>
       <main>
-        <section className="hero" aria-labelledby="hero-title" data-home-story>
+        <section className="hero home-stitch-hero" aria-labelledby="hero-title" data-home-story>
           <HomeCurvedGallery />
+          <HomeThreeGallery />
+          <HomeScrollRig />
           <div className="hero-copy" data-scroll-reveal="depth">
-            <p className="eyebrow hero-eyebrow"><span /> A little closer to the mountains</p>
-            <h1 id="hero-title" data-home-letter-reveal aria-label="Find your next view from here."><span className="home-motion-line" aria-hidden="true">{revealLetters("Find your next", "hero-one")}</span><br /><em className="home-motion-line" aria-hidden="true">{revealLetters("view from here.", "hero-two")}</em></h1>
+            <h1 id="hero-title" data-home-letter-reveal aria-label="Quiet ridges, practical plans."><span className="home-motion-line" aria-hidden="true">{revealLetters("Quiet ridges, practical plans.", "hero-one")}</span></h1>
+            <p className="hero-tagline">Where cedar mist meets morning light above the valley.</p>
             <p className="hero-description">
-              Local places, practical details, and ideas worth taking the long way for.
+              Curated mountain guides, honest bus and road costs, and creator-tested filming spots across Uttarakhand and Himachal.
             </p>
             <form className="search-form" action="/destinations" method="get" role="search">
-              <label className="sr-only" htmlFor="destination-search">Search destinations or places</label>
+              <label className="sr-only" htmlFor="destination-search">Search destinations</label>
               <span className="search-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
               </span>
-              <input id="destination-search" name="q" type="search" placeholder="Where would you like to go?" autoComplete="off" maxLength={60} />
-              <button type="submit" aria-label="Search destinations" title="Search destinations">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
-              </button>
+              <input id="destination-search" name="q" type="search" placeholder="Search Kasar, Munsyari, Jibhi, Sojha..." autoComplete="off" maxLength={60} />
+              <button type="submit" aria-label="Explore destinations" title="Explore destinations">Explore</button>
             </form>
+            <nav className="home-destination-chips" aria-label="Featured destinations">
+              <a className="home-chip-active" href="/destinations">All guides</a>
+              {DESTINATIONS.map((destination) => (
+                <a key={destination.slug} href={`/destinations?destination=${encodeURIComponent(destination.name.toLowerCase())}`}>{destination.name}</a>
+              ))}
+            </nav>
             <div className="hero-footnote">
               <span className="footnote-dot" /> Starting with Kasar, Munsyari, Jibhi &amp; Sojha
             </div>

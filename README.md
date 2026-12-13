@@ -1,5 +1,7 @@
 # TripViews
 
+**Current local review:** The Stitch Home refresh is implemented and awaiting owner feedback. It uses the Obsidian Glass & Slate system, a desktop 3D scroll gallery, a short-window desktop fit, and a CSS gallery fallback on phones. Run `pnpm install` and `pnpm dev`; Home screenshots are `home-desktop-1280.png`, `home-desktop-compact-after.png`, and `home-mobile-390.png`. No other screen has been started in this review pass.
+
 **Travel discovery and trip planning for travelers and creators.**
 
 TripViews helps people find practical information about places, save travel and filming inspiration, and turn saved places into a simple trip plan.

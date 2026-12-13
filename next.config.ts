@@ -15,6 +15,7 @@ const privateLanOrigins = Object.values(networkInterfaces())
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   allowedDevOrigins: privateLanOrigins,
 };
 

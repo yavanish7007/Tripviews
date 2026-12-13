@@ -1,14 +1,14 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. The Stitch Home redesign is implemented locally and awaiting owner review; stop here before starting another screen. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
 
 ## Immediate next steps
 
-0. Review the deployed Home and Explore rotating-ring update at https://tripviews.vercel.app/; protected branch Preview: https://tripviews-git-codex-home-gallery-preview-ash-c1b1.vercel.app/ (Explore at `/destinations`). Verify it stays centered and rotates only around its own center on desktop, tablet and phone, including reduced motion. Ask for visual feedback before further changes. Vercel project protection is `all_except_custom_domains`; check access before broad sharing.
+0. Review the local Stitch Home redesign at `http://localhost:3000/` using `home-desktop-1280.png` and `home-mobile-390.png`; it includes a desktop Three.js gallery, mobile CSS fallback, GSAP ScrollTrigger camera movement and Lenis. Build, typecheck and scroll trace are complete. Home only; wait for owner feedback before any other screen. A security upgrade prompt for installed Next.js 16.4.1 remains for owner decision.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
-4. Review the borderless Home hero, its top/bottom edge blend, and outward image-only gallery with scroll-linked depth on desktop, tablet and phone, in both themes, and confirm reduced motion.
+4. Review the refreshed Stitch Home at desktop and phone widths, both themes, and reduced motion; verify story, gallery and scroll motion before approving the Home gate.
 5. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 6. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
@@ -22,7 +22,7 @@
 - [x] Home responsive visual prototype; reviewed in conversation.
 - [ ] Review `/admin` overview demo on DMT and both themes. It contains only static sample data, does not save or perform administrative actions, and is not protected.
 - [ ] After `/admin` approval, build and review `/admin/review` as a separate screen.
-- [ ] Review the borderless Home hero edge blend, gallery and scroll-linked depth pass on DMT, both themes and reduced motion.
+- [ ] Owner review the Stitch Home refresh: 1280px/390px screenshots, reduced-motion check, desktop 3D canvas, phone CSS fallback, scroll trace. No next screen before approval.
 - [x] Home Instagram field-notes preview; non-saving, with optional preview, consent-gated submit, celebratory confirmation, and clear/reset.
 - [x] Explore responsive visual prototype, static search and multi-tag filters; reviewed in conversation.
 - [x] Destination guide template exists for the four initial destinations; later owner-directed iterations led to the approved Place detail plan.

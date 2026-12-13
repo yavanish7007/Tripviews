@@ -74,7 +74,7 @@ export default function HomeCurvedGallery() {
               } as CSSProperties}
             >
               <span className="home-gallery-face" data-home-gallery-face>
-                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={72} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
+                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={75} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
               </span>
             </div>
           );
