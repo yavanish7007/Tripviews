@@ -569,3 +569,47 @@ The current Home page is a visual prototype. It does not implement authenticatio
 - `npm run typecheck` passed; `npm run build` passed; `git diff --check` passed. `npm run lint` is unavailable because `package.json` has no lint script. The Next dev server reports ready at `http://localhost:3000`, but the in-session browser and HTTP check could not reach this host, so visual review is pending.
 - GitHub status: uncommitted and not pushed, per the owner's request to review locally first.
 - Next handoff: owner reviews Home and Explore on localhost, including tablet/phone and reduced motion. Apply requested changes, then commit and push only after approval.
+## 2026-12-05 — Static Stitch Home rebuild
+
+- Replaced the Home route with the Stitch-structured static page, including full-width hero, caption plus four-photo strip, destination guides, practical planning cards, creator banner, steps and grouped footer. The attached screenshots were old-UI references only; no old screenshot image was used in the design. The Stitch project screen list did not contain those images as screen entries.
+- Kept Obsidian Glass & Slate colors and fonts. No 3D or scroll animation is present on Home. A remote banner image required Stitch authentication, so the banner uses the locally extracted Sojha photo to avoid a broken image.
+- **Data/security:** static display-only links and public bundled images; no user data, roles, APIs, database, storage, writes, auth boundary, or paid services added. No new abuse surface or rate limit/cost exposure. Main remaining risk is visual difference from the Stitch screenshot, which the MCP did not provide; reviewed against downloaded Stitch HTML and assets instead.
+- **Checks:** Playwright screenshots at 1920×1080, 1440×900, and 390×844; scrolled through all seven Home sections; checked document width and images. Fresh Home load has zero browser errors/warnings; full-page screenshot produced one LCP advisory during capture. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
+- **Review/GitHub:** Home only, awaits owner feedback at `http://localhost:3000/`. Pushed to `codex/next-security-upgrade` at `3981f59`; no PR or deployment.
+- **Next:** wait for owner feedback before changing Home or starting another screen.
+
+### 2026-12-13 — Home nav and theme control follow-up
+
+- Kept the theme toggle in a body-level fixed portal so moving the shared header into its dock cannot detach the control. The desktop Sign in button remains in the initial header and is hidden from the dock; mobile uses the requested five-icon floating dock, with Sign in as the final icon.
+- Desktop and mobile navigation now squeeze slightly only while scrolling and return to resting scale after 180ms without scroll input. The near-top state clears the dock and squeeze.
+- **Security/data:** navigation only; no data, roles, trust boundary, API, database, storage, persistence, or paid service changes. Existing account route is linked; authentication remains a non-persistent preview.
+- **Checks:** `pnpm typecheck`, `git diff --check`; Playwright verified theme button remains fixed at scrollY 600 and returns with no refresh, desktop dock removes Sign in and relaxes after scroll settles, mobile dock exposes all five accessible links with header Sign in hidden, and no horizontal overflow at 390px. Console check after the current Home load reports 0 errors and 0 warnings. The already-running DEV server is `http://localhost:3000/`.
+- **Review/GitHub:** Home/shared chrome only, awaiting owner review; changes are local and uncommitted/unpushed on `codex/next-security-upgrade` at base `4aabcdb`. No PR or deployment.
+- **Next:** owner reviews the Home header and gives feedback; wait before starting another page.
+
+## 2026-12-13 — Put Sign in inside the nav capsule
+
+- Moved Home Sign in from the separate right-side header utility into the desktop navigation capsule. The account slot switches to a profile icon linking to `/dashboard` when `SiteShell` receives authenticated state. The mobile fifth icon uses the same destination/accessible-label switch.
+- **Data/security:** UI-only link behavior. No session, credential, profile, API, database, storage, or persistence changes. The account page remains a non-persistent preview and `SiteShell` currently renders signed-out state; future auth must be server-verified and must not trust client-only visibility.
+- **Changed files:** `app/site-chrome.tsx`, `app/site-shell.tsx`, `app/globals.css`, `README.md`, `TASK.md`, `DESIGN.md`, `MEMORY.md`, `WORK UPDATE.md`, and this log.
+- **Checks:** no new tests requested or run. DEV is still available at `http://localhost:3000/`; visual review is pending.
+- **GitHub/review:** changes remain local and uncommitted/unpushed on `codex/next-security-upgrade`, base `4aabcdb`. Home only; wait for owner feedback.
+
+## 2026-12-13 — Match Sign in to active-nav styling
+
+- Removed the always-on button capsule from desktop Sign in. It now appears as a regular unselected nav item; when `/account` is the active route, it gets the same selected capsule treatment as Home. The authenticated account icon stays in the same slot.
+- **Data/security:** visual-only state styling; no identity, session, or authorization changes.
+- **Review:** Home/shared nav update, awaiting owner feedback. No tests run. DEV remains at `http://localhost:3000/`; changes are local and unpushed.
+
+## 2026-12-13 — Correct Sign in capsule cascade
+
+- The first styling change did not fully show in the dark Home theme: a higher-specificity shared account-button rule kept its border and shadow. Added a dark-mode override for the inactive Sign in state; it now computes as transparent with no border or shadow. Active route styling remains highlighted like Home.
+- Reloaded the dev page with a fresh stylesheet and captured `artifacts/home-sign-in-nav-plain.png` to inspect the result. The existing browser tab had stale CSS; one hard refresh will load the updated style.
+- No tests run. Local/unpushed; Home only.
+
+## 2026-12-13 — Home Preview release and image sizing
+
+- Investigated the previously deployed Home gallery: its image requests succeeded, but production CSP blocked inline positioning from `next/image` fill, leaving tall cards partly black. Changed the carousel to CSS-based image sizing and optimized the same Home photos to roughly 1.3 MB total (about 90% smaller than the original set).
+- Allowed style attributes in production CSP for app-authored motion and image layout; script execution remains nonce-gated. No user-controlled values are placed in style attributes.
+- `pnpm build` passes (Next.js 16.5.0); `git diff --check` passes. Preview deployment and post-deploy image/theme verification remain pending.
+- Scope: Home and shared navigation/theme only. Push to `codex/next-security-upgrade`, deploy Preview; leave Production alias unchanged.

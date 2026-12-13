@@ -23,3 +23,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep demo data/estimates clearly illustrative; do not claim legal compliance or perfect security. Flag India-specific privacy/legal questions for owner review.
 - Update `MEMORY.md`, `TASK.md`, `README.md`, and `WORK UPDATE.md` when the relevant decisions, status, setup guidance or daily work changes.
 - Preserve the generated Next.js instruction block above. Read the installed-version guide under `node_modules/next/dist/docs/` before changing Next.js APIs or configuration.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

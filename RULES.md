@@ -37,6 +37,7 @@ These rules capture project decisions and collaboration expectations. `AGENTS.md
 ## UX and implementation rules
 
 - Responsive behavior is required for phone, tablet and desktop.
+- During visual build/review, verify the saved light and dark themes across every implemented route, including Home, and check that theme choice survives navigation and reload. Keep a screenshot or route checklist with the build handoff.
 - Respect reduced-motion preferences; interactions should remain usable with keyboard and touch.
 - Keep functional controls reachable and use accessible names for icon-only buttons.
 - When porting Stitch screens, preserve sharp obsidian liquid glass on navigation bars, floating controls and hero cards, with crisp borders and subtle specular top highlights; keep the remembered light/dark toggle; retain subtle viewport-position-based 3D depth on major sections with transform-based GPU compositing and reduced-motion support; and preserve the dashboard avatar pedestal sinking on downward scroll and rising on reverse scroll, with the same 13 bundled choices as Create Account.

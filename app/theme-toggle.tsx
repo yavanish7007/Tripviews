@@ -110,5 +110,6 @@ export default function ThemeToggle() {
     </button>
   );
 
-  return portalReady ? createPortal(button, document.body) : null;
+  const mountTarget = typeof document === "undefined" ? null : document.body;
+  return portalReady && mountTarget ? createPortal(button, mountTarget) : null;
 }

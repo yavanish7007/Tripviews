@@ -7,6 +7,23 @@ This file records durable decisions and the current product state. It is not a s
 - Home Stitch refresh (2026-12-05): Home alone now uses the Stitch Home composition with the existing Obsidian Glass & Slate palette and Playfair Display/Raleway. Desktop uses a capped 1.5-DPR R3F/Drei gallery controlled by GSAP ScrollTrigger; phones use the existing lightweight CSS gallery. Lenis is scoped to Home, and reduced motion disables smooth motion. This is an explicit Home-only exception to the older native-scroll preference; do not extend Lenis or this design to other routes without owner review. Local work awaits review. Build/browser checks are recorded in the latest AI handoff.
 - Home security/trust (2026-12-05): static public destination content and existing bounded search only; no new roles, private data, API, database, storage, uploads or persistence. New client packages are Three/R3F/Drei/GSAP/Lenis/Motion and local font packages; no paid service. Dev CSP permits inline style attributes for authored transform/opacity motion, while script execution remains nonce-protected. Next 16.4.1 displayed a security upgrade notice; owner decision is pending.
 - Home compact desktop layout (2026-12-05): short desktop viewports (up to 800px CSS height) use a shorter hero with a raised gallery so its full photo row appears above the fold. The hero copy fades as the gallery advances to keep text and cards from overlapping; the docked Home nav uses opaque, theme-aware glass. This remains part of the Home-only pending review.
+This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-12-13.
+
+## Durable decisions
+
+- Next.js security and Home review update (2026-12-05): Next.js 16.5.0 and the Home gallery scroll-focus effect are on branch `codex/next-security-upgrade`, pushed to GitHub at `ded2d88`. Verified with typecheck and production build. No PR or deployment has been created; owner reviews Home before further page work or production promotion.
+
+- Home Stitch rebuild (2026-12-05): `app/page.tsx` renders the Home from `app/home-stitch.tsx`; the destination, planning, creator, steps and footer sections use the Stitch-based layout and Obsidian Glass & Slate tokens. The attached screenshots were references to the prior UI and were not added to or used as Stitch designs; the Stitch screen list contained no screenshot entries to remove. Pushed to `codex/next-security-upgrade` at `3981f59`.
+
+- Home hero motion direction (2026-12-13): restore the prior “Find your next view from here” hero and its fixed-position CSS 3D ring, rotating independently of scroll at a 78-second loop. Pause offscreen/hidden and disable for reduced motion. Keep the new Stitch sections below. Before any future Home animation or scroll-motion change, ask the owner how they want it to behave; this requested fixed rotation is explicitly specified.
+
+- Home scroll motion (2026-12-13): keep the settled Home at scroll zero. Desktop-only Lenis syncs to GSAP ScrollTrigger; the five-card strip scrubs into a shallow CSS 3D arc, hero copy fades/lifts, and the photo ring parallax shifts upward less than the page. No WebGL. Mobile keeps native scroll and a static strip; reduced motion disables all Home motion. Wait for owner review before extending beyond these requested effects.
+
+- Home section motion (2026-12-13): destination, planning and How cards use staggered transform/opacity reveals; destination cards add fine-pointer tilt/lift/specular response; filming photo/copy animate on scroll. Reduced motion and mobile disable these additions. Chrome DevTools scrolling trace reported no scroll-time slow frames; one-time GSAP/Lenis setup reflow is 57ms after consolidating to three timelines. Wait for Home review before applying to other pages.
+
+- Home hero fit follow-up (2026-12-13): scale the desktop ring radius responsively (`min(760px, 40vw)`) and scale the ring depth with it so cards remain centered and inside the browser at ordinary desktop widths/zoom. Keep the hero copy centered with the viewport.
+
+- Shared navigation/theme polish (2026-12-13): desktop navigation docks at the top after a short scroll and scales down once; mobile uses a fixed safe-area-aware bottom nav. Keep the theme toggle available on every route and test saved light/dark behavior route-wide. Home now has a light palette. Mobile Home ring uses eight image planes and four eager image instances; desktop Lenis uses more responsive interpolation. Build handoffs must include a theme QA pass for every implemented route.
 
 - Deployment flow (2026-12-03): **DEV** = localhost, **STG** = Vercel Preview from `codex/` branches, **PROD** = Vercel Production. Review every screen in STG before release. The repo's current Vercel Git integration treats `main` as PROD, so avoid pushing work-in-progress to `main`; deployment/promotion to PROD requires explicit owner approval.
 
@@ -164,3 +181,19 @@ README records `public/images/my-hero-photo.png` as the Home hero. Owner previou
 
 - Home and Explore destination galleries share `app/destination-ring-motion.tsx`: keep card angles fixed in a static 3D frame and animate only the centered inner ring with one continuous `rotateY` loop. Do not apply pointer-follow or scroll-linked transforms to the carousel ring. Pause only while offscreen, the tab is hidden, or reduced motion is requested.
 - The current ring fix was pushed after the owner's instruction and is deployed for testing; request visual feedback before additional design changes.
+
+- Home nav follow-up (2026-12-13, superseded by the later same-day account-slot request): keep ThemeToggle in a body-level fixed portal so the header's scroll portal cannot detach it. Sign in was initially left in the resting desktop header and moved into slot five of the mobile icon dock; the later request moves the desktop action into the nav capsule. Both navs squeeze only while scroll input is active and smoothly restore after 180ms idle; near-top clears the dock. Playwright confirmed desktop scroll/idle/top behavior and mobile dock before the follow-up.
+
+## 2026-12-13 — Home account navigation slot
+
+- Moved desktop Sign in into the shared navigation capsule. The same account slot now renders a profile icon and points to `/dashboard` when `SiteHeader` receives `isAuthenticated`; the mobile dock keeps its fifth account icon and changes its accessible label and destination with that state.
+- The current app has no connected authentication, and the account form explicitly remains a non-persistent preview, so `SiteShell` stays in signed-out mode. No identity is fabricated and no auth boundary was added.
+- **Review/GitHub:** Home/shared navigation only; local and unpushed on `codex/next-security-upgrade`; no PR or deployment.
+
+## 2026-12-13 — Home image and preview release follow-up
+
+- Existing Vercel Home photo files returned successfully; cards appeared half empty because production CSP blocked inline sizing styles used by `next/image` `fill`. Home now sizes those images via CSS, with optimized same-photo assets totalling about 1.3 MB rather than ~16.1 MB originals. The CSP adds `style-src-attr 'unsafe-inline'` for app-controlled transform/opacity and image sizing attributes; keep scripts nonce-gated and never interpolate user values into style attributes.
+- First visit defaults to dark; an explicitly saved light/dark preference persists. Verify both modes on the Vercel Preview after each deployment.
+- Release target is Preview on `codex/next-security-upgrade`; do not promote the protected `tripviews.vercel.app` production alias without explicit approval.
+
+- Home account navigation update (2026-12-13): Sign in is now the last text action inside the desktop nav capsule, not a separate header utility. The same slot accepts `isAuthenticated` and changes to a My account icon linking `/dashboard`; mobile fifth icon changes its label/destination too. Current account page is preview-only and no auth is connected, so current state remains signed-out. No tests run; owner review pending.

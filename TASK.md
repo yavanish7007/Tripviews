@@ -70,6 +70,7 @@
 - [ ] Decide distance-based pricing and multi-person/per-person estimate behavior.
 - [ ] Decide safe, revocable share-link lifetime/audience and response fields.
 - [ ] Define PDF fields and default exclusions for private notes/account data; specify token entropy, link expiry/revocation, permitted shared fields, and server/RLS allow/deny behavior before implementation.
+- [x] Home release candidate: full Home UI, motion, responsive navigation/theme and optimized photos prepared on `codex/next-security-upgrade`; validate and push Vercel Preview. Production promotion still needs explicit owner approval.
 - [ ] Accessibility, mobile-device and security-focused checks for each implemented control.
 - [ ] India-specific privacy/legal owner review before collection or public launch.
 

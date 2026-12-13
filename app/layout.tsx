@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { headers } from "next/headers";
 import SiteShell from "./site-shell";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/raleway";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/cormorant-garamond";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/raleway";
+import "@fontsource-variable/source-code-pro";
 import "./globals.css";
 import "./premium-visual-experiment.css";
 import "./home-stitch.css";
@@ -34,7 +38,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           }}
         />
       </head>
-      <body><SiteShell>{children}</SiteShell></body>
+      <body><Script src="/theme-init.js" nonce={nonce} strategy="beforeInteractive" /><SiteShell>{children}</SiteShell></body>
     </html>
   );
 }
