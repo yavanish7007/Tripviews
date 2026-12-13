@@ -1,5 +1,12 @@
 # TripViews Project Memory
 
+This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-12-05.
+
+## Durable decisions
+
+- Home Stitch refresh (2026-12-05): Home alone now uses the Stitch Home composition with the existing Obsidian Glass & Slate palette and Playfair Display/Raleway. Desktop uses a capped 1.5-DPR R3F/Drei gallery controlled by GSAP ScrollTrigger; phones use the existing lightweight CSS gallery. Lenis is scoped to Home, and reduced motion disables smooth motion. This is an explicit Home-only exception to the older native-scroll preference; do not extend Lenis or this design to other routes without owner review. Local work awaits review. Build/browser checks are recorded in the latest AI handoff.
+- Home security/trust (2026-12-05): static public destination content and existing bounded search only; no new roles, private data, API, database, storage, uploads or persistence. New client packages are Three/R3F/Drei/GSAP/Lenis/Motion and local font packages; no paid service. Dev CSP permits inline style attributes for authored transform/opacity motion, while script execution remains nonce-protected. Next 16.4.1 displayed a security upgrade notice; owner decision is pending.
+- Home compact desktop layout (2026-12-05): short desktop viewports (up to 800px CSS height) use a shorter hero with a raised gallery so its full photo row appears above the fold. The hero copy fades as the gallery advances to keep text and cards from overlapping; the docked Home nav uses opaque, theme-aware glass. This remains part of the Home-only pending review.
 This file records durable decisions and the current product state. It is not a substitute for source code, a privacy policy or a security audit. Last consolidated: 2026-12-13.
 
 ## Durable decisions

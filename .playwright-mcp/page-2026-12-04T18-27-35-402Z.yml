@@ -1,0 +1,438 @@
+- generic [active] [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - banner [ref=f12e3]:
+      - link "TripViews home" [ref=f12e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f12e10]: tripviews
+      - navigation "Main navigation" [ref=f12e12]:
+        - link "Home" [ref=f12e13] [cursor=pointer]:
+          - /url: /
+        - link "Explore" [ref=f12e14] [cursor=pointer]:
+          - /url: /destinations
+        - link "My Trips" [ref=f12e15] [cursor=pointer]:
+          - /url: /trips
+        - link "Contribute" [ref=f12e16] [cursor=pointer]:
+          - /url: /contribute
+        - link "Sign in" [ref=f12e17] [cursor=pointer]:
+          - /url: /account
+    - button [aria-hidden]
+    - main [ref=f12e21]:
+      - region "Quiet ridges, practical plans." [ref=f12e22]:
+        - generic [ref=f12e23]:
+          - heading "Quiet ridges, practical plans." [level=1] [ref=f12e24]:
+            - generic [aria-hidden] [ref=f12e25]:
+              - generic [ref=f12e26]:
+                - generic [aria-hidden] [ref=f12e27]: Q
+                - generic [aria-hidden] [ref=f12e28]: u
+                - generic [aria-hidden] [ref=f12e29]: i
+                - generic [aria-hidden] [ref=f12e30]: e
+                - generic [aria-hidden] [ref=f12e31]: t
+              - generic [ref=f12e32]:
+                - generic [aria-hidden] [ref=f12e33]: r
+                - generic [aria-hidden] [ref=f12e34]: i
+                - generic [aria-hidden] [ref=f12e35]: d
+                - generic [aria-hidden] [ref=f12e36]: g
+                - generic [aria-hidden] [ref=f12e37]: e
+                - generic [aria-hidden] [ref=f12e38]: s
+                - generic [aria-hidden] [ref=f12e39]: ","
+              - generic [ref=f12e40]:
+                - generic [aria-hidden] [ref=f12e41]: p
+                - generic [aria-hidden] [ref=f12e42]: r
+                - generic [aria-hidden] [ref=f12e43]: a
+                - generic [aria-hidden] [ref=f12e44]: c
+                - generic [aria-hidden] [ref=f12e45]: t
+                - generic [aria-hidden] [ref=f12e46]: i
+                - generic [aria-hidden] [ref=f12e47]: c
+                - generic [aria-hidden] [ref=f12e48]: a
+                - generic [aria-hidden] [ref=f12e49]: l
+              - generic [ref=f12e50]:
+                - generic [aria-hidden] [ref=f12e51]: p
+                - generic [aria-hidden] [ref=f12e52]: l
+                - generic [aria-hidden] [ref=f12e53]: a
+                - generic [aria-hidden] [ref=f12e54]: "n"
+                - generic [aria-hidden] [ref=f12e55]: s
+                - generic [aria-hidden] [ref=f12e56]: .
+          - paragraph [ref=f12e57]: Where cedar mist meets morning light above the valley.
+          - paragraph [ref=f12e58]: Curated mountain guides, honest bus and road costs, and creator-tested filming spots across Uttarakhand and Himachal.
+          - search [ref=f12e59]:
+            - generic [ref=f12e60]: Search destinations
+            - searchbox "Search destinations" [ref=f12e65]
+            - button "Explore destinations" [ref=f12e66] [cursor=pointer]: Explore
+          - navigation "Featured destinations" [ref=f12e67]:
+            - link "All guides" [ref=f12e68] [cursor=pointer]:
+              - /url: /destinations
+            - link "Kasar" [ref=f12e69] [cursor=pointer]:
+              - /url: /destinations?destination=kasar
+            - link "Munsyari" [ref=f12e70] [cursor=pointer]:
+              - /url: /destinations?destination=munsyari
+            - link "Jibhi" [ref=f12e71] [cursor=pointer]:
+              - /url: /destinations?destination=jibhi
+            - link "Sojha" [ref=f12e72] [cursor=pointer]:
+              - /url: /destinations?destination=sojha
+          - generic [ref=f12e73]: Starting with Kasar, Munsyari, Jibhi & Sojha
+      - region "A few good places to get lost." [ref=f12e75]:
+        - generic [ref=f12e76]:
+          - generic [ref=f12e77]:
+            - paragraph [ref=f12e78]: Places to begin
+            - heading "A few good places to get lost." [level=2] [ref=f12e79]:
+              - generic [aria-hidden] [ref=f12e80]:
+                - generic [aria-hidden] [ref=f12e82]: A
+                - generic [ref=f12e83]:
+                  - generic [aria-hidden] [ref=f12e84]: f
+                  - generic [aria-hidden] [ref=f12e85]: e
+                  - generic [aria-hidden] [ref=f12e86]: w
+                - generic [ref=f12e87]:
+                  - generic [aria-hidden] [ref=f12e88]: g
+                  - generic [aria-hidden] [ref=f12e89]: o
+                  - generic [aria-hidden] [ref=f12e90]: o
+                  - generic [aria-hidden] [ref=f12e91]: d
+                - generic [ref=f12e92]:
+                  - generic [aria-hidden] [ref=f12e93]: p
+                  - generic [aria-hidden] [ref=f12e94]: l
+                  - generic [aria-hidden] [ref=f12e95]: a
+                  - generic [aria-hidden] [ref=f12e96]: c
+                  - generic [aria-hidden] [ref=f12e97]: e
+                  - generic [aria-hidden] [ref=f12e98]: s
+              - generic [aria-hidden] [ref=f12e99]:
+                - generic [ref=f12e100]:
+                  - generic [aria-hidden] [ref=f12e101]: t
+                  - generic [aria-hidden] [ref=f12e102]: o
+                - generic [ref=f12e103]:
+                  - generic [aria-hidden] [ref=f12e104]: g
+                  - generic [aria-hidden] [ref=f12e105]: e
+                  - generic [aria-hidden] [ref=f12e106]: t
+                - generic [ref=f12e107]:
+                  - generic [aria-hidden] [ref=f12e108]: l
+                  - generic [aria-hidden] [ref=f12e109]: o
+                  - generic [aria-hidden] [ref=f12e110]: s
+                  - generic [aria-hidden] [ref=f12e111]: t
+                  - generic [aria-hidden] [ref=f12e112]: .
+          - link "All destinations" [ref=f12e113] [cursor=pointer]:
+            - /url: /destinations
+            - text: All destinations
+            - generic [aria-hidden] [ref=f12e114]: ↗
+        - generic [ref=f12e115]:
+          - link "01 Uttarakhand · Himalaya Kasar Quiet ridgelines & orchard air" [ref=f12e116] [cursor=pointer]:
+            - /url: /destinations?destination=kasar
+            - generic [ref=f12e117]: "01"
+            - generic [ref=f12e118]:
+              - generic [ref=f12e119]: Uttarakhand · Himalaya
+              - strong [ref=f12e120]: Kasar
+              - generic [ref=f12e121]: Quiet ridgelines & orchard air
+            - generic [aria-hidden] [ref=f12e122]: ↗
+          - link "02 Uttarakhand · Himalaya Munsyari Big mountain views, slow mornings" [ref=f12e123] [cursor=pointer]:
+            - /url: /destinations?destination=munsyari
+            - generic [ref=f12e124]: "02"
+            - generic [ref=f12e125]:
+              - generic [ref=f12e126]: Uttarakhand · Himalaya
+              - strong [ref=f12e127]: Munsyari
+              - generic [ref=f12e128]: Big mountain views, slow mornings
+            - generic [aria-hidden] [ref=f12e129]: ↗
+          - link "03 Uttarakhand · Himalaya Jibhi Riverside trails & cedar woods" [ref=f12e130] [cursor=pointer]:
+            - /url: /destinations?destination=jibhi
+            - generic [ref=f12e131]: "03"
+            - generic [ref=f12e132]:
+              - generic [ref=f12e133]: Uttarakhand · Himalaya
+              - strong [ref=f12e134]: Jibhi
+              - generic [ref=f12e135]: Riverside trails & cedar woods
+            - generic [aria-hidden] [ref=f12e136]: ↗
+          - link "04 Uttarakhand · Himalaya Sojha A little closer to the clouds" [ref=f12e137] [cursor=pointer]:
+            - /url: /destinations?destination=sojha
+            - generic [ref=f12e138]: "04"
+            - generic [ref=f12e139]:
+              - generic [ref=f12e140]: Uttarakhand · Himalaya
+              - strong [ref=f12e141]: Sojha
+              - generic [ref=f12e142]: A little closer to the clouds
+            - generic [aria-hidden] [ref=f12e143]: ↗
+      - region "The small details make a trip." [ref=f12e144]:
+        - generic [ref=f12e145]:
+          - paragraph [ref=f12e146]: Make the day yours
+          - heading "The small details make a trip." [level=2] [ref=f12e147]:
+            - generic [aria-hidden] [ref=f12e148]:
+              - generic [ref=f12e149]:
+                - generic [aria-hidden] [ref=f12e150]: T
+                - generic [aria-hidden] [ref=f12e151]: h
+                - generic [aria-hidden] [ref=f12e152]: e
+              - generic [ref=f12e153]:
+                - generic [aria-hidden] [ref=f12e154]: s
+                - generic [aria-hidden] [ref=f12e155]: m
+                - generic [aria-hidden] [ref=f12e156]: a
+                - generic [aria-hidden] [ref=f12e157]: l
+                - generic [aria-hidden] [ref=f12e158]: l
+              - generic [ref=f12e159]:
+                - generic [aria-hidden] [ref=f12e160]: d
+                - generic [aria-hidden] [ref=f12e161]: e
+                - generic [aria-hidden] [ref=f12e162]: t
+                - generic [aria-hidden] [ref=f12e163]: a
+                - generic [aria-hidden] [ref=f12e164]: i
+                - generic [aria-hidden] [ref=f12e165]: l
+                - generic [aria-hidden] [ref=f12e166]: s
+            - generic [aria-hidden] [ref=f12e167]:
+              - generic [ref=f12e168]:
+                - generic [aria-hidden] [ref=f12e169]: m
+                - generic [aria-hidden] [ref=f12e170]: a
+                - generic [aria-hidden] [ref=f12e171]: k
+                - generic [aria-hidden] [ref=f12e172]: e
+              - generic [aria-hidden] [ref=f12e174]: a
+              - generic [ref=f12e175]:
+                - generic [aria-hidden] [ref=f12e176]: t
+                - generic [aria-hidden] [ref=f12e177]: r
+                - generic [aria-hidden] [ref=f12e178]: i
+                - generic [aria-hidden] [ref=f12e179]: p
+                - generic [aria-hidden] [ref=f12e180]: .
+          - paragraph [ref=f12e181]: Get a feel for the journey before you go, from how to get there to where to pause along the way.
+          - link "Find your starting point" [ref=f12e182] [cursor=pointer]:
+            - /url: /destinations
+            - text: Find your starting point
+            - generic [aria-hidden] [ref=f12e183]: →
+        - generic [ref=f12e184]:
+          - article [ref=f12e185]:
+            - generic [ref=f12e186]: "01"
+            - generic [aria-hidden] [ref=f12e187]: ↗
+            - generic [ref=f12e188]:
+              - heading "Getting there" [level=3] [ref=f12e189]
+              - paragraph [ref=f12e190]: Access context and directions for the places ahead.
+          - article [ref=f12e191]:
+            - generic [ref=f12e192]: "02"
+            - generic [aria-hidden] [ref=f12e193]: ⌂
+            - generic [ref=f12e194]:
+              - heading "Local finds" [level=3] [ref=f12e195]
+              - paragraph [ref=f12e196]: Ideas for places to visit, eat, and stay.
+          - article [ref=f12e197]:
+            - generic [ref=f12e198]: "03"
+            - generic [aria-hidden] [ref=f12e199]: ₹
+            - generic [ref=f12e200]:
+              - heading "A rough budget" [level=3] [ref=f12e201]
+              - paragraph [ref=f12e202]: Approximate costs to help you plan at your own pace.
+      - region "A local tip can change the whole trip." [ref=f12e203]:
+        - generic [ref=f12e205]: A view worth waiting for
+        - generic [ref=f12e207]:
+          - paragraph [ref=f12e208]: Seen along the way
+          - heading "A local tip can change the whole trip." [level=2] [ref=f12e209]:
+            - generic [aria-hidden] [ref=f12e210]:
+              - generic [aria-hidden] [ref=f12e212]: A
+              - generic [ref=f12e213]:
+                - generic [aria-hidden] [ref=f12e214]: l
+                - generic [aria-hidden] [ref=f12e215]: o
+                - generic [aria-hidden] [ref=f12e216]: c
+                - generic [aria-hidden] [ref=f12e217]: a
+                - generic [aria-hidden] [ref=f12e218]: l
+              - generic [ref=f12e219]:
+                - generic [aria-hidden] [ref=f12e220]: t
+                - generic [aria-hidden] [ref=f12e221]: i
+                - generic [aria-hidden] [ref=f12e222]: p
+              - generic [ref=f12e223]:
+                - generic [aria-hidden] [ref=f12e224]: c
+                - generic [aria-hidden] [ref=f12e225]: a
+                - generic [aria-hidden] [ref=f12e226]: "n"
+            - generic [aria-hidden] [ref=f12e227]:
+              - generic [ref=f12e228]:
+                - generic [aria-hidden] [ref=f12e229]: c
+                - generic [aria-hidden] [ref=f12e230]: h
+                - generic [aria-hidden] [ref=f12e231]: a
+                - generic [aria-hidden] [ref=f12e232]: "n"
+                - generic [aria-hidden] [ref=f12e233]: g
+                - generic [aria-hidden] [ref=f12e234]: e
+              - generic [ref=f12e235]:
+                - generic [aria-hidden] [ref=f12e236]: t
+                - generic [aria-hidden] [ref=f12e237]: h
+                - generic [aria-hidden] [ref=f12e238]: e
+              - generic [ref=f12e239]:
+                - generic [aria-hidden] [ref=f12e240]: w
+                - generic [aria-hidden] [ref=f12e241]: h
+                - generic [aria-hidden] [ref=f12e242]: o
+                - generic [aria-hidden] [ref=f12e243]: l
+                - generic [aria-hidden] [ref=f12e244]: e
+              - generic [ref=f12e245]:
+                - generic [aria-hidden] [ref=f12e246]: t
+                - generic [aria-hidden] [ref=f12e247]: r
+                - generic [aria-hidden] [ref=f12e248]: i
+                - generic [aria-hidden] [ref=f12e249]: p
+                - generic [aria-hidden] [ref=f12e250]: .
+          - paragraph [ref=f12e251]: Discover thoughtful filming ideas and practical notes from people who know these places. Every published contribution is credited to its creator.
+          - link "Share what you know" [ref=f12e252] [cursor=pointer]:
+            - /url: /contribute
+            - text: Share what you know
+            - generic [aria-hidden] [ref=f12e253]: →
+      - region "Every trip has a point of view." [ref=f12e254]:
+        - generic [ref=f12e255]:
+          - generic [ref=f12e256]:
+            - paragraph [ref=f12e257]: TripViews field notes
+            - heading "Every trip has a point of view." [level=2] [ref=f12e258]:
+              - generic [aria-hidden] [ref=f12e259]:
+                - generic [ref=f12e260]:
+                  - generic [aria-hidden] [ref=f12e261]: E
+                  - generic [aria-hidden] [ref=f12e262]: v
+                  - generic [aria-hidden] [ref=f12e263]: e
+                  - generic [aria-hidden] [ref=f12e264]: r
+                  - generic [aria-hidden] [ref=f12e265]: "y"
+                - generic [ref=f12e266]:
+                  - generic [aria-hidden] [ref=f12e267]: t
+                  - generic [aria-hidden] [ref=f12e268]: r
+                  - generic [aria-hidden] [ref=f12e269]: i
+                  - generic [aria-hidden] [ref=f12e270]: p
+                - generic [ref=f12e271]:
+                  - generic [aria-hidden] [ref=f12e272]: h
+                  - generic [aria-hidden] [ref=f12e273]: a
+                  - generic [aria-hidden] [ref=f12e274]: s
+              - emphasis [aria-hidden] [ref=f12e275]:
+                - generic [aria-hidden] [ref=f12e277]: a
+                - generic [ref=f12e278]:
+                  - generic [aria-hidden] [ref=f12e279]: p
+                  - generic [aria-hidden] [ref=f12e280]: o
+                  - generic [aria-hidden] [ref=f12e281]: i
+                  - generic [aria-hidden] [ref=f12e282]: "n"
+                  - generic [aria-hidden] [ref=f12e283]: t
+                - generic [ref=f12e284]:
+                  - generic [aria-hidden] [ref=f12e285]: o
+                  - generic [aria-hidden] [ref=f12e286]: f
+                - generic [ref=f12e287]:
+                  - generic [aria-hidden] [ref=f12e288]: v
+                  - generic [aria-hidden] [ref=f12e289]: i
+                  - generic [aria-hidden] [ref=f12e290]: e
+                  - generic [aria-hidden] [ref=f12e291]: w
+                  - generic [aria-hidden] [ref=f12e292]: .
+            - paragraph [ref=f12e293]: Tell us about a place that stayed with you. Share your Instagram username if you’d like a personal hello and a chance to tell us how the experience felt.
+            - generic [ref=f12e294]:
+              - generic [aria-hidden] [ref=f12e295]: ✳
+              - paragraph [ref=f12e296]:
+                - strong [ref=f12e297]: Your voice, your choice.
+                - text: Your handle is for a possible one-time hello. It won’t appear publicly in this preview.
+          - generic [ref=f12e298]:
+            - note [ref=f12e299]:
+              - generic [aria-hidden] [ref=f12e300]: i
+              - paragraph [ref=f12e301]:
+                - strong [ref=f12e302]: Preview only.
+                - text: Use sample details; this form is not connected to storage or Instagram yet.
+            - generic [ref=f12e303]: Your Instagram username
+            - generic [ref=f12e304]:
+              - generic [aria-hidden] [ref=f12e305]: "@"
+              - textbox "Your Instagram username" [ref=f12e306]:
+                - /placeholder: yourhandle
+            - group "Which place is on your mind?" [ref=f12e307]:
+              - generic [ref=f12e309]:
+                - generic [ref=f12e310] [cursor=pointer]:
+                  - radio "Kasar" [ref=f12e311]
+                  - generic [ref=f12e312]: Kasar
+                - generic [ref=f12e313] [cursor=pointer]:
+                  - radio "Munsyari" [ref=f12e314]
+                  - generic [ref=f12e315]: Munsyari
+                - generic [ref=f12e316] [cursor=pointer]:
+                  - radio "Jibhi" [ref=f12e317]
+                  - generic [ref=f12e318]: Jibhi
+                - generic [ref=f12e319] [cursor=pointer]:
+                  - radio "Sojha" [ref=f12e320]
+                  - generic [ref=f12e321]: Sojha
+            - generic [ref=f12e322]: Share a little moment
+            - textbox "Share a little moment" [ref=f12e323]:
+              - /placeholder: What would you tell a friend about this place?
+            - generic [ref=f12e324]: 0/280
+            - generic [ref=f12e325] [cursor=pointer]:
+              - checkbox "When submissions are enabled, I’d like TripViews to try sending one personal Instagram message to say hello and ask about my experience. Delivery depends on Instagram’s messaging rules and settings." [ref=f12e326]
+              - generic [ref=f12e327]: When submissions are enabled, I’d like TripViews to try sending one personal Instagram message to say hello and ask about my experience. Delivery depends on Instagram’s messaging rules and settings.
+            - paragraph [ref=f12e328]: Your username is only shown in your private preview. Instagram may require you to message the TripViews account first before it can reply.
+            - generic [ref=f12e329]:
+              - button "Preview note" [ref=f12e330] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f12e332]: ◉
+              - button "Clear" [ref=f12e333] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f12e334]: ↺
+              - button "Submit my note" [ref=f12e336] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f12e338]: ↗
+      - region "From daydream to day out." [ref=f12e339]:
+        - generic [ref=f12e340]:
+          - paragraph [ref=f12e341]: A simple way to get going
+          - heading "From daydream to day out." [level=2] [ref=f12e342]:
+            - generic [aria-hidden] [ref=f12e343]:
+              - generic [ref=f12e344]:
+                - generic [aria-hidden] [ref=f12e345]: F
+                - generic [aria-hidden] [ref=f12e346]: r
+                - generic [aria-hidden] [ref=f12e347]: o
+                - generic [aria-hidden] [ref=f12e348]: m
+              - generic [ref=f12e349]:
+                - generic [aria-hidden] [ref=f12e350]: d
+                - generic [aria-hidden] [ref=f12e351]: a
+                - generic [aria-hidden] [ref=f12e352]: "y"
+                - generic [aria-hidden] [ref=f12e353]: d
+                - generic [aria-hidden] [ref=f12e354]: r
+                - generic [aria-hidden] [ref=f12e355]: e
+                - generic [aria-hidden] [ref=f12e356]: a
+                - generic [aria-hidden] [ref=f12e357]: m
+              - generic [ref=f12e358]:
+                - generic [aria-hidden] [ref=f12e359]: t
+                - generic [aria-hidden] [ref=f12e360]: o
+              - generic [ref=f12e361]:
+                - generic [aria-hidden] [ref=f12e362]: d
+                - generic [aria-hidden] [ref=f12e363]: a
+                - generic [aria-hidden] [ref=f12e364]: "y"
+              - generic [ref=f12e365]:
+                - generic [aria-hidden] [ref=f12e366]: o
+                - generic [aria-hidden] [ref=f12e367]: u
+                - generic [aria-hidden] [ref=f12e368]: t
+                - generic [aria-hidden] [ref=f12e369]: .
+        - generic [ref=f12e370]:
+          - article [ref=f12e371]:
+            - generic [ref=f12e372]: "01"
+            - generic [aria-hidden] [ref=f12e373]: ⌕
+            - heading "Explore a place" [level=3] [ref=f12e374]
+            - paragraph [ref=f12e375]: Browse mountain guides and find the details that fit your kind of trip.
+          - article [ref=f12e376]:
+            - generic [ref=f12e377]: "02"
+            - generic [aria-hidden] [ref=f12e378]: ＋
+            - heading "Save what speaks to you" [level=3] [ref=f12e379]
+            - paragraph [ref=f12e380]: Gather places and ideas into a trip you can shape day by day.
+          - article [ref=f12e381]:
+            - generic [ref=f12e382]: "03"
+            - generic [aria-hidden] [ref=f12e383]: ↗
+            - heading "Take it with you" [level=3] [ref=f12e384]
+            - paragraph [ref=f12e385]: Keep your plan close, open directions, and share it with your people.
+    - contentinfo [ref=f12e386]:
+      - generic [ref=f12e387]:
+        - generic [ref=f12e388]:
+          - link "TripViews home" [ref=f12e389] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f12e395]: tripviews
+          - paragraph [ref=f12e396]: Find your next view from here.
+          - generic [ref=f12e397]: Made for the way there.
+        - navigation "Discover links" [ref=f12e398]:
+          - heading "Discover" [level=2] [ref=f12e399]
+          - link "Explore places" [ref=f12e400] [cursor=pointer]:
+            - /url: /destinations
+          - link "Kasar guide" [ref=f12e401] [cursor=pointer]:
+            - /url: /destinations/kasar
+          - link "Jibhi guide" [ref=f12e402] [cursor=pointer]:
+            - /url: /destinations/jibhi
+        - navigation "Plan links" [ref=f12e403]:
+          - heading "Plan" [level=2] [ref=f12e404]
+          - link "My Trips" [ref=f12e405] [cursor=pointer]:
+            - /url: /trips
+          - link "Create a trip" [ref=f12e406] [cursor=pointer]:
+            - /url: /trips/new
+          - link "Contribute a local tip" [ref=f12e407] [cursor=pointer]:
+            - /url: /contribute
+        - generic "TripViews social profiles" [ref=f12e408]:
+          - heading "Find us elsewhere" [level=2] [ref=f12e409]
+          - paragraph [ref=f12e410]: Our social pages are coming soon.
+          - generic [ref=f12e411]:
+            - generic "Instagram profile coming soon" [ref=f12e412]: Instagram
+            - generic "Facebook profile coming soon" [ref=f12e417]: Facebook
+            - generic "YouTube profile coming soon" [ref=f12e420]: YouTube
+        - navigation "TripViews information" [ref=f12e424]:
+          - heading "More" [level=2] [ref=f12e425]
+          - link "About" [ref=f12e426] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=f12e427] [cursor=pointer]:
+            - /url: /contact
+          - link "Privacy" [ref=f12e428] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms" [ref=f12e429] [cursor=pointer]:
+            - /url: /terms
+      - generic [ref=f12e430]:
+        - generic [ref=f12e431]: © 2026 TripViews · Preview content is illustrative.
+        - generic [ref=f12e432]: Thoughtful guides for the way there.
+  - generic [ref=f12e438] [cursor=pointer]:
+    - button "Open issues overlay" [ref=f12e439]:
+      - generic [ref=f12e443]:
+        - generic [aria-hidden] [ref=f12e444]: "0"
+        - generic [ref=f12e445]: "1"
+      - generic [ref=f12e446]: Insight
+    - button "Collapse issues badge" [ref=f12e447]

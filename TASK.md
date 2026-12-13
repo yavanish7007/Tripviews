@@ -1,13 +1,14 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and personal/admin pages clearly demo-only. Home pairs the restored hero/ring and Stitch sections with desktop Lenis/ScrollTrigger, a shallow CSS 3D strip, hero-copy fade/lift, restrained ring parallax, staggered guide/planning/steps reveals, destination-card pointer tilt/lift/specular, and a filming banner reveal. Sign in is a plain inactive desktop nav item and receives the selected capsule only on its active route; that slot supports a My account icon when authenticated. Desktop nav briefly squeezes during scroll, then restores. The five-icon mobile dock includes Sign in, and the theme button stays fixed and reachable. Home follows the saved light/dark theme; reduced motion is respected. Ready for owner review; no PR or production deployment. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected, so navigation is currently signed-out.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. The Stitch Home redesign is implemented locally and awaiting owner review; stop here before starting another screen. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
 
 ## Immediate next steps
 
-0. Review Home at `http://localhost:3000/`, including theme toggle after scroll, desktop nav settle behavior, and the five-icon mobile dock; give feedback before more Home work.
+0. Review the local Stitch Home redesign at `http://localhost:3000/` using `home-desktop-1280.png` and `home-mobile-390.png`; it includes a desktop Three.js gallery, mobile CSS fallback, GSAP ScrollTrigger camera movement and Lenis. Build, typecheck and scroll trace are complete. Home only; wait for owner feedback before any other screen. A security upgrade prompt for installed Next.js 16.4.1 remains for owner decision.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
+4. Review the refreshed Stitch Home at desktop and phone widths, both themes, and reduced motion; verify story, gallery and scroll motion before approving the Home gate.
 5. Request/use the owner's visual reference before revisiting or finalizing the Create Trip itinerary layout.
 6. After the UI prototypes are reviewed, prepare Supabase Auth, server authorization, least-privilege grants and RLS before connecting real trip forms or personal data.
 6. Keep Instagram field notes non-persistent until private storage is designed and approved; do not send Instagram messages.
@@ -21,7 +22,7 @@
 - [x] Home responsive visual prototype; reviewed in conversation.
 - [ ] Review `/admin` overview demo on DMT and both themes. It contains only static sample data, does not save or perform administrative actions, and is not protected.
 - [ ] After `/admin` approval, build and review `/admin/review` as a separate screen.
-- [ ] Review the borderless Home hero edge blend, gallery and scroll-linked depth pass on DMT, both themes and reduced motion.
+- [ ] Owner review the Stitch Home refresh: 1280px/390px screenshots, reduced-motion check, desktop 3D canvas, phone CSS fallback, scroll trace. No next screen before approval.
 - [x] Home Instagram field-notes preview; non-saving, with optional preview, consent-gated submit, celebratory confirmation, and clear/reset.
 - [x] Explore responsive visual prototype, static search and multi-tag filters; reviewed in conversation.
 - [x] Destination guide template exists for the four initial destinations; later owner-directed iterations led to the approved Place detail plan.

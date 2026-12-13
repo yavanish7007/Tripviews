@@ -1,48 +1,14 @@
 # TripViews Work Update
 
-## 2026-12-13 — Shared nav, phone dock, and theme polish
+## 2026-12-05 — Stitch Home 3D refresh
 
-- The shared desktop nav now docks at the top after a short scroll and shrinks once with a transform transition. Scroll handlers update state only at thresholds; removed repeated Home/Explore manual prefetches from the shared header effect.
-- Added a fixed, safe-area-aware mobile bottom nav on every route. Home's hero cards sit higher behind the copy; the phone gallery uses eight card planes, with four eager image instances. Lenis uses a more responsive interpolation value.
-- Added a light-theme palette for all rebuilt Home sections. Updated the build review rule: test saved light/dark themes across every implemented route.
-- **Checks:** Playwright route sweep across 13 routes confirmed theme state responds and one theme toggle exists after hydration on each route; actual toggle clicks on Home and Explore changed and saved the theme. Desktop sticky state verified at scrollY 240 with `scale(.95,.96)`. Mobile nav and 8-card gallery checked at the browser's mobile viewport; no horizontal overflow. Home mobile screenshots: `artifacts/home-mobile-bottom-nav-final.png` and `artifacts/home-mobile-light-final.png`. `pnpm typecheck` and `git diff --check` pass.
-- Chrome DevTools performance tooling reconnected to `about:blank` during capture, so it did not produce a trustworthy scroll trace. Scroll responsiveness was improved through the higher Lenis interpolation and reduced mobile gallery work; no frame-time claim is made from the detached trace.
-- **Review:** shared navigation and Home only; waiting for owner feedback. DEV remains at `http://localhost:3000/`; no commit, push, PR or deployment.
-
-## 2026-12-13 — Home section motion
-
-- Added staggered transform/opacity reveals for destination, planning, and How cards. Destination cards get fine-pointer tilt, lift, and a transform/opacity specular highlight; the filming photo moves slightly in depth while its copy fades in.
-- Kept motion at desktop size; mobile and reduced-motion use static cards. No layout properties animate and no `will-change` was added. Existing Stage 1 remains intact.
-- Chrome DevTools trace at 1920×1080 (1× CPU, unthrottled network) scrolled through the full 2,857px page. No slow frames were reported during scroll. The trace identified one-time GSAP/Lenis initialization reflow: reduced from 119ms to 57ms by removing the extra global refresh and sharing three timelines across the related scenes. No layout shift (CLS 0.00), console errors, or horizontal overflow observed. `pnpm typecheck` and `git diff --check` pass.
-- **Review:** Home only; waiting for owner feedback. Local DEV remains at `http://localhost:3000/`; no commit, push, PR, or deployment.
-
-- Added a Home-only Lenis loop synced with GSAP ScrollTrigger on desktop. The hero copy fades/lifts slightly, the destination ring parallax moves less than scroll, and the five-card caption/photo strip gains a shallow CSS 3D arc as it passes upward.
-- At scroll zero card transforms remain identity; layout, copy, colors, fonts and spacing are unchanged. Mobile keeps native scrolling and a static strip. Reduced motion disables all Home motion. No WebGL, blur, or explicit `will-change` was added.
-- Added `motion` as requested; GSAP and Lenis were already installed. Current Context7 docs were checked for GSAP/ScrollTrigger, Lenis and React Three Fiber; CSS 3D made WebGL unnecessary.
-- **Checks:** `pnpm typecheck` passed. Playwright at 1920×1080 captured page scroll 0%, 25% and 50%; intermediate strip transforms confirmed the curved state; document width equals viewport content width; reduced motion returned hero opacity to 1 and transforms/ring animation to static; fresh load had 0 console errors. One Next.js LCP hint appeared for the Kasar image.
-- Follow-up after owner reported the desktop hero clipped at the right: made the gallery radius responsive (`min(760px, 40vw)`) and scaled its depth with the radius. At 1911×910, the heading center matches the hero center, all card bounds stay inside the hero, and document width equals viewport width; 1440×900 geometry is also within bounds. Captured `artifacts/home-fit-1920x1080.png`.
-- **Review:** Home only; waiting for owner feedback. No production deployment.
-
-## 2026-12-13 — Restore the Home hero
-
-- Replaced only the Home hero with the prior “Find your next view from here” heading, search and fixed-position circular photo ring. Preserved the new image strip and all new sections below it.
-- The ring rotates continuously at its existing 78-second pace, without scroll-linked movement. It pauses when offscreen or the tab is hidden and stops when `prefers-reduced-motion` is enabled. Removed inline ring-position styles in favor of CSS angle rules to keep CSP behavior consistent; aligned image quality with the installed Next config and added the TripViews brand icon to avoid the default favicon 404.
-- **Data/security:** public local destination photos and existing bounded search only; no roles, APIs, database/storage, user data or writes changed. No rate limits or service costs added.
-- **Checks:** Playwright checked desktop (1920×1080, 1440×900) and mobile (390px), verified the ring transform changes over time and remains independent of scroll, no horizontal overflow, and reduced motion disables animation. Fresh load has 0 console errors/warnings. `pnpm typecheck`, `pnpm build`, and `git diff --check` pass.
-- **Review/GitHub:** Home only; pushed at `0130db7` to `codex/next-security-upgrade`, awaiting feedback before the next screen. No PR or production deployment.
-
-## 2026-12-05 — Home gallery scroll focus
-
-- Added one restrained depth cue to the centered curved gallery. Scrolling pauses the idle rotation, brings the center image slightly forward, and lets outer images recede and soften. Depth is reduced on smaller screens; the existing reduced-motion path stays static.
-- No data, role, route, auth, API, database, storage, external service or cost change.
-- `pnpm typecheck`, `pnpm build`, and `git diff --check` pass. Home only; pushed to `codex/next-security-upgrade` at `ded2d88`. No PR or deployment. Awaiting owner visual review.
-
-## 2026-12-05 — Next.js security update
-
-- Used `next upgrade --agent=security`; the official workflow selected Next.js 16.5.0 as the safe target for affected 16.4.1. Applied in an isolated worktree based on the current committed revision, branch `codex/next-security-upgrade`; the original checkout and its uncommitted Home review changes are untouched.
-- Updated `next`, `pnpm-lock.yaml`, and `next.config.ts` (`experimental.agentUpgrade: "security"`). No app route or data behavior changed.
-- `pnpm install --frozen-lockfile`, `pnpm exec next --version` (v16.5.0), `pnpm typecheck`, and `pnpm build` passed. The upgrade workflow found no matching open security-upgrade PR. The live `origin` lookup was unavailable due DNS; existing local remote refs had no matching upgrade branch/commit.
-- Review state: verified and committed in the isolated worktree. The branch was later pushed at `ded2d88` with the Home scroll-focus follow-up; no PR or deployment. Review before integrating with any other Home changes.
+- Ported the Home screen from Stitch into current app components, preserving Obsidian Glass & Slate colors, Playfair Display/Raleway typography, saved theme behavior, existing destinations and route behavior. Added a desktop perspective photo gallery driven by GSAP ScrollTrigger and a Home-only Lenis rig; phones use the lighter CSS ring at 390px. Motion uses transform/opacity, card lift is 280ms, section reveal is 420ms, reduced motion disables interpolation, and text over photos uses dark scrims.
+- No new data, roles, API, database, storage, upload or persistence. Existing destination search stays bounded. CSP keeps scripts nonce-protected; style attributes are permitted for authored transform/opacity motion. Installed Three/R3F/Drei/GSAP/Lenis/Motion and local fonts; no paid service.
+- Screenshots: `home-desktop-1280.png`, `home-mobile-390.png`. Browser review covered desktop and mobile, scroll positions, no horizontal overflow, and reduced motion. Desktop console showed the known `THREE.Clock` deprecation. Playwright's browser environment injected `caret-color: transparent` into form controls and reported a hydration mismatch; Chrome DevTools did not report that error. Chrome trace after scoping out the animated sheen still observed CLS 0.28 from a footer shift with no root cause identified; LCP was 6.3s in the local dev build, mostly render delay. Trace summary exposed no slow-frame count. Treat dev-server LCP/CLS as diagnostic only, not production performance.
+- **Review:** Home only; waiting for owner feedback before another screen. Not committed, pushed or deployed. `pnpm typecheck`, `pnpm build`, and `git diff --check` passed.
+- **Next:** review Home at `http://localhost:3000/`; then revise only from owner feedback. Next.js 16.4.1 displayed an upgrade notice; owner decision pending.
+- **Owner feedback follow-up:** reproduced the cut-off gallery at a 1536×730 desktop viewport. Short desktop windows now use a 760px hero and a higher gallery stage so the full card row is visible. As the gallery advances on scroll, the hero copy fades upward before it crosses the cards; the docked Home navigation now uses opaque theme-aware glass. Verified fresh at 1536×730 and at 247px scroll, with no horizontal overflow. `pnpm typecheck` and `pnpm build` passed after this change. Updated screenshots: `home-desktop-compact-after.png` and `home-desktop-compact-scroll-after.png`. Playwright still reports the test browser's injected `caret-color` hydration mismatch; no application console errors appeared in Chrome DevTools.
+- **Scroll direction follow-up:** removed the scroll-linked camera vertical lift and gallery group yaw that caused the destination row to drift diagonally up/right. Now native page scroll carries the cards upward while their horizontal center stays fixed; only a subtle camera dolly remains, and hero copy fades/lifts away. Playwright measured the gallery center at x=760.4 before scroll and at x=760.4 after 247px scroll. `pnpm typecheck` and `pnpm build` pass. Updated captures: `home-desktop-scroll-stable-top.png` and `home-desktop-scroll-stable-247.png`. Home remains awaiting owner review.
 
 This log tracks completed work, the next approval-gated step, and the remaining MVP work. Update it after each work session.
 

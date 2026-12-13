@@ -1,6 +1,6 @@
 # TripViews
 
-**Current review:** Home combines the restored hero/ring and Stitch-based sections. Desktop uses Home-only Lenis + GSAP ScrollTrigger, a shallow CSS 3D image strip, subtle hero-copy fade/lift and photo-ring parallax, staggered section-card reveals, destination-card hover tilt/lift, and a filming-banner reveal. Sign in is a plain inactive item inside the desktop nav and receives the same selected capsule only when its route is active; an authenticated user will see a My account icon in that slot. The desktop nav docks after scrolling, squeezes only while scrolling, and restores after settling. Phones use a five-icon bottom dock with Sign in, while the theme button stays fixed at the top. Authentication is not connected yet, so the current nav remains in signed-out mode. Run `pnpm install` then `pnpm dev`. Home awaits owner feedback; no production deployment.
+**Current local review:** The Stitch Home refresh is implemented and awaiting owner feedback. It uses the Obsidian Glass & Slate system, a desktop 3D scroll gallery, a short-window desktop fit, and a CSS gallery fallback on phones. Run `pnpm install` and `pnpm dev`; Home screenshots are `home-desktop-1280.png`, `home-desktop-compact-after.png`, and `home-mobile-390.png`. No other screen has been started in this review pass.
 
 **Travel discovery and trip planning for travelers and creators.**
 
