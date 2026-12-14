@@ -1,5 +1,12 @@
 # TripViews Work Update
 
+## 2026-12-14 — Repair Vercel production build dependencies
+
+- Reproduced the reported production-build failure on `main`: `npm run build` failed at `app/layout.tsx:11` with `Module not found: Can't resolve '@fontsource-variable/source-code-pro'`. `package.json` did not declare the imported font and specified Next.js 16.4.1 while `pnpm-lock.yaml` specified 16.5.0; Motion was also out of sync. The pnpm lock additionally lacked the `@next/safe-image-optimization@0.0.5` entry.
+- Added the missing Source Code Pro dependency, aligned Next.js 16.5.0 and Motion 15.0.2 with the lock, and repaired/regenerated `pnpm-lock.yaml`. There was no repository `package-lock.json`; the temporary file created by `npm install` was removed. Build script remains `next build`; no `vercel.json` or custom output setting exists, and `next.config.ts` matches the preview branch.
+- `npm install` passed (0 vulnerabilities); `npm run build` passed on Next.js 16.5.0. `pnpm install --frozen-lockfile` passed with pnpm 12.29.0; `git diff --check` passed. No Vercel deployment was run and no environment variables, tokens or secrets were changed.
+- **Review/GitHub:** fix is on `codex/fix-vercel-main-build`; PR and push are pending. Do not push to `main`.
+
 ## 2026-12-05 — Stitch Home 3D refresh
 
 - Ported the Home screen from Stitch into current app components, preserving Obsidian Glass & Slate colors, Playfair Display/Raleway typography, saved theme behavior, existing destinations and route behavior. Added a desktop perspective photo gallery driven by GSAP ScrollTrigger and a Home-only Lenis rig; phones use the lighter CSS ring at 390px. Motion uses transform/opacity, card lift is 280ms, section reveal is 420ms, reduced motion disables interpolation, and text over photos uses dark scrims.
