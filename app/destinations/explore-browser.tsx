@@ -44,32 +44,27 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
   return (
     <main className="explore-page">
       <div className="explore-stage">
-          <CurvedCardsBackground images={DESTINATIONS.map((destination) => destination.image)} />
-      <section className="explore-intro" aria-labelledby="explore-title" data-scroll-reveal="depth" data-explore-intro>
-        <div>
-          <p className="eyebrow">A little further out</p>
-          <h1 id="explore-title">Find a place<br /><em>for your next view.</em></h1>
-        </div>
-        <div className="explore-intro-note">
-          <span className="explore-intro-mark" aria-hidden="true">↗</span>
-          <p>Thoughtful destination guides, useful planning notes, and room to find your own pace.</p>
-        </div>
-      </section>
-
-      <div className="demo-notice" role="note">
-        <span aria-hidden="true" /> Preview content: descriptions, budget ranges, and Popular/Offbeat labels are illustrative examples, not verified travel advice.
+      <div className="explore-hero">
+        <CurvedCardsBackground images={DESTINATIONS.map((destination) => destination.image)} />
+        <section className="explore-intro" aria-labelledby="explore-title" data-scroll-reveal="depth" data-explore-intro>
+          <div className="explore-intro-copy">
+            <p className="eyebrow">A little further out</p>
+            <h1 id="explore-title">Find a place<br /><em>for your next view.</em></h1>
+            <p className="explore-intro-lede">Thoughtful destination guides, useful planning notes, and room to find your own pace.</p>
+          </div>
+          <form className="explore-search" role="search" onSubmit={(event) => { event.preventDefault(); scrollToSearchResults(); }}>
+            <label className="sr-only" htmlFor="explore-search-query">Search destinations</label>
+            <svg className="explore-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+            <input id="explore-search-query" type="search" value={query} onChange={(event) => setQuery(event.target.value.slice(0, 60))} maxLength={60} placeholder="Search destinations or landscapes" autoComplete="off" />
+            {query && <button className="search-clear" type="button" onClick={() => setQuery("")}>Clear<span className="sr-only"> search</span></button>}
+            <button className="search-submit" type="submit" aria-label="Search destinations" title="Search destinations">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+            </button>
+          </form>
+        </section>
       </div>
 
-      <section className="explore-controls" aria-label="Search and filter destinations" data-scroll-reveal="row">
-        <form className="explore-search" role="search" onSubmit={(event) => { event.preventDefault(); scrollToSearchResults(); }}>
-          <label className="sr-only" htmlFor="explore-search-query">Search destinations</label>
-          <svg className="explore-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
-          <input id="explore-search-query" type="search" value={query} onChange={(event) => setQuery(event.target.value.slice(0, 60))} maxLength={60} placeholder="Search destinations or landscapes" autoComplete="off" />
-          {query && <button className="search-clear" type="button" onClick={() => setQuery("")}>Clear<span className="sr-only"> search</span></button>}
-          <button className="search-submit" type="submit" aria-label="Search destinations" title="Search destinations">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
-          </button>
-        </form>
+      <section className="explore-controls" aria-label="Filter destinations" data-scroll-reveal="row">
         <SlidingCapsule
           options={filterOptions}
           value={activeFilter}
@@ -79,6 +74,7 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
           className="explore-filters"
           label="Filter destinations"
         />
+        <p className="demo-notice" role="note"><span aria-hidden="true" /> Descriptions, budget ranges and tags are illustrative examples, not verified travel advice.</p>
       </section>
       </div>
 
@@ -94,16 +90,20 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
         {visibleDestinations.length > 0 ? (
           <div className="explore-grid">
             {visibleDestinations.map((destination) => (
-              <a className={`destination-card explore-card ${destination.tone}`} data-scroll-reveal="card" href={`/destinations/${destination.slug}`} key={destination.slug}>
-                <Image className="destination-photo" data-scroll-parallax src={destination.image} alt="" fill sizes="(max-width: 720px) 90vw, (max-width: 1080px) 44vw, 42vw" quality={75} />
-                <span className="destination-index">{String(DESTINATIONS.findIndex((item) => item.slug === destination.slug) + 1).padStart(2, "0")} / {String(DESTINATIONS.length).padStart(2, "0")}</span>
-                <span className="explore-card-content">
-                  <span className="explore-card-region">{destination.region}</span>
-                  <strong>{destination.name}</strong>
-                  <span className="explore-card-description">{destination.summary}</span>
-                  <span className="explore-card-snapshot"><span>PLANNING SNAPSHOT</span><span>{destination.snapshot}</span><small>{destination.budget}</small></span>
-                </span>
-                <span className="destination-open" aria-hidden="true">↗</span>
+              <a className="explore-card" data-scroll-reveal="card" href={`/destinations/${destination.slug}`} key={destination.slug}>
+                <div className="explore-card-media">
+                  <Image className="explore-card-photo" src={destination.image} alt="" fill sizes="(max-width: 720px) 90vw, (max-width: 1080px) 44vw, 28vw" quality={75} />
+                  <span className="explore-card-tag">{destination.region}</span>
+                </div>
+                <div className="explore-card-body">
+                  <div className="explore-card-heading">
+                    <h2>{destination.name}</h2>
+                    <span className="explore-card-open" aria-hidden="true">↗</span>
+                  </div>
+                  <p className="explore-card-line">{destination.descriptor}</p>
+                  <p className="explore-card-description">{destination.summary}</p>
+                  <div className="explore-card-footer"><span>{destination.snapshot}</span><span>{destination.budget}</span></div>
+                </div>
                 <span className="sr-only">Open the {destination.name} destination guide</span>
               </a>
             ))}
@@ -119,13 +119,11 @@ export default function ExploreBrowser({ initialQuery }: { initialQuery: string 
       </section>
 
       <section className="explore-bottom-note" data-scroll-reveal="depth">
-        <span className="note-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" focusable="false">
-            <path d="M12 2.75 14.1 9.9 21.25 12l-7.15 2.1L12 21.25 9.9 14.1 2.75 12 9.9 9.9 12 2.75Z" />
-            <path d="m19 2 .65 2.35L22 5l-2.35.65L19 8l-.65-2.35L16 5l2.35-.65L19 2Z" />
-          </svg>
-        </span>
-        <div><strong>Good details take local knowledge.</strong><p>Access, stays, and cost notes will be checked and updated as each guide is completed.</p></div>
+        <div className="explore-bottom-copy">
+          <strong>Missing a mountain town?</strong>
+          <p>Send a private place suggestion with rough route notes for the editorial queue to review.</p>
+        </div>
+        <a className="button button-primary" href="/contribute">Suggest a destination <span aria-hidden="true">↗</span></a>
       </section>
       <MotionHydrationSignal />
     </main>

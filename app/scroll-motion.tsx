@@ -456,18 +456,16 @@ export default function ScrollMotion() {
             let inView = false;
             let entranceComplete = false;
             const angleAttribute = () => window.matchMedia("(max-width: 680px)").matches ? "mobileAngle"
-              : window.matchMedia("(max-width: 980px)").matches ? "tabletAngle" : "desktopAngle";
+              : window.matchMedia("(max-width: 1024px)").matches ? "tabletAngle" : "desktopAngle";
             const updateCardDepth = () => {
               const attribute = angleAttribute();
-              const blurMaximum = compactMotion ? 0.12 : 0.2;
               cards.forEach((card) => {
                 const baseAngle = Number(card.dataset[attribute] ?? 0);
                 const angle = ((baseAngle + 180) % 360 + 360) % 360 - 180;
-                const edge = Math.min(Math.abs(angle) / 80, 1);
                 card.style.setProperty("--current-angle", `${angle}deg`);
-                card.style.setProperty("--card-scale", (1 - edge * 0.22).toFixed(3));
-                card.style.setProperty("--card-blur", `${(blurMaximum * edge).toFixed(2)}px`);
-                card.style.setProperty("--shadow-strength", `${(42 - edge * 30).toFixed(1)}%`);
+                card.style.setProperty("--card-scale", "1");
+                card.style.setProperty("--card-blur", "0px");
+                card.style.setProperty("--shadow-strength", "24%");
               });
             };
             const updateDrift = () => {
