@@ -1,6 +1,6 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. The Stitch Home redesign is implemented locally and awaiting owner review; stop here before starting another screen. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected. The Vercel production-build dependency/lockfile repair is on `codex/fix-vercel-main-build`; PR is pending.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. The Stitch Home redesign is implemented locally and awaiting owner review; stop here before starting another screen. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected. The Vercel production-build dependency/lockfile repair is in open PR #4; its Vercel check says the Git author lacks access to create deployments, while the local production build passes.
 
 ## Immediate next steps
 

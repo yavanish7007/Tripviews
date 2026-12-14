@@ -5,7 +5,7 @@
 - Reproduced the reported production-build failure on `main`: `npm run build` failed at `app/layout.tsx:11` with `Module not found: Can't resolve '@fontsource-variable/source-code-pro'`. `package.json` did not declare the imported font and specified Next.js 16.4.1 while `pnpm-lock.yaml` specified 16.5.0; Motion was also out of sync. The pnpm lock additionally lacked the `@next/safe-image-optimization@0.0.5` entry.
 - Added the missing Source Code Pro dependency, aligned Next.js 16.5.0 and Motion 15.0.2 with the lock, and repaired/regenerated `pnpm-lock.yaml`. There was no repository `package-lock.json`; the temporary file created by `npm install` was removed. Build script remains `next build`; no `vercel.json` or custom output setting exists, and `next.config.ts` matches the preview branch.
 - `npm install` passed (0 vulnerabilities); `npm run build` passed on Next.js 16.5.0. `pnpm install --frozen-lockfile` passed with pnpm 12.29.0; `git diff --check` passed. No Vercel deployment was run and no environment variables, tokens or secrets were changed.
-- **Review/GitHub:** fix is on `codex/fix-vercel-main-build`; PR and push are pending. Do not push to `main`.
+- **Review/GitHub:** pushed `codex/fix-vercel-main-build` at `9ae055a` and opened PR #4 against `main`. The Vercel check reports `FAILURE`: “Git author Amanx7007 must have access to the project on Vercel to create deployments.” The check does not establish a build result. No manual deployment was run. Do not push to `main`.
 
 ## 2026-12-05 — Stitch Home 3D refresh
 
