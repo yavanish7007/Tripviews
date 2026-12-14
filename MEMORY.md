@@ -11,6 +11,7 @@ This file records durable decisions and the current product state. It is not a s
 
 ## Durable decisions
 
+- Vercel build repair (2026-12-14): `main` imported `@fontsource-variable/source-code-pro` without declaring it, and its `package.json`/`pnpm-lock.yaml` disagreed on Next.js and Motion; the lock was also missing Next's `@next/safe-image-optimization@0.0.5` entry. The dependency manifest and lockfile now match on `codex/fix-vercel-main-build`; a frozen pnpm install and production build pass locally. PR #4 is open. The Vercel check failed because author Amanx7007 does not have access to the project to create deployments; no manual deployment or Vercel settings change was made.
 - Next.js security and Home review update (2026-12-05): Next.js 16.5.0 and the Home gallery scroll-focus effect are on branch `codex/next-security-upgrade`, pushed to GitHub at `ded2d88`. Verified with typecheck and production build. No PR or deployment has been created; owner reviews Home before further page work or production promotion.
 
 - Home Stitch rebuild (2026-12-05): `app/page.tsx` renders the Home from `app/home-stitch.tsx`; the destination, planning, creator, steps and footer sections use the Stitch-based layout and Obsidian Glass & Slate tokens. The attached screenshots were references to the prior UI and were not added to or used as Stitch designs; the Stitch screen list contained no screenshot entries to remove. Pushed to `codex/next-security-upgrade` at `3981f59`.

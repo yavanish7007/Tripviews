@@ -1,10 +1,10 @@
 # TripViews Task Plan
 
-**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. The Stitch Home redesign is implemented locally and awaiting owner review; stop here before starting another screen. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected.
+**Status:** UI-first sequence owner-approved: complete planned UI prototypes before backend integration, while keeping security boundaries documented and all personal/admin pages clearly demo-only. The Stitch Home redesign is implemented locally and awaiting owner review; stop here before starting another screen. My Trips and Trip builder are approved; Create Trip is accepted provisionally, with a visual reference to come before revisiting it. No authentication or persistence is connected. The Vercel production-build dependency/lockfile repair is in open PR #4; its Vercel check says the Git author lacks access to create deployments, while the local production build passes.
 
 ## Immediate next steps
 
-0. Review the local Stitch Home redesign at `http://localhost:3000/` using `home-desktop-1280.png` and `home-mobile-390.png`; it includes a desktop Three.js gallery, mobile CSS fallback, GSAP ScrollTrigger camera movement and Lenis. Build, typecheck and scroll trace are complete. Home only; wait for owner feedback before any other screen. A security upgrade prompt for installed Next.js 16.4.1 remains for owner decision.
+0. Review the local Stitch Home redesign at `http://localhost:3000/` using `home-desktop-1280.png` and `home-mobile-390.png`; it includes a desktop Three.js gallery, mobile CSS fallback, GSAP ScrollTrigger camera movement and Lenis. Build, typecheck and scroll trace are complete. Home only; wait for owner feedback before any other screen. The package manifest and pnpm lockfile now align on Next.js 16.5.0.
 1. Owner reviews the `/admin` Super Admin overview prototype on desktop, tablet and phone, in both themes.
 2. Wait for approval or requested changes on `/admin`; do not start the next screen before review.
 3. After `/admin` approval, build the private review queue `/admin/review` as its own screen and stop for review.
