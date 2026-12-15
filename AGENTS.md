@@ -24,6 +24,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Update `MEMORY.md`, `TASK.md`, `README.md`, and `WORK UPDATE.md` when the relevant decisions, status, setup guidance or daily work changes.
 - Preserve the generated Next.js instruction block above. Read the installed-version guide under `node_modules/next/dist/docs/` before changing Next.js APIs or configuration.
 
+- Before any UI, tooling, dependency or deployment work, read `docs/MCP RULES.md` and follow it: use the MCP servers (stitch, context7, playwright, chrome-devtools, mobbin, 21st, vercel) as described there, keep `package.json` and `pnpm-lock.yaml` in sync, and never expose secrets.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders
