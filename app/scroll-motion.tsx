@@ -183,14 +183,17 @@ export default function ScrollMotion() {
     let disposed = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pageHydrated = document.documentElement.dataset.motionHydratedPath === window.location.pathname;
+    let motionStarted = false;
 
     const startMotion = async () => {
       cleanupMotion?.();
       cleanupMotion = undefined;
+      motionStarted = false;
       const version = ++setupVersion;
       document.documentElement.classList.remove("scroll-motion-ready");
       if (window.location.pathname === "/") return;
       if (disposed || reducedMotion.matches) return;
+      motionStarted = true;
 
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
@@ -671,9 +674,16 @@ export default function ScrollMotion() {
     void startMotion();
     const onPreferenceChange = () => void startMotion();
     reducedMotion.addEventListener("change", onPreferenceChange);
+    // Home skips this motion system, so a session that starts on Home must start it after client navigation away.
+    const onRouteHydrated = (event: Event) => {
+      const pathname = (event as CustomEvent<{ pathname?: string }>).detail?.pathname;
+      if (!motionStarted && pathname && pathname !== "/" && pathname === window.location.pathname) void startMotion();
+    };
+    document.addEventListener("tripviews:page-hydrated", onRouteHydrated);
     return () => {
       disposed = true;
       setupVersion += 1;
+      document.removeEventListener("tripviews:page-hydrated", onRouteHydrated);
       reducedMotion.removeEventListener("change", onPreferenceChange);
       cleanupMotion?.();
     };
