@@ -1,5 +1,12 @@
 # TripViews Work Update
 
+## 2026-12-18 — Restore Stitch Home and fix Explore ring rotation
+
+- **Home regression:** production deploy `2a991f3` (Explore update) showed the old Home UI. Cause: PR #2's branch `codex/vercel-staging-policy` carried an older `manual commit` (`031499e`) that edited Home; merge `9528aa7` resolved conflicts in its favour and overwrote the rebuilt Stitch Home from PR #1. It reached production only with the Explore deploy because the intervening production builds failed.
+- Restored Home by reverse-applying only the `1faa1bc → d52c1ca` changes under `app/`. `app/page.tsx` renders `HomeStitch` again; removed the reintroduced `app/home-three-gallery.tsx`, `app/home-scroll-rig.tsx`, `app/home-stitch.css`; reverted the related `globals.css`, `layout.tsx`, `home-curved-gallery.tsx`, `scroll-motion.tsx` and `icon.svg` hunks. `app/` now equals production `1faa1bc` plus PR #3's Explore changes. PR #5, merged as `db93abd`.
+- **Explore ring frozen:** the `/destinations` ring did not rotate after client navigation from Home (direct loads worked). `ScrollMotion` (`app/scroll-motion.tsx`) initializes once on mount and intentionally skips `/`; with no route dependency it never started after leaving Home, so the carousel never received `is-drifting`. It now listens for `tripviews:page-hydrated` and starts if not yet started on a non-Home route. PR #6, merged as `7580514`.
+- **Checks:** browser-verified Home and Explore render without console errors; ring spins on direct load, Home → Explore, and Home → Explore → Home → Explore at 643px and desktop widths. Production deployments for `db93abd` and `7580514` are READY; `https://tripviews.vercel.app` shows the Stitch Home.
+
 ## 2026-12-14 — Repair Vercel production build dependencies
 
 - Reproduced the reported production-build failure on `main`: `npm run build` failed at `app/layout.tsx:11` with `Module not found: Can't resolve '@fontsource-variable/source-code-pro'`. `package.json` did not declare the imported font and specified Next.js 16.4.1 while `pnpm-lock.yaml` specified 16.5.0; Motion was also out of sync. The pnpm lock additionally lacked the `@next/safe-image-optimization@0.0.5` entry.
