@@ -12,7 +12,7 @@
       "type": "http",
       "url": "https://stitch.googleapis.com/mcp",
       "headers": {
-        "X-Goog-Api-Key": "${env:AQ.Ab8RN6JfKZqvqz3jkH2tobkViKc6w-MrVsS4Iyu2a5GbprOirw}"
+       
       }
     },
     "context7": {
