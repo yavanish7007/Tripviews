@@ -113,7 +113,7 @@ export default function HomeCurvedGallery() {
               key={`${place.slug}-${index}`}
             >
               <span className="home-gallery-face" data-home-gallery-face>
-                <Image src={place.image} alt="" fill sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={75} preload={isCenter} loading={index < 12 ? "eager" : "lazy"} />
+                <Image src={homeGalleryImages[place.slug] ?? place.image} alt="" width={1200} height={1600} sizes="(max-width: 680px) 36vw, (max-width: 1024px) 22vw, 16vw" quality={75} preload={isCenter} loading={index < 4 ? "eager" : "lazy"} />
               </span>
             </div>
           );

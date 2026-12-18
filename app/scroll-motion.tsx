@@ -387,7 +387,7 @@ export default function ScrollMotion() {
               updateCards();
               pageEffectCleanups.push(installHomeScrollDepth(story));
               let cardEntrance: gsap.core.Tween | undefined;
-              const intro = story?.querySelectorAll<HTMLElement>("#hero-title, .hero-tagline, .hero-description, .search-form, .home-destination-chips, .hero-footnote");
+              const intro = story?.querySelectorAll<HTMLElement>(".hero-eyebrow, #hero-title, .hero-description, .search-form, .hero-footnote");
               const startCardEntrance = () => {
                 cardEntrance = gsap.fromTo(faces, {
                   opacity: 0,
